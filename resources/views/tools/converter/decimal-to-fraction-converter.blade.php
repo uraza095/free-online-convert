@@ -1,0 +1,758 @@
+@extends('layouts.app', ['title' => 'Decimal to Fraction Converter - Convert Decimals to Simplified & Mixed Fractions', 'platforms' => $platforms])
+
+@section('content')
+<style>
+:root {
+    --tool-blue: #2563eb;
+    --tool-blue-hover: #1d4ed8;
+    --tool-border: #e2e8f0;
+    --tool-text-dark: #0f172a;
+    --tool-text-muted: #64748b;
+    --tool-bg-light: #f8fafc;
+}
+
+.tool-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--tool-text-dark);
+}
+
+.tool-page h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--tool-text-dark);
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+}
+
+.tool-intro {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+.tool-steps-list {
+    margin: 0 0 28px 0;
+    padding-left: 20px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tool-steps-list li {
+    margin-bottom: 6px;
+}
+
+.tool-converter-card {
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    margin-bottom: 48px;
+}
+
+.tool-tabs {
+    display: flex;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--tool-border);
+    padding: 8px 12px 0;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.tool-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tool-text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.tool-tab-link:hover {
+    color: var(--tool-blue);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.tool-tab-link.active {
+    background: #ffffff;
+    color: var(--tool-blue);
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+}
+
+.tool-converter-body {
+    padding: 28px 24px;
+}
+
+.unit-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.unit-box {
+    background: var(--tool-bg-light);
+    border: 1px solid var(--tool-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.unit-box-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tool-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.fraction-inputs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unit-input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: var(--tool-text-dark);
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.unit-input-field:focus {
+    border-color: var(--tool-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.fraction-stacked-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 4px;
+}
+
+.fraction-line-sep {
+    width: 100%;
+    height: 2px;
+    background: #cbd5e1;
+}
+
+.unit-select-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tool-text-dark);
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+.unit-select-field:focus {
+    border-color: var(--tool-blue);
+}
+
+.unit-swap-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -10px 0 14px;
+}
+
+.unit-swap-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    color: var(--tool-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.unit-swap-btn:hover {
+    background: var(--tool-blue);
+    color: #ffffff;
+    transform: rotate(180deg);
+}
+
+.unit-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.unit-chip {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    color: var(--tool-text-dark);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.unit-chip:hover {
+    border-color: var(--tool-blue);
+    color: var(--tool-blue);
+}
+
+.unit-result-summary {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.unit-result-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.unit-formula-text {
+    font-size: 12.5px;
+    color: #3b82f6;
+    margin-top: 2px;
+}
+
+.unit-all-conversions {
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.unit-all-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.unit-all-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.unit-all-card {
+    background: var(--tool-bg-light);
+    border: 1px solid var(--tool-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.unit-all-val {
+    font-weight: 700;
+    color: var(--tool-blue);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.tool-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--tool-border);
+}
+
+.tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 0;
+    transition: all 0.15s ease;
+}
+
+.tool-btn-copy {
+    background: var(--tool-blue);
+    color: #ffffff;
+}
+
+.tool-btn-copy:hover {
+    background: var(--tool-blue-hover);
+}
+
+.tool-btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.tool-btn-clear:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Article / Educational Section */
+.tool-article {
+    border-top: 1px solid var(--tool-border);
+    padding-top: 36px;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.tool-article h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+    margin: 32px 0 14px 0;
+}
+
+.tool-article h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+    margin: 24px 0 10px 0;
+}
+
+.tool-article p {
+    margin-bottom: 16px;
+}
+
+.tool-callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.tool-callout-blue {
+    background: #eff6ff;
+    border-left: 4px solid var(--tool-blue);
+    color: #1e40af;
+}
+
+.unit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+}
+
+.unit-table th, .unit-table td {
+    padding: 12px 14px;
+    border: 1px solid var(--tool-border);
+    text-align: left;
+}
+
+.unit-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+}
+
+@media (max-width: 640px) {
+    .unit-grid-layout { grid-template-columns: 1fr; }
+    .tool-page h1 { font-size: 26px; }
+}
+</style>
+
+<div class="tool-page">
+    <h1>Decimal to Fraction Converter</h1>
+
+    <p class="tool-intro">
+        Convert terminating decimals and repeating decimals into <strong>Simplified Proper Fractions, Improper Fractions, Mixed Numbers, and Exact Percentages</strong> using greatest common divisor reduction.
+    </p>
+
+    <ul class="tool-steps-list">
+        <li>Enter any decimal number (e.g. <code>0.625</code>, <code>1.75</code>, <code>2.333333</code>).</li>
+        <li>Automatically computes the simplified lowest terms fraction (e.g. \(0.625 = 5/8\)) and mixed form.</li>
+        <li>Click <strong>Copy Result</strong> to copy formatted conversions to clipboard.</li>
+    </ul>
+
+    <div class="tool-converter-card">
+        <div class="tool-tabs">
+            <a href="/decimal-to-fraction-converter" class="tool-tab-link active"><i class="fas fa-divide"></i> Decimal to Fraction</a>
+            <a href="/fraction-to-decimal-converter" class="tool-tab-link"><i class="fas fa-calculator"></i> Fraction to Decimal</a>
+            <a href="/decimal-converter" class="tool-tab-link"><i class="fas fa-percent"></i> Decimal Converter</a>
+            <a href="/unit-converter" class="tool-tab-link"><i class="fas fa-cubes"></i> Unit Converter</a>
+        </div>
+
+        <div class="tool-converter-body">
+            <!-- Result Summary Card -->
+            <div class="unit-result-summary">
+                <div>
+                    <div class="unit-result-text" id="summaryFormula">0.625 = 5/8 (62.5%)</div>
+                    <div class="unit-formula-text" id="summarySub">Reduced form: 625/1000 ÷ 125/125 = 5/8</div>
+                </div>
+                <button type="button" class="tool-btn tool-btn-copy" id="copyResultBtn">
+                    <i class="fas fa-copy"></i> Copy Result
+                </button>
+            </div>
+
+            <!-- Two-Way Input Grid -->
+            <div class="unit-grid-layout">
+                <!-- From Decimal Box -->
+                <div class="unit-box">
+                    <div class="unit-box-label">
+                        <span>Decimal Input</span>
+                        <span>Base-10 Float</span>
+                    </div>
+                    <input type="number" id="decimalInput" class="unit-input-field" value="0.625" step="any" placeholder="Enter decimal (e.g. 0.625)">
+                    
+                    <select id="decimalModeSelect" class="unit-select-field">
+                        <option value="terminating" selected>Terminating Decimal (Standard)</option>
+                        <option value="repeating">Repeating Decimal (e.g. 0.333...)</option>
+                    </select>
+
+                    <div class="unit-quick-chips">
+                        <button type="button" class="unit-chip" onclick="setDec(0.5)">0.5 (1/2)</button>
+                        <button type="button" class="unit-chip" onclick="setDec(0.625)">0.625 (5/8)</button>
+                        <button type="button" class="unit-chip" onclick="setDec(0.875)">0.875 (7/8)</button>
+                        <button type="button" class="unit-chip" onclick="setDec(1.75)">1.75 (1 3/4)</button>
+                        <button type="button" class="unit-chip" onclick="setDec(3.14159)">3.14159</button>
+                    </div>
+                </div>
+
+                <!-- To Fraction Box -->
+                <div class="unit-box">
+                    <div class="unit-box-label">
+                        <span>Fraction Output</span>
+                        <span>Simplified Lowest Terms</span>
+                    </div>
+
+                    <div class="fraction-inputs-row">
+                        <div style="flex: 0.8;">
+                            <input type="number" id="mixedWholeOut" class="unit-input-field" placeholder="Whole" title="Whole number for mixed fractions">
+                        </div>
+                        <div class="fraction-stacked-input">
+                            <input type="number" id="fracNumeratorOut" class="unit-input-field" value="5" placeholder="Num">
+                            <div class="fraction-line-sep"></div>
+                            <input type="number" id="fracDenominatorOut" class="unit-input-field" value="8" placeholder="Den">
+                        </div>
+                    </div>
+
+                    <div class="unit-quick-chips">
+                        <button type="button" class="unit-chip" onclick="setFrac(1, 4)">1/4 (0.25)</button>
+                        <button type="button" class="unit-chip" onclick="setFrac(3, 8)">3/8 (0.375)</button>
+                        <button type="button" class="unit-chip" onclick="setFrac(2, 3)">2/3 (0.667)</button>
+                        <button type="button" class="unit-chip" onclick="setMixed(2, 1, 2)">2 1/2 (2.5)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant Multi-Unit Overview -->
+            <div class="unit-all-conversions">
+                <div class="unit-all-title">
+                    <i class="fas fa-calculator" style="color: var(--tool-blue);"></i> All Equivalent Formats:
+                </div>
+                <div class="unit-all-grid" id="multiUnitGrid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="tool-toolbar">
+                <div style="font-size: 12.5px; color: #64748b;">
+                    <i class="fas fa-shield-halved" style="color: #10b981;"></i> 100% Client-side Calculation
+                </div>
+                <button type="button" class="tool-btn tool-btn-clear" id="resetInputsBtn">
+                    <i class="fas fa-rotate-left"></i> Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Guide -->
+    <div class="tool-article">
+        <h2>Step-by-Step: Converting Decimals to Simplified Fractions</h2>
+        <p>
+            To convert any terminating decimal into a rational fraction in simplest form:
+        </p>
+
+        <div class="tool-callout tool-callout-blue">
+            <strong>The 3-Step Algorithm:</strong>
+            <ol>
+                <li>Count the number of digits after the decimal point \(n\). Set denominator \(D = 10^n\).</li>
+                <li>Set numerator \(N = \text{decimal} \times 10^n\).</li>
+                <li>Find the Greatest Common Divisor \(\text{GCD}(N, D)\) and divide both numerator and denominator by it.</li>
+            </ol>
+            <strong>Example:</strong> \(0.625 = \frac{625}{1000} = \frac{625 \div 125}{1000 \div 125} = \frac{5}{8}\).
+        </div>
+
+        <h2>Common Decimal to Fraction Lookup Table</h2>
+        <table class="unit-table">
+            <thead>
+                <tr>
+                    <th>Decimal</th>
+                    <th>Proper / Mixed Fraction</th>
+                    <th>Improper Fraction</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>0.125</strong></td>
+                    <td>1/8</td>
+                    <td>1/8</td>
+                    <td>12.5%</td>
+                </tr>
+                <tr>
+                    <td><strong>0.25</strong></td>
+                    <td>1/4</td>
+                    <td>1/4</td>
+                    <td>25.0%</td>
+                </tr>
+                <tr>
+                    <td><strong>0.375</strong></td>
+                    <td>3/8</td>
+                    <td>3/8</td>
+                    <td>37.5%</td>
+                </tr>
+                <tr>
+                    <td><strong>0.5</strong></td>
+                    <td>1/2</td>
+                    <td>1/2</td>
+                    <td>50.0%</td>
+                </tr>
+                <tr>
+                    <td><strong>0.625</strong></td>
+                    <td>5/8</td>
+                    <td>5/8</td>
+                    <td>62.5%</td>
+                </tr>
+                <tr>
+                    <td><strong>0.75</strong></td>
+                    <td>3/4</td>
+                    <td>3/4</td>
+                    <td>75.0%</td>
+                </tr>
+                <tr>
+                    <td><strong>0.875</strong></td>
+                    <td>7/8</td>
+                    <td>7/8</td>
+                    <td>87.5%</td>
+                </tr>
+                <tr>
+                    <td><strong>1.5</strong></td>
+                    <td>1 1/2</td>
+                    <td>3/2</td>
+                    <td>150.0%</td>
+                </tr>
+                <tr>
+                    <td><strong>2.75</strong></td>
+                    <td>2 3/4</td>
+                    <td>11/4</td>
+                    <td>275.0%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+function gcd(a, b) {
+    return b ? gcd(b, a % b) : a;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const decInput = document.getElementById('decimalInput');
+    const modeSelect = document.getElementById('decimalModeSelect');
+    const wholeOut = document.getElementById('mixedWholeOut');
+    const numOut = document.getElementById('fracNumeratorOut');
+    const denOut = document.getElementById('fracDenominatorOut');
+    const summaryFormula = document.getElementById('summaryFormula');
+    const summarySub = document.getElementById('summarySub');
+    const multiGrid = document.getElementById('multiUnitGrid');
+    const resetBtn = document.getElementById('resetInputsBtn');
+    const copyBtn = document.getElementById('copyResultBtn');
+
+    function calcFromDecimal() {
+        const val = parseFloat(decInput.value);
+        if (isNaN(val)) {
+            wholeOut.value = '';
+            numOut.value = '';
+            denOut.value = '';
+            summaryFormula.textContent = 'Empty Decimal Input';
+            summarySub.textContent = '';
+            updateMultiGrid(NaN, 0, 0, 0);
+            return;
+        }
+
+        const isNeg = val < 0;
+        const absVal = Math.abs(val);
+        const whole = Math.floor(absVal);
+        const decimalPart = absVal - whole;
+
+        if (decimalPart === 0) {
+            wholeOut.value = isNeg ? -whole : whole;
+            numOut.value = 0;
+            denOut.value = 1;
+            summaryFormula.textContent = `${val} = ${whole}`;
+            summarySub.textContent = `Whole integer (no fractional part)`;
+            updateMultiGrid(val, whole, 0, 1);
+            return;
+        }
+
+        const len = decimalPart.toString().split('.')[1]?.length || 4;
+        const denominator = Math.pow(10, Math.min(len, 6));
+        const numerator = Math.round(decimalPart * denominator);
+        const divisor = gcd(numerator, denominator);
+
+        const simplifiedNum = numerator / divisor;
+        const simplifiedDen = denominator / divisor;
+
+        wholeOut.value = whole !== 0 ? (isNeg ? -whole : whole) : '';
+        numOut.value = simplifiedNum;
+        denOut.value = simplifiedDen;
+
+        const wholeStr = wholeOut.value ? `${wholeOut.value} ` : '';
+        summaryFormula.textContent = `${val} = ${wholeStr}${simplifiedNum}/${simplifiedDen} (${(val * 100).toFixed(2)}%)`;
+        summarySub.textContent = `Reduced fraction: ${numerator}/${denominator} ÷ ${divisor}/${divisor} = ${simplifiedNum}/${simplifiedDen}`;
+        updateMultiGrid(val, whole, simplifiedNum, simplifiedDen);
+    }
+
+    function calcFromFraction() {
+        const whole = parseFloat(wholeOut.value) || 0;
+        const num = parseFloat(numOut.value);
+        const den = parseFloat(denOut.value);
+
+        if (isNaN(num) || isNaN(den) || den === 0) {
+            decInput.value = '';
+            return;
+        }
+
+        const fracVal = num / den;
+        const total = (whole >= 0 ? whole + fracVal : whole - fracVal);
+        decInput.value = parseFloat(total.toFixed(8)).toString();
+
+        const wholeStr = whole ? `${whole} ` : '';
+        summaryFormula.textContent = `${total} = ${wholeStr}${num}/${den}`;
+        summarySub.textContent = `Calculated from fraction`;
+        updateMultiGrid(total, whole, num, den);
+    }
+
+    function updateMultiGrid(val, whole, num, den) {
+        multiGrid.innerHTML = '';
+        if (isNaN(val)) return;
+
+        const improperNum = (whole ? whole * den : 0) + parseFloat(num || 0);
+        const items = [
+            { label: 'Simplified Fraction', val: `${whole ? whole + ' ' : ''}${num}/${den}` },
+            { label: 'Improper Fraction', val: `${improperNum}/${den}` },
+            { label: 'Exact Decimal', val: parseFloat(val.toFixed(8)).toString() },
+            { label: 'Percentage', val: `${(val * 100).toFixed(4)}%` },
+            { label: 'Scientific Notation', val: val.toExponential(4) },
+            { label: 'Reciprocal Fraction', val: improperNum !== 0 ? `${den}/${improperNum}` : 'Undefined' }
+        ];
+
+        items.forEach(it => {
+            const card = document.createElement('div');
+            card.className = 'unit-all-card';
+            card.innerHTML = `
+                <span>${it.label}</span>
+                <span class="unit-all-val">${it.val}</span>
+            `;
+            multiGrid.appendChild(card);
+        });
+    }
+
+    window.setDec = function(d) {
+        decInput.value = d;
+        calcFromDecimal();
+    };
+
+    window.setFrac = function(n, d) {
+        wholeOut.value = '';
+        numOut.value = n;
+        denOut.value = d;
+        calcFromFraction();
+    };
+
+    window.setMixed = function(w, n, d) {
+        wholeOut.value = w;
+        numOut.value = n;
+        denOut.value = d;
+        calcFromFraction();
+    };
+
+    decInput.addEventListener('input', calcFromDecimal);
+    wholeOut.addEventListener('input', calcFromFraction);
+    numOut.addEventListener('input', calcFromFraction);
+    denOut.addEventListener('input', calcFromFraction);
+    modeSelect.addEventListener('change', calcFromDecimal);
+
+    resetBtn.addEventListener('click', () => {
+        decInput.value = '0.625';
+        calcFromDecimal();
+    });
+
+    copyBtn.addEventListener('click', () => {
+        const text = summaryFormula.textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Result';
+            }, 2000);
+        });
+    });
+
+    // Init
+    calcFromDecimal();
+});
+</script>
+@endpush
+@endsection

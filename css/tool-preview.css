@@ -1,0 +1,214 @@
+/* Container reset for full-width canvas */
+        .container {
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            min-height: auto !important;
+        }
+
+        .tp-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px 16px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tp-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .tp-breadcrumb a {
+            color: #475569;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tp-breadcrumb a:hover { color: #2563eb; }
+        .tp-breadcrumb .pill {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .tp-hero-card {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            padding: 28px 32px !important;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04) !important;
+            color: #0f172a !important;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .tp-hero-badge {
+            background: #eff6ff !important;
+            border: 1px solid #bfdbfe !important;
+            color: #1d4ed8 !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            width: fit-content;
+        }
+        .tp-hero-title {
+            color: #0f172a !important;
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 32px !important;
+            font-weight: 800 !important;
+            margin: 0 !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.025em !important;
+        }
+        .tp-hero-desc {
+            color: #475569 !important;
+            font-size: 14.5px !important;
+            line-height: 1.6 !important;
+            margin: 0 !important;
+            max-width: 800px;
+        }
+        .tp-hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 4px;
+        }
+        .tp-hero-pill {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px;
+            padding: 6px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #334155 !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+        }
+
+        .tp-tool-card-wrap {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(226, 232, 240, 0.6) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+        }
+
+        .tp-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .tp-step-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .tp-step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tp-features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .tp-feature-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tp-sec-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 4px;
+        }
+        .tp-sec-desc {
+            font-size: 13px;
+            color: #64748b;
+            margin: 0 0 16px;
+        }
+        .set-link-color a{
+            color: #426cf0;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+        .tp-faq-details {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .tp-faq-summary {
+            padding: 14px 18px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #1e293b;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .tp-faq-summary::-webkit-details-marker { display: none; }
+        .tp-faq-body {
+            padding: 0 18px 14px;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 820px) {
+            .tp-hero-card { padding: 20px 16px !important; }
+            .tp-hero-title { font-size: 24px !important; }
+            .tp-steps-grid { grid-template-columns: 1fr; }
+            .tp-features-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .tp-features-grid { grid-template-columns: 1fr; }
+        }
+
+        .badge-pulse {
+            animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }

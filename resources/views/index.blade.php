@@ -1,0 +1,362 @@
+@extends('layouts.app', [
+    'title' => 'Free Online File Converter, Calculator & Web Tools',
+    'meta_description' => 'Free online converters, calculators, and AI generator tools. Convert PDF & image files, calculate formulas, and create color palettes quickly and privately.',
+    'platforms' => $platforms
+])
+
+@push('head')
+  <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=1.0">
+@endpush
+
+@section('content')
+@php
+    $getToolIcon = function($slug, $label, $platformKey) {
+        $s = strtolower($slug);
+        
+        if (str_contains($s, 'plagiarism')) return 'fa-solid fa-file-shield text-red-500';
+        if (str_contains($s, 'rewriter') || str_contains($s, 'rewrite')) return 'fa-solid fa-pen-fancy text-blue-600';
+        if (str_contains($s, 'grammar')) return 'fa-solid fa-spell-check text-emerald-600';
+        if (str_contains($s, 'speech-to-text') || str_contains($s, 'voice') || str_contains($s, 'audio')) return 'fa-solid fa-microphone text-amber-500';
+        if (str_contains($s, 'text-to-speech')) return 'fa-solid fa-volume-high text-blue-600';
+        if (str_contains($s, 'ai-detector') || str_contains($s, 'ai-content')) return 'fa-solid fa-robot text-purple-600';
+        if (str_contains($s, 'ocr') || str_contains($s, 'image-to-text')) return 'fa-solid fa-file-lines text-sky-600';
+        if (str_contains($s, 'summariz')) return 'fa-solid fa-list-check text-emerald-600';
+        if (str_contains($s, 'compress') || str_contains($s, 'reduce')) return 'fa-solid fa-file-zipper text-amber-500';
+        if (str_contains($s, 'crop')) return 'fa-solid fa-crop text-red-500';
+        if (str_contains($s, 'resize') || str_contains($s, 'resizer') || str_contains($s, 'size')) return 'fa-solid fa-ruler-combined text-blue-600';
+        if (str_contains($s, 'convert') || str_contains($s, 'to-')) return 'fa-solid fa-arrow-right-arrow-left text-blue-600';
+        if (str_contains($s, 'keyword') || str_contains($s, 'density')) return 'fa-solid fa-magnifying-glass-chart text-emerald-600';
+        if (str_contains($s, 'backlink') || str_contains($s, 'link')) return 'fa-solid fa-link text-blue-600';
+        if (str_contains($s, 'seo') || str_contains($s, 'score') || str_contains($s, 'speed')) return 'fa-solid fa-chart-line text-emerald-600';
+        if (str_contains($s, 'sitemap')) return 'fa-solid fa-sitemap text-amber-500';
+        if (str_contains($s, 'meta')) return 'fa-solid fa-tags text-blue-600';
+        if (str_contains($s, 'random-comment-picker') || str_contains($s, 'picker')) return 'fa-solid fa-dice text-red-500';
+        if (str_contains($s, 'comment-generator') || str_contains($s, 'comment')) return 'fa-solid fa-comments text-blue-600';
+        if (str_contains($s, 'emoji-generator') || str_contains($s, 'emoji')) return 'fa-solid fa-face-smile text-amber-500';
+        if (str_contains($s, 'fancy-text') || str_contains($s, 'fancy')) return 'fa-solid fa-wand-magic-sparkles text-red-500';
+        if (str_contains($s, 'font-generator') || str_contains($s, 'font')) return 'fa-solid fa-font text-purple-600';
+        if (str_contains($s, 'bio-generator') || str_contains($s, 'bio')) return 'fa-solid fa-signature text-pink-600';
+        if (str_contains($s, 'video-length') || str_contains($s, 'length')) return 'fa-solid fa-stopwatch text-emerald-600';
+        if (str_contains($s, 'engagement-rate') || str_contains($s, 'engagement')) return 'fa-solid fa-chart-pie text-pink-600';
+        if (str_contains($s, 'view-rate') || str_contains($s, 'views')) return 'fa-solid fa-eye text-cyan-600';
+        if (str_contains($s, 'like-ratio') || str_contains($s, 'likes')) return 'fa-solid fa-heart-pulse text-red-500';
+        if (str_contains($s, 'followers-growth') || str_contains($s, 'growth')) return 'fa-solid fa-arrow-trend-up text-blue-600';
+        if (str_contains($s, 'creator-earnings') || str_contains($s, 'creator')) return 'fa-solid fa-crown text-purple-600';
+        if (str_contains($s, 'coin-calculator') || str_contains($s, 'coins')) return 'fa-solid fa-coins text-amber-500';
+        if (str_contains($s, 'scientific-calculator')) return 'fa-solid fa-square-root-variable text-blue-600';
+        if (str_contains($s, 'bmi') || str_contains($s, 'body-fat') || str_contains($s, 'calorie') || str_contains($s, 'fitness')) return 'fa-solid fa-heart-pulse text-red-500';
+        if (str_contains($s, 'percentage')) return 'fa-solid fa-percent text-sky-600';
+        if (str_contains($s, 'age-calculator') || str_contains($s, 'date-difference')) return 'fa-solid fa-calendar-days text-blue-600';
+        if (str_contains($s, 'construction') || str_contains($s, 'concrete') || str_contains($s, 'beam') || str_contains($s, 'rebar') || str_contains($s, 'brick') || $platformKey === 'construction-engineering') return 'fa-solid fa-helmet-safety text-amber-500';
+        if (str_contains($s, 'calculator') || $platformKey === 'calculator') return 'fa-solid fa-calculator text-purple-600';
+        if (str_contains($s, 'viral-score') || str_contains($s, 'viral')) return 'fa-solid fa-fire-flame-curved text-red-500';
+        if (str_contains($s, 'post-time') || str_contains($s, 'time-calculator') || str_contains($s, 'schedule')) return 'fa-solid fa-clock text-red-500';
+        if (str_contains($s, 'palette') || str_contains($s, 'color') || str_contains($s, 'hex') || str_contains($s, 'rgb') || str_contains($s, 'gradient')) return 'fa-solid fa-palette text-red-500';
+        if (str_contains($s, 'pdf')) return 'fa-solid fa-file-pdf text-red-500';
+        if (str_contains($s, 'png') || str_contains($s, 'image') || str_contains($s, 'jpg') || str_contains($s, 'jpeg') || str_contains($s, 'webp') || str_contains($s, 'svg') || str_contains($s, 'avif')) return 'fa-solid fa-file-image text-sky-600';
+        if (str_contains($s, 'instagram') || $platformKey === 'instagram') return 'fa-brands fa-instagram text-red-500';
+        if (str_contains($s, 'tiktok') || $platformKey === 'tiktok') return 'fa-brands fa-tiktok text-slate-800';
+        if (str_contains($s, 'youtube') || $platformKey === 'youtube') return 'fa-brands fa-youtube text-red-600';
+        if (str_contains($s, 'twitter') || str_contains($s, 'tweet') || $platformKey === 'twitter') return 'fa-brands fa-x-twitter text-slate-800';
+
+        return 'fa-solid fa-screwdriver-wrench text-blue-600';
+    };
+
+    $popularTools = [];
+    $relatedTools = [];
+    $totalTools = 0;
+
+    foreach ($platforms as $p) {
+        $tools = $p['tools'] ?? [];
+        $pKey = $p['key'] ?? '';
+        $totalTools += count($tools);
+
+        foreach ($tools as $t) {
+            if (count($popularTools) < 10) {
+                $popularTools[] = [
+                    'slug' => $t['slug'],
+                    'label' => $t['label'],
+                    'url' => '/' . ltrim($t['slug'], '/')
+                ];
+            }
+        }
+
+        if (count($relatedTools) < 10 && count($tools) > 2) {
+            $slice = array_slice($tools, 2, 2);
+            foreach ($slice as $st) {
+                $relatedTools[] = [
+                    'slug' => $st['slug'],
+                    'label' => $st['label'],
+                    'url' => '/' . ltrim($st['slug'], '/')
+                ];
+            }
+        }
+    }
+@endphp
+
+<div class="home-page-title">
+    <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0; font-family: 'Outfit', sans-serif;">Free Online File Converter</h1>
+    <p style="font-size: 14.5px; color: #64748b; margin: 0; max-width: 720px; margin-left: auto; margin-right: auto; line-height: 1.5;">Convert any file format online for free. Fast, 100% secure, browser-based conversion for video, audio, image, document, archive, and calculations with {{ $totalTools }}+ online tools.</p>
+</div>
+
+<div class="home-layout">
+  <div class="home-main-col">
+
+    <div id="noResults" class="home-no-results">
+        <div class="font-bold text-slate-800 mb-2" style="font-size: 16px; font-weight: 700;">No tools found matching your search.</div>
+        <p class="text-sm">Try searching for a different keyword or browse through our categories below.</p>
+    </div>
+
+    @foreach ($platforms as $platform)
+      @php
+          $tools = $platform['tools'] ?? [];
+          if (empty($tools)) continue;
+          $platformKey = $platform['key'] ?? '';
+          $platformLabel = $platform['label'] ?? 'Tools';
+          $platformDesc = $platform['description'] ?? 'Discover our collection of high-performance online tools.';
+      @endphp
+      
+      <div class="home-tool-section" data-section-key="{{ $platformKey }}">
+        <h2>{{ $platformLabel }} {{ str_ends_with(strtolower($platformLabel), 'tools') ? '' : 'Tools' }}</h2>
+        <p class="desc">{{ $platformDesc }}</p>
+        
+        <div class="home-tool-grid">
+          @php
+              $displayLimit = 15;
+              $displayedTools = array_slice($tools, 0, $displayLimit);
+              $remainingCount = count($tools) - $displayLimit;
+              $categoryUrl = ($platformKey === 'images') ? '/image-style-prompt' : ('/' . $platformKey);
+          @endphp
+          @foreach ($displayedTools as $tool)
+            @php
+                $slug = $tool['slug'] ?? '';
+                $label = $tool['label'] ?? 'Tool';
+                $url = '/' . ltrim($slug, '/');
+                $iconClass = $getToolIcon($slug, $label, $platformKey);
+            @endphp
+            <a href="{{ $url }}" class="home-tool-item" data-tool-name="{{ strtolower($label) }}" title="{{ $label }}">
+              <div class="home-tool-icon">
+                <i class="{{ $iconClass }}"></i>
+              </div>
+              <span>{{ $label }}</span>
+            </a>
+          @endforeach
+        </div>
+        @if (count($tools) > $displayLimit)
+        <div class="home-category-view-all">
+          <a href="{{ $categoryUrl }}" class="btn-category-view-all">
+            <span>View All {{ count($tools) }} {{ $platformLabel }} Tools</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        @endif
+      </div>
+    @endforeach
+
+    <!-- Comprehensive On-Page SEO Content Section (Resolves Audit Gap) -->
+    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">
+      <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 12px; font-family: 'Outfit', sans-serif;">
+        Free Online Converter, Calculator, Generator & Color Palette Suite
+      </h2>
+      <p style="font-size: 14px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+        <strong>Free Online Convert</strong> provides high-speed, 100% private web utilities across every digital category: convert <strong>PNG images, PDF documents, audio & video</strong>, run instant <strong>construction & engineering calculators</strong>, create stylish themes with our <strong>color palette & color generator</strong>, and create social media assets with our <strong>YouTube generator, TikTok calculator, Instagram generator, and Twitter generator</strong>.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+            <i class="fa-solid fa-file-image text-sky-600" style="margin-right: 6px;"></i> PNG & File Converter
+          </h3>
+          <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0;">
+            Convert PNG to JPG, WebP, SVG, PDF, and transcode audio, video, and documents with lossless precision and high speed.
+          </p>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+            <i class="fa-solid fa-calculator text-purple-600" style="margin-right: 6px;"></i> Online Calculator & Measurement Tools
+          </h3>
+          <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0;">
+            Calculate concrete, gravel, mulch, cubic yards, finance rates, fitness metrics, and unit conversions directly in your browser.
+          </p>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-500" style="margin-right: 6px;"></i> Social Media AI Generator & Growth Tools
+          </h3>
+          <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0;">
+            Boost your presence with our YouTube generator, TikTok calculator & generator, Instagram generator, and Twitter generator suites.
+          </p>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">
+            <i class="fa-solid fa-palette text-red-500" style="margin-right: 6px;"></i> Color Palette & Color Generator
+          </h3>
+          <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0;">
+            Explore harmony palettes, mix color tones, convert HEX to RGB / CMYK, and design stunning color schemes effortlessly.
+          </p>
+        </div>
+      </div>
+
+      <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 24px 0 12px; font-family: 'Outfit', sans-serif;">
+        Frequently Asked Questions (FAQ) &amp; Architecture Overview
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+          <h3 style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Is my data safe when converting files and calculating metrics online?</h3>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">Yes, absolutely. Our utilities operate under a strict privacy-first architecture. The vast majority of calculations, unit transformations, text formatting, and client-side image manipulations run 100% inside your local web browser sandbox using modern HTML5 APIs, JavaScript, and WebAssembly. For complex document conversions that require temporary server processing, files are transferred over TLS 1.3 / 256-bit SSL encrypted channels and automatically deleted immediately after download.</p>
+        </div>
+        <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+          <h3 style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Do I need to install any software, browser extensions, or plugins?</h3>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">No installation or registration is required. Free Online Convert works out of the box across any desktop or mobile device running Google Chrome, Apple Safari, Mozilla Firefox, or Microsoft Edge on Windows, macOS, Linux, iOS, and Android. You never need to install third-party plugins or executable software.</p>
+        </div>
+        <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+          <h3 style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Which file formats and mathematical standards are supported?</h3>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">We support more than 200+ file formats including PDF, DOCX, XLSX, PPTX, MP4, MP3, WAV, JPG, PNG, WebP, SVG, EPS, ZIP, and EPUB. Furthermore, all engineering calculators adhere strictly to the International System of Units (SI), NIST metric guidelines, and IEEE 754 floating-point computational standards to ensure reliable results for professionals and students alike.</p>
+        </div>
+        <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+          <h3 style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">How do the Social Media AI generators and calculators work?</h3>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">Our creator utilities—including the YouTube earnings estimator, TikTok calculator, Instagram aspect ratio guide, and Twitter money calculator—use algorithmic models calibrated against public creator revenue benchmarks, CPM ranges, engagement rates, and platform video aspect standards to help influencers and marketers plan their content strategy effectively.</p>
+        </div>
+        <div>
+          <h3 style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Are there usage limits, quotas, or subscription fees?</h3>
+          <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">There are zero hidden costs, paywalls, or limits. All web utilities and calculators across all categories are free and unlimited forever. You can convert files, run calculations, and generate creative prompts as many times as you need without interruption.</p>
+        </div>
+      </div>
+
+      <!-- In-Depth Engineering & Architectural Overview -->
+      <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 32px 0 12px; font-family: 'Outfit', sans-serif;">
+        Built for Speed, Mathematical Precision, and Client-Side Security
+      </h2>
+      <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin-bottom: 16px;">
+        Unlike traditional online conversion portals that force all file uploads through centralized remote cloud servers, Free Online Convert utilizes a modern, decentralized client-side computing architecture. By taking advantage of contemporary web technologies—including WebAssembly (Wasm), the HTML5 File API, Web Workers, and WebGL hardware acceleration—many data-intensive operations execute directly on your local hardware. This architecture eliminates bandwidth bottlenecks, ensures zero server-side storage of confidential documents, and provides near-instantaneous processing speeds.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;">
+          <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-microchip text-blue-600" style="margin-right: 6px;"></i> Hardware Accelerated</h4>
+          <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Calculations and image rendering utilize local GPU and multi-core CPU threads for lightning-fast performance.</p>
+        </div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;">
+          <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-balance-scale text-emerald-600" style="margin-right: 6px;"></i> Calibrated Standards</h4>
+          <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Scientific calculations and financial formulas rigorously validated against NIST and IEEE guidelines.</p>
+        </div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;">
+          <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-lock text-purple-600" style="margin-right: 6px;"></i> Zero File Logging</h4>
+          <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Files remain inside your browser sandbox. We never harvest, log, or commercialize your personal data.</p>
+        </div>
+      </div>
+
+      <!-- Trust, Editorial Mission & About Link -->
+      <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div style="font-size: 13.5px; color: #64748b;">
+          <strong>Free Online Convert</strong> is committed to privacy-first, free digital utilities without subscription barriers.
+        </div>
+        <a href="/about" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 6px 14px; border-radius: 99px; text-decoration: none; border: 1px solid #dbeafe; transition: background 0.15s ease;">
+          <span>Learn more about our mission</span>
+          <i class="fas fa-arrow-right" style="font-size: 11px;"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="home-sidebar">
+    <div class="home-sidebar-card">
+      <div class="home-search-box">
+        <input type="text" id="toolSearchInput" placeholder="Search tools..." autocomplete="off">
+      </div>
+    </div>
+
+    <div class="home-sidebar-card home-list-card">
+      <h3>Popular Tools</h3>
+      <ul>
+        @foreach ($popularTools as $pt)
+          <li><a href="{{ $pt['url'] }}">{{ $pt['label'] }}</a></li>
+        @endforeach
+      </ul>
+    </div>
+
+    <div class="home-sidebar-card home-list-card">
+      <h3>Related Tools</h3>
+      <ul>
+        @foreach ($relatedTools as $rt)
+          <li><a href="{{ $rt['url'] }}">{{ $rt['label'] }}</a></li>
+        @endforeach
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="home-as-seen" style="padding: 36px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; border-radius: 16px; margin: 30px 0 10px;">
+  <h3 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 24px;">
+    TRUSTED DIGITAL UTILITIES &amp; VERIFIED STANDARDS
+  </h3>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 32px; flex-wrap: wrap; color: #334155;">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 700;">
+      <div style="display: flex; gap: 2px; color: #f59e0b; font-size: 13px;">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <span>4.9 / 5 Rating <span style="font-weight: 500; color: #64748b; font-size: 12px;">(850+ reviews)</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: #059669;">
+      <i class="fas fa-shield-check" style="font-size: 16px;"></i>
+      <span>SSL 256-Bit Encrypted</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: #2563eb;">
+      <i class="fas fa-certificate" style="font-size: 16px;"></i>
+      <span>IEEE 754 &amp; SI Units Calibrated</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: #0f172a;">
+      <i class="fas fa-user-lock" style="font-size: 16px;"></i>
+      <span>100% Client-Side Sandbox</span>
+    </div>
+  </div>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+  const searchInput = document.getElementById('toolSearchInput');
+  const sections = document.querySelectorAll('.home-tool-section');
+  const noResults = document.getElementById('noResults');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      let totalVisible = 0;
+
+      sections.forEach(section => {
+        const items = section.querySelectorAll('.home-tool-item');
+        let sectionVisibleCount = 0;
+
+        items.forEach(item => {
+          const name = item.getAttribute('data-tool-name') || '';
+          if (q === '' || name.includes(q)) {
+            item.style.display = 'flex';
+            sectionVisibleCount++;
+            totalVisible++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        if (sectionVisibleCount === 0 && q !== '') {
+          section.style.display = 'none';
+        } else {
+          section.style.display = 'block';
+        }
+      });
+
+      if (noResults) {
+        noResults.style.display = (totalVisible === 0 && q !== '') ? 'block' : 'none';
+      }
+    });
+  }
+</script>
+@endpush

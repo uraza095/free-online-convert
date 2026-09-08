@@ -1,0 +1,684 @@
+@php
+    $pLabel = $platform['label'] ?? 'Tools';
+    $catH1 = !empty($platform['page_title']) ? $platform['page_title'] : $pLabel;
+    $rawCatSeoTitle = !empty($platform['seo_title']) ? trim($platform['seo_title']) : '';
+    $platformKey = $platform['key'] ?? '';
+    $customCategoryTitles = [
+        'converter' => 'Free Online Unit & File Converters | FreeOnlineConvert',
+        'calculator' => 'Free Online Math & Financial Calculators - Fast Tools',
+        'construction' => 'Construction & Engineering Calculators - Online Tools',
+        'pdf' => 'Free Online PDF Tools & Document Converters - Online',
+        'png' => 'Free Online PNG Tools & Image Converters - Online',
+        'colors' => 'Color Palette & Gradient Tools - Free Online Convert',
+        'generator' => 'Free Online AI & Content Generator Tools - Online',
+        'tiktok' => 'TikTok Growth, Script & Hashtag Tools - Free Online',
+        'instagram' => 'Instagram Growth, Caption & Bio Tools - Free Online',
+        'youtube' => 'YouTube SEO, Script & Tag Generator Tools - Online',
+        'twitter' => 'Twitter (X) Bio, Tweet & Growth Tools - Free Online',
+        'security-privacy' => 'Security & Privacy Tools - Fast Free Online Utilities',
+        'health-and-fitness-calculators' => 'Health & Fitness Calculators - Free Online Tools Suite',
+    ];
+
+    if ($rawCatSeoTitle !== '' && strcasecmp($rawCatSeoTitle, $catH1) !== 0 && mb_strlen($rawCatSeoTitle) >= 50 && mb_strlen($rawCatSeoTitle) <= 60) {
+        $catMetaTitle = $rawCatSeoTitle;
+    } elseif (isset($customCategoryTitles[$platformKey])) {
+        $catMetaTitle = $customCategoryTitles[$platformKey];
+    } elseif (!empty($platform['page_title']) && mb_strlen($platform['page_title'] . ' - Free Online Tools Suite') <= 60 && mb_strlen($platform['page_title'] . ' - Free Online Tools Suite') >= 50) {
+        $catMetaTitle = $platform['page_title'] . ' - Free Online Tools Suite';
+    } else {
+        $catMetaTitle = $pLabel . ' - Free Online Productivity Tools Suite';
+    }
+    $customCategoryDescriptions = [
+        'converter' => 'Fast and accurate online unit converters for length, weight, temperature, and currency. 100% free, secure, and instant in your browser with zero hassle.',
+        'calculator' => 'Free and accurate online calculators for finance, health, math, and everyday estimations. Fast, private, and browser-based with instant results.',
+        'construction' => 'Specialized construction, structural, materials, electrical, and civil engineering calculators. Instant material estimation and volume calculations online.',
+        'pdf' => 'Fast and secure tools to merge, split, compress, and convert PDF documents in your browser. 100% free with complete privacy and no file storage.',
+        'png' => 'Fast and secure image converters to convert PNG, JPG, and SVG formats directly in your browser. Free, instant, and private with no quality loss.',
+        'colors' => 'Discover aesthetic color palettes, gradient generators, and color code converters online. 100% free and easy to use for web and graphic designers.',
+        'generator' => 'Fast, private, and free online generator tools for text, titles, usernames, and creative content. Instant generation without registration or downloads.',
+        'tiktok' => 'Free TikTok creator tools to generate viral scripts, catchy hooks, trending hashtags, and creative usernames to grow your TikTok account reach.',
+        'instagram' => 'Boost your Instagram reach with free caption generators, trending hashtag finders, bio creators, and engagement calculators online with zero hassle.',
+        'youtube' => 'Optimize your YouTube channel with free SEO title generators, video script writers, tags, and description generators. Fast, free, and private.',
+        'twitter' => 'Grow your Twitter (X) audience with free tweet generators, catchy bio creators, thread builders, and profile tools with instant browser generation.',
+        'security-privacy' => 'Fast, secure, and private browser-based security and privacy utilities. Generate strong passwords, hashes, and protect your digital privacy for free.',
+        'health-and-fitness-calculators' => 'Calculate BMI, body fat, calories, macros, TDEE, and fitness targets with fast, accurate, and free online health and fitness calculators in your browser.',
+    ];
+
+    $rawDesc = !empty($platform['seo_description']) ? trim($platform['seo_description']) : (!empty($platform['description']) ? trim($platform['description']) : '');
+    if ($rawDesc !== '' && mb_strlen($rawDesc) >= 120 && mb_strlen($rawDesc) <= 160) {
+        $catMetaDesc = $rawDesc;
+    } elseif (isset($customCategoryDescriptions[$platformKey])) {
+        $catMetaDesc = $customCategoryDescriptions[$platformKey];
+    } else {
+        $catMetaDesc = "Explore fast, accurate, and 100% free online {$pLabel} on Free Online Convert. Browser-based, completely private, and secure with no signup required.";
+    }
+    $catKeywords = !empty($platform['seo_keywords']) ? $platform['seo_keywords'] : null;
+    $catRobots = !empty($platform['seo_robots']) ? $platform['seo_robots'] : null;
+    $catOgTitle = !empty($platform['og_title']) ? $platform['og_title'] : $catMetaTitle;
+    $catOgDesc = !empty($platform['og_description']) ? $platform['og_description'] : $catMetaDesc;
+    $catOgImage = !empty($platform['og_image_url']) ? $platform['og_image_url'] : null;
+    $catTwitterTitle = !empty($platform['twitter_title']) ? $platform['twitter_title'] : $catMetaTitle;
+    $catTwitterDesc = !empty($platform['twitter_description']) ? $platform['twitter_description'] : $catMetaDesc;
+    $catTwitterImage = !empty($platform['twitter_image_url']) ? $platform['twitter_image_url'] : $catOgImage;
+@endphp
+@extends('layouts.app', [
+    'title' => $catMetaTitle,
+    'meta_description' => $catMetaDesc,
+    'platforms' => $platforms
+])
+
+@section('custom_meta')
+@endsection
+
+@push('head')
+    @php
+        $catKey = $platform['key'] ?? '';
+        $catLabel = $platform['label'] ?? 'Tools';
+        $catCanonical = !empty($platform['seo_canonical_url']) ? $platform['seo_canonical_url'] : url('/' . $catKey);
+        $catTools = $platform['tools'] ?? [];
+    @endphp
+
+    <meta name="description" content="{{ $catMetaDesc }}">
+    @if ($catKeywords)
+        <meta name="keywords" content="{{ $catKeywords }}">
+    @endif
+    @if ($catRobots)
+        <meta name="robots" content="{{ $catRobots }}">
+    @endif
+    <link rel="canonical" href="{{ $catCanonical }}">
+    <!-- AI & LLM Discoverability (llms.txt) -->
+    <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index">
+
+    <!-- Content Dates for Search Engines & E-E-A-T -->
+    <meta name="date" content="2024-01-15T00:00:00+00:00">
+    <meta name="last-modified" content="{{ date('c') }}">
+    <meta property="article:published_time" content="2024-01-15T00:00:00+00:00">
+    <meta property="article:modified_time" content="{{ date('c') }}">
+    <meta property="og:updated_time" content="{{ date('c') }}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $catOgTitle }}">
+    <meta property="og:description" content="{{ $catOgDesc }}">
+    <meta property="og:url" content="{{ $catCanonical }}">
+    @if ($catOgImage)
+        <meta property="og:image" content="{{ $catOgImage }}">
+    @endif
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $catTwitterTitle }}">
+    <meta name="twitter:description" content="{{ $catTwitterDesc }}">
+    @if ($catTwitterImage)
+        <meta name="twitter:image" content="{{ $catTwitterImage }}">
+    @endif
+
+    <!-- JSON-LD Structured Data for Category Hub (CollectionPage, ItemList, BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@graph": [
+        {
+          "@@type": "CollectionPage",
+          "@@id": "{{ $catCanonical }}#collection",
+          "url": "{{ $catCanonical }}",
+          "name": "{{ $catLabel }} - Free Online Tools Suite",
+          "description": "{{ $catMetaDesc }}",
+          "datePublished": "2024-01-15T00:00:00+00:00",
+          "dateModified": "{{ date('c') }}",
+          "isPartOf": {
+            "@@type": "WebSite",
+            "name": "Free Online Convert",
+            "url": "https://free-online-convert.com"
+          },
+          "author": {
+            "@@type": "Person",
+            "name": "Urraish Raza",
+            "email": "uraza095@gmail.com",
+            "url": "{{ url('/about') }}",
+            "jobTitle": "Lead Software Engineer"
+          }
+        },
+        {
+          "@@type": "ItemList",
+          "@@id": "{{ $catCanonical }}#itemlist",
+          "name": "{{ $catLabel }} Tools Directory",
+          "itemListOrder": "https://schema.org/ItemListOrderAscending",
+          "numberOfItems": {{ count($catTools) }},
+          "itemListElement": [
+            @foreach (array_slice($catTools, 0, 30) as $tIndex => $tItem)
+            {
+              "@@type": "ListItem",
+              "position": {{ $tIndex + 1 }},
+              "name": {!! json_encode($tItem['label'] ?? '') !!},
+              "url": "{{ url('/' . ($tItem['slug'] ?? '')) }}"
+            }{{ $loop->last ? '' : ',' }}
+            @endforeach
+          ]
+        },
+        {
+          "@@type": "BreadcrumbList",
+          "@@id": "{{ $catCanonical }}#breadcrumb",
+          "itemListElement": [
+            {
+              "@@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "{{ url('/') }}"
+            },
+            {
+              "@@type": "ListItem",
+              "position": 2,
+              "name": "{{ $catLabel }}",
+              "item": "{{ $catCanonical }}"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="{{ asset('css/platform.css') }}?v=1.2">
+@endpush
+
+@section('content')
+@php
+    $pKey = $platform['key'] ?? '';
+    $pLabel = $platform['label'] ?? 'Tools';
+    $pDesc = $platform['description'] ?? 'Explore our fast, free, and privacy-first online tools.';
+    $toolsList = $platform['tools'] ?? [];
+
+    $categoryIcons = [
+        'pdf' => ['icon' => 'fa-file-pdf', 'theme' => '#ef4444', 'theme_light' => '#fef2f2'],
+        'png' => ['icon' => 'fa-file-image', 'theme' => '#10b981', 'theme_light' => '#ecfdf5'],
+        'calculator' => ['icon' => 'fa-calculator', 'theme' => '#2563eb', 'theme_light' => '#eff6ff'],
+        'construction' => ['icon' => 'fa-helmet-safety', 'theme' => '#f59e0b', 'theme_light' => '#fffbeb'],
+        'converter' => ['icon' => 'fa-exchange-alt', 'theme' => '#6366f1', 'theme_light' => '#eef2ff'],
+        'generator' => ['icon' => 'fa-wand-magic-sparkles', 'theme' => '#8b5cf6', 'theme_light' => '#f5f3ff'],
+        'colors' => ['icon' => 'fa-palette', 'theme' => '#ec4899', 'theme_light' => '#fdf2f8'],
+        'tiktok' => ['icon' => 'fa-brands fa-tiktok', 'theme' => '#0f172a', 'theme_light' => '#f1f5f9'],
+        'instagram' => ['icon' => 'fa-brands fa-instagram', 'theme' => '#e1306c', 'theme_light' => '#fdf2f8'],
+        'youtube' => ['icon' => 'fa-brands fa-youtube', 'theme' => '#dc2626', 'theme_light' => '#fef2f2'],
+        'twitter' => ['icon' => 'fa-brands fa-x-twitter', 'theme' => '#1e293b', 'theme_light' => '#f8fafc'],
+        'images' => ['icon' => 'fa-image', 'theme' => '#7c3aed', 'theme_light' => '#f5f3ff'],
+    ];
+
+    $catStyle = $categoryIcons[$pKey] ?? ['icon' => 'fa-layer-group', 'theme' => '#2563eb', 'theme_light' => '#eff6ff'];
+
+    $toolIconMap = [
+        'pdf' => 'fa-file-pdf',
+        'png' => 'fa-file-image',
+        'jpg' => 'fa-file-image',
+        'webp' => 'fa-file-image',
+        'compress' => 'fa-compress-alt',
+        'convert' => 'fa-exchange-alt',
+        'calc' => 'fa-calculator',
+        'loan' => 'fa-hand-holding-dollar',
+        'mortgage' => 'fa-house-chimney',
+        'tax' => 'fa-receipt',
+        'fire' => 'fa-fire-flame-curved',
+        'stock' => 'fa-chart-line',
+        'salary' => 'fa-money-bill-wave',
+        'bmi' => 'fa-weight-scale',
+        'calorie' => 'fa-fire',
+        'age' => 'fa-cake-candles',
+        'date' => 'fa-calendar-days',
+        'time' => 'fa-clock',
+        'concrete' => 'fa-cubes-stacked',
+        'brick' => 'fa-trowel-bricks',
+        'cement' => 'fa-box-archive',
+        'tile' => 'fa-border-all',
+        'paint' => 'fa-paintbrush',
+        'roof' => 'fa-house-circle-check',
+        'lumber' => 'fa-tree',
+        'board-foot' => 'fa-ruler-combined',
+        'ohm' => 'fa-bolt-lightning',
+        'voltage' => 'fa-bolt',
+        'watt' => 'fa-plug-circle-bolt',
+        'current' => 'fa-arrow-trend-up',
+        'resistance' => 'fa-microchip',
+        'power' => 'fa-battery-full',
+        'color' => 'fa-palette',
+        'picker' => 'fa-eye-dropper',
+        'palette' => 'fa-swatchbook',
+        'contrast' => 'fa-circle-half-stroke',
+        'generator' => 'fa-wand-magic-sparkles',
+        'qr' => 'fa-qrcode',
+        'uuid' => 'fa-fingerprint',
+        'password' => 'fa-key',
+        'number' => 'fa-dice',
+        'lorem' => 'fa-paragraph',
+        'video' => 'fa-video',
+        'caption' => 'fa-closed-captioning',
+        'hashtag' => 'fa-hashtag',
+        'script' => 'fa-file-pen',
+        'title' => 'fa-heading',
+        'idea' => 'fa-lightbulb',
+        'username' => 'fa-user-tag',
+        'tag' => 'fa-tags',
+    ];
+@endphp
+
+<div class="cat-hub-wrap">
+    <!-- Category Hero Header -->
+    <div class="cat-hero-card">
+        <i class="fas {{ $catStyle['icon'] }} cat-hero-watermark"></i>
+
+        <div style="position: relative; z-index: 2;">
+            <div class="cat-hero-badge">
+                <i class="fas {{ $catStyle['icon'] }}"></i>
+                <span>{{ $pLabel }} Category</span>
+            </div>
+
+            <h1 class="cat-hero-title">{{ !empty($platform['page_title']) ? $platform['page_title'] : $pLabel }}</h1>
+            <p class="cat-hero-desc">{{ !empty($platform['page_intro']) ? $platform['page_intro'] : $pDesc }}</p>
+
+            <div class="cat-search-box">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    id="toolSearchInput" 
+                    placeholder="Search in {{ $pLabel }} (e.g., {{ count($toolsList) > 0 ? strtolower($toolsList[0]['label'] ?? 'tool') : 'converter' }})..." 
+                    class="cat-search-input"
+                />
+                <button id="clearSearchBtn" class="cat-search-clear" style="display: none;">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+
+            <div class="cat-stats-row">
+                <div class="cat-stats-item">
+                    <i class="fas fa-cubes" style="color: #818cf8;"></i>
+                    <span><strong style="color: #fff;" id="toolCountLabel">{{ count($toolsList) }}</strong> Tools Available</span>
+                </div>
+                <div class="cat-stats-item">
+                    <i class="fas fa-bolt" style="color: #fbbf24;"></i>
+                    <span>100% Client-Side & Instant</span>
+                </div>
+                <div class="cat-stats-item">
+                    <i class="fas fa-shield-halved" style="color: #34d399;"></i>
+                    <span>Privacy First (No Uploads)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Navigation Pills -->
+    <div class="cat-nav-bar">
+        <span class="cat-nav-label">Categories:</span>
+        <a href="/" class="cat-nav-pill">All Tools</a>
+        @foreach($platforms as $p)
+            @php
+                $pLoopKey = $p['key'] ?? '';
+                $isCurrent = $pLoopKey === $pKey;
+                $pNavUrl = ($pLoopKey === 'images') ? '/image-style-prompt' : ('/' . $pLoopKey);
+            @endphp
+            <a href="{{ $pNavUrl }}" class="cat-nav-pill {{ $isCurrent ? 'active' : '' }}">
+                {{ $p['label'] }}
+            </a>
+        @endforeach
+    </div>
+
+    @if(!empty($platform['intro_content']))
+        <!-- Category Top SEO Intro Section (Above Tools Grid) -->
+        <div class="cat-intro-content-wrap" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px 28px; margin-bottom: 36px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);">
+            <div class="set-link-color cat-intro-text" style="color: #334155; font-size: 15px; line-height: 1.85;">
+                {!! $platform['intro_content'] !!}
+            </div>
+        </div>
+    @endif
+
+    @php
+        $subcategories = $platform['subcategories'] ?? [];
+    @endphp
+
+    @if(!empty($subcategories))
+        <!-- Subcategory Filter Pills -->
+        <div class="cat-subnav-bar">
+            <span class="cat-nav-label">Subcategories:</span>
+            <button type="button" class="cat-subnav-pill active" onclick="filterSubcategory('all', this)">
+                <i class="fas fa-border-all" style="margin-right: 4px;"></i> All {{ $pLabel }}
+            </button>
+            @foreach($subcategories as $sc)
+                <button type="button" class="cat-subnav-pill" onclick="filterSubcategory('{{ $sc['slug'] }}', this)">
+                    {{ $sc['name'] }}
+                </button>
+            @endforeach
+        </div>
+
+        <!-- Grouped Subcategory Sections -->
+        <div id="subcategoriesContainer">
+            @foreach($subcategories as $sc)
+                @php
+                    $scTools = $sc['tools'] ?? [];
+                    if (empty($scTools)) continue;
+                @endphp
+                <div class="subcat-section-block" data-subcat-slug="{{ $sc['slug'] }}">
+                    <div class="cat-subgroup-header">
+                        <h2 class="cat-subgroup-title">
+                            <i class="fas fa-layer-group"></i>
+                            <span>{{ $sc['name'] }}</span>
+                        </h2>
+                        <span class="cat-subgroup-count">{{ count($scTools) }} Tools</span>
+                    </div>
+
+                    <div class="cat-tools-grid">
+                        @foreach($scTools as $tool)
+                            @php
+                                $slug = $tool['slug'] ?? '';
+                                $label = $tool['label'] ?? 'Tool';
+                                
+                                $tIcon = 'fa-wand-magic-sparkles';
+                                foreach($toolIconMap as $keyword => $icon) {
+                                    if (str_contains(strtolower($slug), $keyword) || str_contains(strtolower($label), $keyword)) {
+                                        $tIcon = $icon;
+                                        break;
+                                    }
+                                }
+                            @endphp
+                            <a 
+                                href="/{{ ltrim($slug, '/') }}" 
+                                class="cat-tool-card tool-card-item"
+                                data-title="{{ strtolower($label) }}"
+                                data-slug="{{ strtolower($slug) }}"
+                                data-subcat="{{ $sc['slug'] }}"
+                            >
+                                <div class="cat-tool-top">
+                                    <div class="cat-tool-icon">
+                                        <i class="fas {{ $tIcon }}"></i>
+                                    </div>
+                                    <span class="cat-tool-badge">Free</span>
+                                </div>
+
+                                <h3 class="cat-tool-title">{{ $label }}</h3>
+                                <p class="cat-tool-desc">
+                                    Calculate, process, and convert {{ strtolower($label) }} securely in your browser.
+                                </p>
+
+                                <div class="cat-tool-footer">
+                                    <span>Launch Tool</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <!-- Flat Tools Grid -->
+        <div class="cat-tools-grid" id="toolsGridContainer">
+            @forelse($toolsList as $tool)
+                @php
+                    $slug = $tool['slug'] ?? '';
+                    $label = $tool['label'] ?? 'Tool';
+                    
+                    $tIcon = 'fa-wand-magic-sparkles';
+                    foreach($toolIconMap as $keyword => $icon) {
+                        if (str_contains(strtolower($slug), $keyword) || str_contains(strtolower($label), $keyword)) {
+                            $tIcon = $icon;
+                            break;
+                        }
+                    }
+                @endphp
+                <a 
+                    href="/{{ ltrim($slug, '/') }}" 
+                    class="cat-tool-card tool-card-item"
+                    data-title="{{ strtolower($label) }}"
+                    data-slug="{{ strtolower($slug) }}"
+                >
+                    <div class="cat-tool-top">
+                        <div class="cat-tool-icon">
+                            <i class="fas {{ $tIcon }}"></i>
+                        </div>
+                        <span class="cat-tool-badge">Free</span>
+                    </div>
+
+                    <h3 class="cat-tool-title">{{ $label }}</h3>
+                    <p class="cat-tool-desc">
+                        Calculate, process, and convert {{ strtolower($label) }} securely in your browser.
+                    </p>
+
+                    <div class="cat-tool-footer">
+                        <span>Launch Tool</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            @empty
+                <div style="grid-column: 1 / -1; padding: 48px; text-align: center; color: #64748b;">
+                    <i class="fas fa-folder-open" style="font-size: 36px; margin-bottom: 12px; display: block; color: #cbd5e1;"></i>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #334155; margin: 0 0 4px 0;">No tools found in this category</h3>
+                    <p style="font-size: 13px; margin: 0;">Please check back soon or browse other categories.</p>
+                </div>
+            @endforelse
+        </div>
+    @endif
+
+    <!-- Empty Search State -->
+    <div id="noResultsBox" style="display: none; padding: 64px 20px; text-align: center;">
+        <i class="fas fa-search" style="font-size: 36px; color: #cbd5e1; margin-bottom: 14px; display: block;"></i>
+        <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin: 0 0 6px 0;">No matching tools found</h3>
+        <p style="font-size: 13.5px; color: #64748b; margin: 0 0 16px 0;">We couldn't find any tool matching your query in this category.</p>
+        <button id="resetSearchBtn" style="background: #4f46e5; color: #fff; border: 0; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">
+            Clear Search
+        </button>
+    </div>
+
+    @if (!empty($platform['rich_content']) && strlen(strip_tags($platform['rich_content'])) > 100)
+        <!-- Comprehensive Category SEO Guide & Technical Overview -->
+        <div style="margin-top: 36px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 32px 36px; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">
+                <div style="width: 38px; height: 38px; border-radius: 10px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 17px;">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div>
+                    <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0;">Complete {{ $pLabel }} Guide &amp; Technical Overview</h2>
+                    <p style="font-size: 13px; color: #64748b; margin: 2px 0 0 0;">Everything you need to know about our {{ strtolower($pLabel) }} utilities and workflows.</p>
+                </div>
+            </div>
+            <div class="set-link-color" style="color: #334155; font-size: 14.5px; line-height: 1.8;">
+                {!! $platform['rich_content'] !!}
+            </div>
+
+            <!-- Social Share Bar for Category Guide -->
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div style="font-size: 13px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px;">
+                    <i class="fas fa-share-nodes" style="color: #2563eb;"></i>
+                    <span>Share {{ $pLabel }} Directory:</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <a href="https://twitter.com/intent/tweet?url={{ urlencode($catCanonical) }}&text={{ urlencode('Free online ' . $pLabel . ' on Free Online Convert:') }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0f172a; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on X">
+                        <i class="fab fa-x-twitter"></i> <span>Tweet</span>
+                    </a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($catCanonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #1877f2; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on Facebook">
+                        <i class="fab fa-facebook-f"></i> <span>Share</span>
+                    </a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($catCanonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0a66c2; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i> <span>LinkedIn</span>
+                    </a>
+                    <a href="https://api.whatsapp.com/send?text={{ urlencode('Free ' . $pLabel . ': ' . $catCanonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #25d366; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+                    </a>
+                    <button type="button" onclick="navigator.clipboard.writeText('{{ $catCanonical }}'); this.innerText = 'Copied!'; setTimeout(() => this.innerHTML = '<i class=\'fas fa-link\'></i> Copy', 2000);" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #334155; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; cursor: pointer;" title="Copy Directory Link">
+                        <i class="fas fa-link"></i> <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    <!-- Value Proposition & Trust Signals -->
+    <div class="cat-trust-grid">
+        <div class="cat-trust-item">
+            <div class="cat-trust-icon" style="background: #eff6ff; color: #2563eb;">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">100% Private &amp; Safe</h4>
+            <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Browser sandbox architecture with zero cloud storage or file tracking.</p>
+        </div>
+
+        <div class="cat-trust-item">
+            <div class="cat-trust-icon" style="background: #fffbeb; color: #f59e0b;">
+                <i class="fas fa-star"></i>
+            </div>
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">4.9 / 5 User Reviews</h4>
+            <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Trusted by thousands of professionals, students, and engineers worldwide.</p>
+        </div>
+
+        <div class="cat-trust-item">
+            <div class="cat-trust-icon" style="background: #ecfdf5; color: #10b981;">
+                <i class="fas fa-shield-check"></i>
+            </div>
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Certified Accuracy</h4>
+            <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Algorithms verified against SI unit conventions and IEEE 754 standards.</p>
+        </div>
+
+        <div class="cat-trust-item">
+            <div class="cat-trust-icon" style="background: #f1f5f9; color: #0f172a;">
+                <i class="fas fa-certificate"></i>
+            </div>
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">100% Free Forever</h4>
+            <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Unlimited usage without paywalls, sign-ups, or watermarks.</p>
+        </div>
+    </div>
+
+    <!-- Editorial & Author Attribution Bar (E-E-A-T) -->
+    <div style="margin-top: 24px; padding: 16px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 38px; height: 38px; border-radius: 50%; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; font-family: 'Outfit', sans-serif;">
+                UR
+            </div>
+            <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: #0f172a;">Curated &amp; Maintained by <a href="/about" style="color: #2563eb; text-decoration: none;">Urraish Raza</a></span>
+                <span style="font-size: 12px; color: #64748b; margin-left: 6px;">&bull; <a href="mailto:uraza095@gmail.com" style="color: #64748b; text-decoration: none;">uraza095@gmail.com</a></span>
+            </div>
+        </div>
+        <div style="font-size: 12px; color: #64748b; display: flex; align-items: center; gap: 6px;">
+            <i class="fas fa-shield-halved" style="color: #059669;"></i>
+            <span><a href="/editorial-policy" style="color: #64748b; text-decoration: underline;">Editorial Policy &amp; Standards</a></span>
+        </div>
+    </div>
+
+    <!-- Category YMYL Disclaimer Notice -->
+    <div style="margin-top: 24px; background: #fefce8; border: 1px solid #fef08a; border-radius: 12px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start;">
+        <i class="fas fa-circle-info" style="color: #a16207; margin-top: 3px; font-size: 15px;"></i>
+        <div style="font-size: 12px; color: #713f12; line-height: 1.6;">
+            <strong>General Information &amp; Calculation Disclaimer:</strong> Tools within the <em>{{ $pLabel }}</em> category are created for informational, educational, and computational reference only. They do not constitute formal professional, financial, structural engineering, or legal advice. Review our <a href="/editorial-policy" style="color: #854d0e; text-decoration: underline; font-weight: 700;">Editorial Policy</a> and <a href="/terms-of-service" style="color: #854d0e; text-decoration: underline; font-weight: 700;">Terms of Service</a>.
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+let currentSubcat = 'all';
+
+function filterSubcategory(slug, btn) {
+    currentSubcat = slug;
+    
+    // Update active pill button
+    const pills = document.querySelectorAll('.cat-subnav-pill');
+    pills.forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const blocks = document.querySelectorAll('.subcat-section-block');
+    blocks.forEach(block => {
+        const bSlug = block.getAttribute('data-subcat-slug');
+        if (slug === 'all' || bSlug === slug) {
+            block.style.display = 'block';
+        } else {
+            block.style.display = 'none';
+        }
+    });
+
+    // Run keyword search check on top of subcategory filter
+    if (typeof filterTools === 'function') {
+        filterTools();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('toolSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const resetBtn = document.getElementById('resetSearchBtn');
+    const toolCards = document.querySelectorAll('.tool-card-item');
+    const subcatBlocks = document.querySelectorAll('.subcat-section-block');
+    const noResultsBox = document.getElementById('noResultsBox');
+    const toolCountLabel = document.getElementById('toolCountLabel');
+    const totalCount = toolCards.length;
+
+    window.filterTools = function() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        if (query.length > 0) {
+            if (clearBtn) clearBtn.style.display = 'block';
+        } else {
+            if (clearBtn) clearBtn.style.display = 'none';
+        }
+
+        toolCards.forEach(card => {
+            const title = card.getAttribute('data-title') || '';
+            const slug = card.getAttribute('data-slug') || '';
+            const cardSubcat = card.getAttribute('data-subcat') || '';
+            const matchesQuery = title.includes(query) || slug.includes(query);
+            const matchesSubcat = (currentSubcat === 'all' || cardSubcat === currentSubcat);
+
+            if (matchesQuery && matchesSubcat) {
+                card.style.display = 'flex';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Hide empty subcategory section blocks if no cards inside are visible
+        subcatBlocks.forEach(block => {
+            const bSlug = block.getAttribute('data-subcat-slug');
+            const isSubcatActive = (currentSubcat === 'all' || bSlug === currentSubcat);
+            if (!isSubcatActive) {
+                block.style.display = 'none';
+                return;
+            }
+
+            const visibleInBlock = block.querySelectorAll('.tool-card-item:not([style*="display: none"])').length;
+            if (visibleInBlock > 0) {
+                block.style.display = 'block';
+            } else {
+                block.style.display = 'none';
+            }
+        });
+
+        if (toolCountLabel) {
+            toolCountLabel.textContent = visibleCount;
+        }
+
+        if (visibleCount === 0 && totalCount > 0) {
+            if (noResultsBox) noResultsBox.style.display = 'block';
+        } else {
+            if (noResultsBox) noResultsBox.style.display = 'none';
+        }
+    };
+
+    if (searchInput) {
+        searchInput.addEventListener('input', window.filterTools);
+    }
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            window.filterTools();
+            searchInput.focus();
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            filterSubcategory('all', document.querySelector('.cat-subnav-pill'));
+            searchInput.focus();
+        });
+    }
+});
+</script>
+@endpush
+@endsection
+

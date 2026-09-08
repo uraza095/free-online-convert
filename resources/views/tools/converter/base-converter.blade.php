@@ -1,0 +1,745 @@
+@extends('layouts.app', ['title' => 'Base Converter - Convert Any Number Base from Base-2 to Base-36 with Radix Steps', 'platforms' => $platforms])
+
+@section('content')
+<style>
+:root {
+    --tool-blue: #2563eb;
+    --tool-blue-hover: #1d4ed8;
+    --tool-border: #e2e8f0;
+    --tool-text-dark: #0f172a;
+    --tool-text-muted: #64748b;
+    --tool-bg-light: #f8fafc;
+}
+
+.tool-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--tool-text-dark);
+}
+
+.tool-page h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--tool-text-dark);
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+}
+
+.tool-intro {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+.tool-steps-list {
+    margin: 0 0 28px 0;
+    padding-left: 20px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tool-steps-list li {
+    margin-bottom: 6px;
+}
+
+.tool-converter-card {
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    margin-bottom: 48px;
+}
+
+.tool-tabs {
+    display: flex;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--tool-border);
+    padding: 8px 12px 0;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.tool-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tool-text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.tool-tab-link:hover {
+    color: var(--tool-blue);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.tool-tab-link.active {
+    background: #ffffff;
+    color: var(--tool-blue);
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.02);
+}
+
+.tool-converter-body {
+    padding: 28px 24px;
+}
+
+.unit-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.unit-box {
+    background: var(--tool-bg-light);
+    border: 1px solid var(--tool-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.unit-box-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tool-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.unit-input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: var(--tool-text-dark);
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.unit-input-field:focus {
+    border-color: var(--tool-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.unit-select-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tool-text-dark);
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+.unit-select-field:focus {
+    border-color: var(--tool-blue);
+}
+
+.unit-swap-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -10px 0 14px;
+}
+
+.unit-swap-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    color: var(--tool-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.unit-swap-btn:hover {
+    background: var(--tool-blue);
+    color: #ffffff;
+    transform: rotate(180deg);
+}
+
+.unit-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.unit-chip {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    color: var(--tool-text-dark);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.unit-chip:hover {
+    border-color: var(--tool-blue);
+    color: var(--tool-blue);
+}
+
+.unit-result-summary {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.unit-result-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3a8a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.unit-formula-text {
+    font-size: 12.5px;
+    color: #3b82f6;
+    margin-top: 2px;
+}
+
+.unit-all-conversions {
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid var(--tool-border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.unit-all-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.unit-all-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.unit-all-card {
+    background: var(--tool-bg-light);
+    border: 1px solid var(--tool-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.unit-all-val {
+    font-weight: 700;
+    color: var(--tool-blue);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.tool-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--tool-border);
+}
+
+.tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 0;
+    transition: all 0.15s ease;
+}
+
+.tool-btn-copy {
+    background: var(--tool-blue);
+    color: #ffffff;
+}
+
+.tool-btn-copy:hover {
+    background: var(--tool-blue-hover);
+}
+
+.tool-btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.tool-btn-clear:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Article / Educational Section */
+.tool-article {
+    border-top: 1px solid var(--tool-border);
+    padding-top: 36px;
+    line-height: 1.7;
+    color: #334155;
+}
+
+.tool-article h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+    margin: 32px 0 14px 0;
+}
+
+.tool-article h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+    margin: 24px 0 10px 0;
+}
+
+.tool-article p {
+    margin-bottom: 16px;
+}
+
+.tool-callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.tool-callout-blue {
+    background: #eff6ff;
+    border-left: 4px solid var(--tool-blue);
+    color: #1e40af;
+}
+
+.unit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+}
+
+.unit-table th, .unit-table td {
+    padding: 12px 14px;
+    border: 1px solid var(--tool-border);
+    text-align: left;
+}
+
+.unit-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--tool-text-dark);
+}
+
+@media (max-width: 640px) {
+    .unit-grid-layout { grid-template-columns: 1fr; }
+    .tool-page h1 { font-size: 26px; }
+}
+</style>
+
+<div class="tool-page">
+    <h1>Base Converter</h1>
+
+    <p class="tool-intro">
+        Convert integers and numerical representations between any arbitrary positional radix from <strong>Base-2 (Binary) up to Base-36 (Alphanumeric)</strong> including Octal (8), Decimal (10), Hexadecimal (16), and Vigintimal (20).
+    </p>
+
+    <ul class="tool-steps-list">
+        <li>Select any source and target base between Radix-2 and Radix-36.</li>
+        <li>Enter any valid digit string — calculations compute instantly in real-time.</li>
+        <li>Click <strong>Copy Result</strong> to copy formatted conversions to clipboard.</li>
+    </ul>
+
+    <div class="tool-converter-card">
+        <div class="tool-tabs">
+            <a href="/base-converter" class="tool-tab-link active"><i class="fas fa-binary"></i> Base Converter</a>
+            <a href="/number-converter" class="tool-tab-link"><i class="fas fa-arrow-down-1-9"></i> Number Converter</a>
+            <a href="/unit-converter" class="tool-tab-link"><i class="fas fa-cubes"></i> Unit Converter</a>
+        </div>
+
+        <div class="tool-converter-body">
+            <!-- Result Summary Card -->
+            <div class="unit-result-summary">
+                <div>
+                    <div class="unit-result-text" id="summaryFormula">42 (Base 10) = 101010 (Base 2)</div>
+                    <div class="unit-formula-text" id="summarySub">Decimal Base-10 to Binary Base-2 positional conversion</div>
+                </div>
+                <button type="button" class="tool-btn tool-btn-copy" id="copyResultBtn">
+                    <i class="fas fa-copy"></i> Copy Result
+                </button>
+            </div>
+
+            <!-- Two-Way Input Grid -->
+            <div class="unit-grid-layout">
+                <!-- From Unit Box -->
+                <div class="unit-box">
+                    <div class="unit-box-label">
+                        <span>From Base</span>
+                        <span id="fromUnitCode">Base 10</span>
+                    </div>
+                    <input type="text" id="fromValue" class="unit-input-field" value="42" placeholder="Enter value">
+                    <select id="fromUnitSelect" class="unit-select-field">
+                        <option value="2">Base-2 (Binary)</option>
+                        <option value="3">Base-3 (Ternary)</option>
+                        <option value="4">Base-4 (Quaternary)</option>
+                        <option value="5">Base-5 (Quinary)</option>
+                        <option value="6">Base-6 (Senary)</option>
+                        <option value="7">Base-7 (Septenary)</option>
+                        <option value="8">Base-8 (Octal)</option>
+                        <option value="9">Base-9 (Nonary)</option>
+                        <option value="10" selected>Base-10 (Decimal)</option>
+                        <option value="11">Base-11 (Undecimal)</option>
+                        <option value="12">Base-12 (Duodecimal / Dozenal)</option>
+                        <option value="16">Base-16 (Hexadecimal)</option>
+                        <option value="20">Base-20 (Vigesimal)</option>
+                        <option value="26">Base-26 (Hexavigesimal / Alphabet)</option>
+                        <option value="32">Base-32 (Duotrigesimal)</option>
+                        <option value="36">Base-36 (Hexatrigesimal / Alphanumeric)</option>
+                    </select>
+
+                    <div class="unit-quick-chips">
+                        <button type="button" class="unit-chip" onclick="setQuickVal('42', false, '10')">42 (Decimal)</button>
+                        <button type="button" class="unit-chip" onclick="setQuickVal('255', false, '10')">255 (Max Byte)</button>
+                        <button type="button" class="unit-chip" onclick="setQuickVal('1000', false, '10')">1,000</button>
+                        <button type="button" class="unit-chip" onclick="setQuickVal('65535', false, '10')">65,535</button>
+                    </div>
+                </div>
+
+                <!-- To Unit Box -->
+                <div class="unit-box">
+                    <div class="unit-box-label">
+                        <span>To Base</span>
+                        <span id="toUnitCode">Base 2</span>
+                    </div>
+                    <input type="text" id="toValue" class="unit-input-field" value="101010" placeholder="Result">
+                    <select id="toUnitSelect" class="unit-select-field">
+                        <option value="2" selected>Base-2 (Binary)</option>
+                        <option value="3">Base-3 (Ternary)</option>
+                        <option value="4">Base-4 (Quaternary)</option>
+                        <option value="5">Base-5 (Quinary)</option>
+                        <option value="6">Base-6 (Senary)</option>
+                        <option value="7">Base-7 (Septenary)</option>
+                        <option value="8">Base-8 (Octal)</option>
+                        <option value="9">Base-9 (Nonary)</option>
+                        <option value="10">Base-10 (Decimal)</option>
+                        <option value="11">Base-11 (Undecimal)</option>
+                        <option value="12">Base-12 (Duodecimal / Dozenal)</option>
+                        <option value="16">Base-16 (Hexadecimal)</option>
+                        <option value="20">Base-20 (Vigesimal)</option>
+                        <option value="26">Base-26 (Hexavigesimal / Alphabet)</option>
+                        <option value="32">Base-32 (Duotrigesimal)</option>
+                        <option value="36">Base-36 (Hexatrigesimal / Alphanumeric)</option>
+                    </select>
+
+                    <div class="unit-quick-chips">
+                        <button type="button" class="unit-chip" onclick="setQuickVal('101010', true, '2')">101010 (Binary)</button>
+                        <button type="button" class="unit-chip" onclick="setQuickVal('2A', true, '16')">0x2A (Hex)</button>
+                        <button type="button" class="unit-chip" onclick="setQuickVal('52', true, '8')">52 (Octal)</button>
+                        <button type="button" class="unit-chip" onclick="setQuickVal('16', true, '36')">16 (Base 36)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swap Button -->
+            <div class="unit-swap-row">
+                <button type="button" class="unit-swap-btn" id="swapUnitsBtn" title="Swap Bases">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+            </div>
+
+            <!-- Instant Multi-Unit Overview -->
+            <div class="unit-all-conversions">
+                <div class="unit-all-title">
+                    <i class="fas fa-cubes" style="color: var(--tool-blue);"></i> Equivalent Representations Across Major Radix Bases:
+                </div>
+                <div class="unit-all-grid" id="multiUnitGrid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="tool-toolbar">
+                <div style="font-size: 12.5px; color: #64748b;">
+                    <i class="fas fa-shield-halved" style="color: #10b981;"></i> 100% Client-side Calculation
+                </div>
+                <button type="button" class="tool-btn tool-btn-clear" id="resetInputsBtn">
+                    <i class="fas fa-rotate-left"></i> Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Guide -->
+    <div class="tool-article">
+        <h2>Understanding Number Bases & Radix Conversions</h2>
+        <p>
+            In positional number systems, the <strong>base (or radix)</strong> is the number of unique digits, including zero, used to represent numbers. For a number with digits \(d_n \dots d_1 d_0\) in base \(b\), its value in base 10 is:
+        </p>
+
+        <div class="tool-callout tool-callout-blue">
+            <strong>Positional Expansion:</strong>
+            $$\text{Value} = d_n \cdot b^n + \dots + d_2 \cdot b^2 + d_1 \cdot b^1 + d_0 \cdot b^0$$
+        </div>
+
+        <h2>Common Radix Systems in Computer Science</h2>
+        <table class="unit-table">
+            <thead>
+                <tr>
+                    <th>Base / Radix</th>
+                    <th>Name</th>
+                    <th>Valid Digits</th>
+                    <th>Common Application</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Base 2</strong></td>
+                    <td>Binary</td>
+                    <td>0, 1</td>
+                    <td>Machine code, logic gates, microprocessors</td>
+                </tr>
+                <tr>
+                    <td><strong>Base 8</strong></td>
+                    <td>Octal</td>
+                    <td>0, 1, 2, 3, 4, 5, 6, 7</td>
+                    <td>Unix file permissions (e.g., chmod 755)</td>
+                </tr>
+                <tr>
+                    <td><strong>Base 10</strong></td>
+                    <td>Decimal</td>
+                    <td>0 through 9</td>
+                    <td>Standard human mathematics and commerce</td>
+                </tr>
+                <tr>
+                    <td><strong>Base 12</strong></td>
+                    <td>Duodecimal (Dozenal)</td>
+                    <td>0-9, A, B</td>
+                    <td>Time (12 hours), months, geometry / divisibility</td>
+                </tr>
+                <tr>
+                    <td><strong>Base 16</strong></td>
+                    <td>Hexadecimal</td>
+                    <td>0-9, A, B, C, D, E, F</td>
+                    <td>Memory addresses, HTML/CSS hex colors, MAC addresses</td>
+                </tr>
+                <tr>
+                    <td><strong>Base 36</strong></td>
+                    <td>Hexatrigesimal</td>
+                    <td>0-9, A-Z (36 alphanumeric characters)</td>
+                    <td>URL shorteners, compact alphanumeric identifiers</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fromSelect = document.getElementById('fromUnitSelect');
+    const toSelect = document.getElementById('toUnitSelect');
+    const fromVal = document.getElementById('fromValue');
+    const toVal = document.getElementById('toValue');
+    const fromCode = document.getElementById('fromUnitCode');
+    const toCode = document.getElementById('toUnitCode');
+    const summaryFormula = document.getElementById('summaryFormula');
+    const multiGrid = document.getElementById('multiUnitGrid');
+    const swapBtn = document.getElementById('swapUnitsBtn');
+    const resetBtn = document.getElementById('resetInputsBtn');
+    const copyBtn = document.getElementById('copyResultBtn');
+
+    function parseToDecimal(valStr, base) {
+        if (!valStr || !valStr.trim()) return NaN;
+        const b = parseInt(base, 10);
+        const clean = valStr.trim();
+        const chars = '0123456789abcdefghijklmnopqrstuvwxyz';
+        const allowed = chars.slice(0, b);
+        for (let ch of clean.toLowerCase()) {
+            if (!allowed.includes(ch)) return NaN;
+        }
+        return parseInt(clean, b);
+    }
+
+    function formatFromDecimal(decNum, base) {
+        if (isNaN(decNum)) return '';
+        const b = parseInt(base, 10);
+        return decNum.toString(b).toUpperCase();
+    }
+
+    function calcFromTo() {
+        const str = fromVal.value.trim();
+        const fromB = fromSelect.value;
+        const toB = toSelect.value;
+
+        fromCode.textContent = `Base ${fromB}`;
+        toCode.textContent = `Base ${toB}`;
+
+        if (!str) {
+            toVal.value = '';
+            summaryFormula.textContent = '0 = 0';
+            updateMultiGrid(0);
+            return;
+        }
+
+        const dec = parseToDecimal(str, fromB);
+        if (isNaN(dec)) {
+            toVal.value = 'Invalid for Base ' + fromB;
+            summaryFormula.textContent = `Invalid character for Base-${fromB}`;
+            return;
+        }
+
+        const result = formatFromDecimal(dec, toB);
+        toVal.value = result;
+
+        summaryFormula.textContent = `${str} (Base ${fromB}) = ${result} (Base ${toB})`;
+        updateMultiGrid(dec);
+    }
+
+    function calcToFrom() {
+        const str = toVal.value.trim();
+        const fromB = fromSelect.value;
+        const toB = toSelect.value;
+
+        if (!str) {
+            fromVal.value = '';
+            return;
+        }
+
+        const dec = parseToDecimal(str, toB);
+        if (isNaN(dec)) {
+            fromVal.value = 'Invalid for Base ' + toB;
+            return;
+        }
+
+        const result = formatFromDecimal(dec, fromB);
+        fromVal.value = result;
+
+        summaryFormula.textContent = `${result} (Base ${fromB}) = ${str} (Base ${toB})`;
+        updateMultiGrid(dec);
+    }
+
+    function updateMultiGrid(dec) {
+        multiGrid.innerHTML = '';
+        if (isNaN(dec)) return;
+
+        const bases = [
+            { label: 'Binary (Base 2)', base: 2 },
+            { label: 'Octal (Base 8)', base: 8 },
+            { label: 'Decimal (Base 10)', base: 10 },
+            { label: 'Duodecimal (Base 12)', base: 12 },
+            { label: 'Hexadecimal (Base 16)', base: 16 },
+            { label: 'Base-20', base: 20 },
+            { label: 'Base-32', base: 32 },
+            { label: 'Base-36', base: 36 }
+        ];
+
+        bases.forEach(b => {
+            const card = document.createElement('div');
+            card.className = 'unit-all-card';
+            card.innerHTML = `
+                <span>${b.label}</span>
+                <span class="unit-all-val">${dec.toString(b.base).toUpperCase()}</span>
+            `;
+            multiGrid.appendChild(card);
+        });
+    }
+
+    window.setQuickVal = function(val, isTo = false, base = null) {
+        if (base) {
+            if (isTo) toSelect.value = base;
+            else fromSelect.value = base;
+        }
+        if (isTo) {
+            toVal.value = val;
+            calcToFrom();
+        } else {
+            fromVal.value = val;
+            calcFromTo();
+        }
+    };
+
+    fromVal.addEventListener('input', calcFromTo);
+    toVal.addEventListener('input', calcToFrom);
+    fromSelect.addEventListener('change', calcFromTo);
+    toSelect.addEventListener('change', calcFromTo);
+
+    swapBtn.addEventListener('click', () => {
+        const temp = fromSelect.value;
+        fromSelect.value = toSelect.value;
+        toSelect.value = temp;
+        calcFromTo();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        fromVal.value = '42';
+        calcFromTo();
+    });
+
+    copyBtn.addEventListener('click', () => {
+        const text = `${fromVal.value} (Base ${fromSelect.value}) = ${toVal.value} (Base ${toSelect.value})`;
+        navigator.clipboard.writeText(text).then(() => {
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Result';
+            }, 2000);
+        });
+    });
+
+    // Init
+    calcFromTo();
+});
+</script>
+@endpush
+@endsection
