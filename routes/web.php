@@ -6206,6 +6206,7 @@ Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedT
         'instagram-stylish-name-generator' => 'instagram-username-generator',
         'number-sequence-calculator' => 'sequence-calculator',
         'quadratic-formula-calculator' => 'quadratic-equation-calculator',
+        'log-calculator' => 'logarithm-calculator',
     ];
     if (isset($redirects[$toolSlug])) {
         return redirect('/'.$redirects[$toolSlug], 301);
