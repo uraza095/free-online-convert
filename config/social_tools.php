@@ -212,6 +212,7 @@ return [
             ['slug' => 'auto-loan-calculator', 'label' => 'Auto Loan Calculator'],
             ['slug' => 'personal-loan-calculator', 'label' => 'Personal Loan Calculator'],
             ['slug' => 'business-loan-calculator', 'label' => 'Business Loan Calculator'],
+            ['slug' => 'boat-loan-calculator', 'label' => 'Boat Loan Calculator'],
             ['slug' => 'debt-to-income-ratio-calculator', 'label' => 'Debt-to-Income Ratio Calculator'],
             ['slug' => 'investment-calculator', 'label' => 'Investment Calculator'],
             ['slug' => 'savings-calculator', 'label' => 'Savings Calculator'],
