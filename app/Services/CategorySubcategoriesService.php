@@ -156,13 +156,19 @@ class CategorySubcategoriesService
                     ],
                 ],
                 [
+                    'name' => 'Scientific & Engineering Calculators',
+                    'slug' => 'scientific-calculators',
+                    'patterns' => [
+                        '*scientific*', '*exponent*', '*logarithm*', '*square-root*', '*cube-root*'
+                    ],
+                ],
+                [
                     'name' => 'Math, Algebra & Statistics',
                     'slug' => 'math-algebra-statistics',
                     'patterns' => [
                         '*percentage*', '*fraction*', '*decimal*', '*ratio*', '*proportion*',
                         '*average*', '*mean-median*', '*standard-deviation*', '*statistics*', '*probability*',
                         '*algebra*', '*linear-equation*', '*quadratic*', '*equation-solver*',
-                        '*square-root*', '*cube-root*', '*exponent*', '*logarithm*', '*scientific*',
                         '*basic-calculator*', '*sequence*', '*pythagorean*', '*prime-number*',
                         '*permutation*', '*combination*', '*factorial*', '*gcf*', '*lcm*'
                     ],
