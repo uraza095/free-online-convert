@@ -217,6 +217,7 @@ return [
             ['slug' => 'simple-interest-calculator', 'label' => 'Simple Interest Calculator'],
             ['slug' => 'interest-rate-calculator', 'label' => 'Interest Rate Calculator'],
             ['slug' => 'investment-return-calculator', 'label' => 'Investment Return Calculator'],
+            ['slug' => 'average-return-calculator', 'label' => 'Average Return Calculator'],
             ['slug' => 'stock-calculator', 'label' => 'Stock Calculator'],
             ['slug' => 'dividend-calculator', 'label' => 'Dividend Calculator'],
             ['slug' => 'retirement-calculator', 'label' => 'Retirement Calculator'],
