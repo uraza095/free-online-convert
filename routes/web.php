@@ -6202,6 +6202,7 @@ Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedT
         'temperature' => 'color-temperature-converter',
         'body-fat-percentage-calculator' => 'body-fat-calculator',
         'fat-free-mass-calculator' => 'lean-body-mass-calculator',
+        'currency-calculator' => 'currency-converter',
     ];
     if (isset($redirects[$toolSlug])) {
         return redirect('/'.$redirects[$toolSlug], 301);

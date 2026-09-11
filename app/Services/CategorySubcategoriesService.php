@@ -136,7 +136,7 @@ class CategorySubcategoriesService
                     'name' => 'Financial Calculators',
                     'slug' => 'financial-calculators',
                     'patterns' => [
-                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*interest*', '*retirement*', '*investment*', '*split-bill*', '*rent*'
+                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*interest*', '*retirement*', '*investment*', '*currency*', '*split-bill*', '*rent*'
                     ],
                 ],
                 [
@@ -272,6 +272,13 @@ class CategorySubcategoriesService
                     'slug' => 'numbers-math',
                     'patterns' => [
                         '*number*', '*base-converter*', '*binary*', '*decimal*', '*hexadecimal*', '*fraction*', '*percentage-to*', '*unit-converter*'
+                    ],
+                ],
+                [
+                    'name' => 'Currency & Financial Converters',
+                    'slug' => 'currency-finance-converters',
+                    'patterns' => [
+                        '*currency*', '*money*', '*exchange*'
                     ],
                 ],
                 [
