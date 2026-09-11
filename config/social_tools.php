@@ -211,6 +211,7 @@ return [
             ['slug' => 'emi-calculator', 'label' => 'EMI Calculator'],
             ['slug' => 'auto-loan-calculator', 'label' => 'Auto Loan Calculator'],
             ['slug' => 'personal-loan-calculator', 'label' => 'Personal Loan Calculator'],
+            ['slug' => 'business-loan-calculator', 'label' => 'Business Loan Calculator'],
             ['slug' => 'investment-calculator', 'label' => 'Investment Calculator'],
             ['slug' => 'savings-calculator', 'label' => 'Savings Calculator'],
             ['slug' => 'compound-interest-calculator', 'label' => 'Compound Interest Calculator'],
