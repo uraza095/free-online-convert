@@ -136,7 +136,7 @@ class CategorySubcategoriesService
                     'name' => 'Financial Calculators',
                     'slug' => 'financial-calculators',
                     'patterns' => [
-                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*repay*', '*interest*', '*retirement*', '*401k*', '*pension*', '*annuity*', '*credit-card*', '*credit-cards*', '*debt*', '*student*', '*college*', '*cd-calculator*', '*bond*', '*fund*', '*roth*', '*ira*', '*rmd*', '*vat*', '*social-security*', '*investment*', '*savings*', '*inflation*', '*finance-calculator*', '*salary-calculator*', '*afford*', '*currency*', '*marriage*', '*income-tax*', '*sales-tax*', '*estate*', '*inheritance*', '*split-bill*', '*rent*'
+                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*repay*', '*interest*', '*retirement*', '*401k*', '*pension*', '*annuity*', '*credit-card*', '*credit-cards*', '*debt*', '*student*', '*college*', '*cd-calculator*', '*bond*', '*fund*', '*roth*', '*ira*', '*rmd*', '*vat*', '*depreciation*', '*social-security*', '*investment*', '*savings*', '*inflation*', '*finance-calculator*', '*salary-calculator*', '*afford*', '*currency*', '*marriage*', '*income-tax*', '*sales-tax*', '*estate*', '*inheritance*', '*split-bill*', '*rent*'
                     ],
                 ],
                 [
@@ -152,7 +152,7 @@ class CategorySubcategoriesService
                     'slug' => 'salary-tax-business',
                     'patterns' => [
                         '*salary*', '*hourly*', '*overtime*', '*income-tax*', '*tax*', '*sales-tax*',
-                        '*vat*', '*profit*', '*margin*', '*markup*', '*discount*', '*break-even*'
+                        '*vat*', '*depreciation*', '*profit*', '*margin*', '*markup*', '*discount*', '*break-even*'
                     ],
                 ],
                 [
