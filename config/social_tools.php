@@ -238,6 +238,7 @@ return [
             ['slug' => 'percentage-calculator', 'label' => 'Percentage Calculator'],
             ['slug' => 'percentage-increase-calculator', 'label' => 'Percentage Increase Calculator'],
             ['slug' => 'percentage-decrease-calculator', 'label' => 'Percentage Decrease Calculator'],
+            ['slug' => 'percent-error-calculator', 'label' => 'Percent Error Calculator'],
             ['slug' => 'discount-calculator', 'label' => 'Discount Calculator'],
             ['slug' => 'markup-calculator', 'label' => 'Markup Calculator'],
             ['slug' => 'margin-calculator', 'label' => 'Margin Calculator'],

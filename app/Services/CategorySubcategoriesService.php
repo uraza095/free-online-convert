@@ -166,7 +166,7 @@ class CategorySubcategoriesService
                     'name' => 'Math, Algebra & Statistics',
                     'slug' => 'math-algebra-statistics',
                     'patterns' => [
-                        '*percentage*', '*fraction*', '*decimal*', '*ratio*', '*proportion*',
+                        '*percentage*', '*percent*', '*fraction*', '*decimal*', '*ratio*', '*proportion*',
                         '*average*', '*mean-median*', '*standard-deviation*', '*statistics*', '*probability*',
                         '*algebra*', '*linear-equation*', '*quadratic*', '*equation-solver*',
                         '*basic-calculator*', '*sequence*', '*pythagorean*', '*prime-number*',
