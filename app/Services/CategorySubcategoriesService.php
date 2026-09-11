@@ -136,7 +136,7 @@ class CategorySubcategoriesService
                     'name' => 'Financial Calculators',
                     'slug' => 'financial-calculators',
                     'patterns' => [
-                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*repay*', '*interest*', '*retirement*', '*401k*', '*pension*', '*annuity*', '*credit-card*', '*credit-cards*', '*debt*', '*social-security*', '*investment*', '*savings*', '*inflation*', '*finance-calculator*', '*salary-calculator*', '*afford*', '*currency*', '*marriage*', '*income-tax*', '*sales-tax*', '*estate*', '*inheritance*', '*split-bill*', '*rent*'
+                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*repay*', '*interest*', '*retirement*', '*401k*', '*pension*', '*annuity*', '*credit-card*', '*credit-cards*', '*debt*', '*student*', '*college*', '*social-security*', '*investment*', '*savings*', '*inflation*', '*finance-calculator*', '*salary-calculator*', '*afford*', '*currency*', '*marriage*', '*income-tax*', '*sales-tax*', '*estate*', '*inheritance*', '*split-bill*', '*rent*'
                     ],
                 ],
                 [
