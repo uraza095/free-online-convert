@@ -154,82 +154,328 @@
         <link rel="icon" type="image/png" href="{{ asset('/favicon.png') }}">
         <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1.5">
         <style>
+            /* Modern Header Redesign */
             .topbar {
+                position: sticky;
+                top: 0;
+                z-index: 100;
                 width: 100% !important;
-                background: #fff;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+                box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+                transition: all 0.2s ease;
             }
             .topbarInner {
                 width: 100% !important;
-                max-width: 100% !important;
-                padding: 10px 24px !important;
+                max-width: 1360px !important;
+                margin: 0 auto !important;
+                padding: 12px 24px !important;
                 box-sizing: border-box !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
-                gap: 20px !important;
+                gap: 24px !important;
             }
+            .brand {
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 12px !important;
+                text-decoration: none !important;
+                flex-shrink: 0;
+            }
+            .brandIconWrap {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #4338ca 100%);
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 17px;
+                box-shadow: 0 6px 16px -2px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+                transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+            .brand:hover .brandIconWrap {
+                transform: rotate(-10deg) scale(1.05);
+            }
+            .brandTextWrap {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.15;
+            }
+            .brandTitle {
+                font-family: 'Outfit', sans-serif;
+                font-weight: 800;
+                font-size: 21px;
+                letter-spacing: -0.035em;
+                color: #0f172a;
+            }
+            .brandTitle .brandAccent {
+                background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .brandTagline {
+                font-size: 10px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: #64748b;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+            .brandTagline .liveDot {
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: #10b981;
+                display: inline-block;
+                box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+            }
+            .headerSearch {
+                flex: 1;
+                max-width: 480px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                background: #f1f5f9;
+                border: 1px solid #e2e8f0;
+                border-radius: 14px;
+                padding: 6px 14px;
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .headerSearch:focus-within {
+                background: #ffffff;
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+            }
+            .headerSearch i.search-icon {
+                color: #64748b;
+                font-size: 14px;
+                margin-right: 10px;
+                transition: color 0.15s ease;
+            }
+            .headerSearch:focus-within i.search-icon {
+                color: #2563eb;
+            }
+            .headerSearch input {
+                border: none;
+                width: 100%;
+                outline: 0;
+                background: transparent;
+                font-weight: 500;
+                color: #0f172a;
+                font-size: 13.5px;
+                font-family: var(--font-sans);
+            }
+            .headerSearch input::placeholder {
+                color: #94a3b8;
+            }
+            .headerSearchKbd {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                height: 22px;
+                min-width: 22px;
+                padding: 0 6px;
+                border-radius: 6px;
+                border: 1px solid #cbd5e1;
+                color: #64748b;
+                background: #ffffff;
+                font-weight: 700;
+                font-size: 11px;
+                line-height: 1;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+                cursor: pointer;
+                transition: all 0.15s ease;
+            }
+            .headerSearchKbd:hover {
+                border-color: #94a3b8;
+                color: #1e293b;
+            }
+            .headerSearchDropdown {
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                box-shadow: 0 20px 35px -5px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(226, 232, 240, 0.8);
+                z-index: 100;
+                max-height: 380px;
+                overflow-y: auto;
+                display: none;
+            }
+            .headerSearchDropdown.active {
+                display: block;
+            }
+            .headerNavActionLinks {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .headerNavActionLinks a {
+                color: #475569;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 13px;
+                padding: 6px 10px;
+                border-radius: 8px;
+                transition: all 0.15s ease;
+            }
+            .headerNavActionLinks a:hover {
+                color: #2563eb;
+                background: #eff6ff;
+            }
+            .headerSocialIcons {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding-left: 12px;
+                border-left: 1px solid #e2e8f0;
+            }
+            .headerSocialBtn {
+                width: 30px;
+                height: 30px;
+                border-radius: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                text-decoration: none;
+                transition: all 0.15s ease;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+            }
+            .headerSocialBtn.ig { color: #db2777; }
+            .headerSocialBtn.ig:hover { background: #fdf2f8; border-color: #fbcfe8; transform: translateY(-1px); }
+            .headerSocialBtn.fb { color: #2563eb; }
+            .headerSocialBtn.fb:hover { background: #eff6ff; border-color: #bfdbfe; transform: translateY(-1px); }
+            .headerSocialBtn.yt { color: #dc2626; }
+            .headerSocialBtn.yt:hover { background: #fef2f2; border-color: #fecaca; transform: translateY(-1px); }
+            .headerSocialBtn.tt { color: #0f172a; }
+            .headerSocialBtn.tt:hover { background: #f1f5f9; border-color: #cbd5e1; transform: translateY(-1px); }
+
+            /* Category sub-navigation bar */
             .headerNavBar {
                 width: 100% !important;
-                background: #f8fafc !important;
+                background: #ffffff !important;
                 border-top: 1px solid #f1f5f9 !important;
-                border-bottom: 1px solid #e2e8f0 !important;
                 position: relative !important;
-                z-index: 40 !important;
+                z-index: 90 !important;
             }
             .headerNavInner {
                 width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 6px 20px !important;
+                max-width: 1360px !important;
+                margin: 0 auto !important;
+                padding: 8px 24px !important;
                 box-sizing: border-box !important;
                 display: flex !important;
-                flex-wrap: wrap !important;
                 align-items: center !important;
                 justify-content: flex-start !important;
-                gap: 4px 6px !important;
-                overflow: visible !important;
+                gap: 8px !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .headerNavInner::-webkit-scrollbar {
+                display: none;
             }
             .headerNavItem {
                 display: inline-flex !important;
                 align-items: center !important;
-                gap: 6px !important;
-                padding: 6px 11px !important;
-                border-radius: 7px !important;
-                color: #334155 !important;
+                gap: 7px !important;
+                padding: 6px 13px !important;
+                border-radius: 99px !important;
+                color: #475569 !important;
                 font-weight: 600 !important;
-                font-size: 12.5px !important;
+                font-size: 13px !important;
                 white-space: nowrap !important;
                 cursor: pointer !important;
-                transition: all 0.15s ease !important;
+                transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
                 text-decoration: none !important;
-                background: transparent;
+                background: #f8fafc !important;
+                border: 1px solid #e2e8f0 !important;
+                flex-shrink: 0;
             }
             .headerNavItem:hover {
-                background: #ffffff !important;
-                color: #2563eb !important;
-                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+                background: #eff6ff !important;
+                border-color: #bfdbfe !important;
+                color: #1d4ed8 !important;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px -2px rgba(37, 99, 235, 0.12) !important;
+            }
+            .headerNavItem.active,
+            .headerNavItem:first-child {
+                background: #0f172a !important;
+                border-color: #0f172a !important;
+                color: #ffffff !important;
+                box-shadow: 0 3px 8px -2px rgba(15, 23, 42, 0.2) !important;
+            }
+            .headerNavItem:first-child:hover {
+                background: #1e293b !important;
+                color: #ffffff !important;
             }
             .headerNavItem i {
-                font-size: 13px !important;
+                font-size: 12px !important;
                 color: #64748b !important;
                 transition: color 0.15s ease !important;
+            }
+            .headerNavItem:first-child i {
+                color: #94a3b8 !important;
             }
             .headerNavItem:hover i {
                 color: #2563eb !important;
             }
-            @media (max-width: 820px) {
+            .headerNavItem:first-child:hover i {
+                color: #ffffff !important;
+            }
+
+            @media (max-width: 980px) {
                 .topbarInner {
                     padding: 10px 16px !important;
-                    gap: 12px !important;
+                    gap: 14px !important;
                     flex-wrap: wrap !important;
                 }
+                .headerSearch {
+                    order: 3;
+                    max-width: 100%;
+                    width: 100%;
+                }
+                .headerNavActionLinks {
+                    gap: 10px;
+                }
                 .headerNavInner {
-                    padding: 6px 12px !important;
-                    gap: 4px 5px !important;
+                    padding: 6px 16px !important;
+                    gap: 6px !important;
                 }
                 .headerNavItem {
-                    padding: 5px 9px !important;
+                    padding: 5px 11px !important;
                     font-size: 12px !important;
+                }
+            }
+            @media (max-width: 600px) {
+                .headerSocialIcons {
+                    display: none;
+                }
+                .brandTitle {
+                    font-size: 19px;
+                }
+                .brandIconWrap {
+                    width: 36px;
+                    height: 36px;
+                    font-size: 15px;
+                }
+                .headerNavActionLinks a {
+                    padding: 4px 6px;
+                    font-size: 12px;
                 }
             }
         </style>
@@ -239,45 +485,49 @@
         <header class="topbar">
             <div class="topbarInner">
                 <a class="brand" href="/">
-                    <div class="brandIcon"><i class="fas fa-arrow-right-arrow-left"></i></div>
-                    <span>Free<span class="brand-highlight">Online</span>Convert</span>
+                    <div class="brandIconWrap"><i class="fas fa-bolt"></i></div>
+                    <div class="brandTextWrap">
+                        <span class="brandTitle">Free<span class="brandAccent">Online</span>Convert</span>
+                        <span class="brandTagline"><span class="liveDot"></span>Fast, Free & Private</span>
+                    </div>
                 </a>
                 <form class="headerSearch" action="/search" method="GET" role="search" id="headerSearchForm" autocomplete="off">
                     <i class="fas fa-search search-icon" aria-hidden="true"></i>
-                    <input type="search" name="q" id="headerSearchInput" placeholder="Search tools - type anything you need ..." aria-label="Search tools" value="{{ request('q') ?? '' }}">
+                    <input type="search" name="q" id="headerSearchInput" placeholder="Search calculators, converters & tools..." aria-label="Search tools" value="{{ request('q') ?? '' }}">
                     <span class="headerSearchKbd" title="Press / to search">/</span>
                     <div class="headerSearchDropdown" id="headerSearchDropdown">
                         <div id="headerSearchResultsList"></div>
                     </div>
                 </form>
-                <nav class="headerTopLinks" aria-label="Top links">
-                    <a href="/about">About Us</a>
-                    <a href="/contact">Contact Us</a>
-                    <a href="/privacy-policy">Privacy Policy</a>
+                <div class="headerNavActionLinks">
+                    <a href="/about">About</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/privacy-policy">Privacy</a>
                     @php
                         $siteSocialLinks = \App\Services\SettingService::getSocialLinks();
                     @endphp
-                    <div class="headerTopSocials" style="display:inline-flex;align-items:center;gap:10px;margin-left:6px;padding-left:10px;border-left:1px solid #e2e8f0;">
-                        <span style="font-size:12px;color:#64748b;font-weight:600;">Follow:</span>
-                        @if(!empty($siteSocialLinks['instagram']))
-                            <a href="{{ $siteSocialLinks['instagram'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" style="padding:4px;color:#e1306c;font-size:14px;display:inline-flex;align-items:center;"><i class="fab fa-instagram"></i></a>
-                        @endif
-                        @if(!empty($siteSocialLinks['facebook']))
-                            <a href="{{ $siteSocialLinks['facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook" style="padding:4px;color:#1877f2;font-size:14px;display:inline-flex;align-items:center;"><i class="fab fa-facebook"></i></a>
-                        @endif
-                        @if(!empty($siteSocialLinks['youtube']))
-                            <a href="{{ $siteSocialLinks['youtube'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow us on YouTube" style="padding:4px;color:#ff0000;font-size:14px;display:inline-flex;align-items:center;"><i class="fab fa-youtube"></i></a>
-                        @endif
-                        @if(!empty($siteSocialLinks['tiktok']))
-                            <a href="{{ $siteSocialLinks['tiktok'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow us on TikTok" style="padding:4px;color:#0f172a;font-size:14px;display:inline-flex;align-items:center;"><i class="fab fa-tiktok"></i></a>
-                        @endif
-                    </div>
-                </nav>
+                    @if(!empty($siteSocialLinks['instagram']) || !empty($siteSocialLinks['facebook']) || !empty($siteSocialLinks['youtube']) || !empty($siteSocialLinks['tiktok']))
+                        <div class="headerSocialIcons">
+                            @if(!empty($siteSocialLinks['instagram']))
+                                <a href="{{ $siteSocialLinks['instagram'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn ig" aria-label="Instagram" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                            @endif
+                            @if(!empty($siteSocialLinks['facebook']))
+                                <a href="{{ $siteSocialLinks['facebook'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn fb" aria-label="Facebook" title="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                            @endif
+                            @if(!empty($siteSocialLinks['youtube']))
+                                <a href="{{ $siteSocialLinks['youtube'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn yt" aria-label="YouTube" title="Subscribe to YouTube"><i class="fab fa-youtube"></i></a>
+                            @endif
+                            @if(!empty($siteSocialLinks['tiktok']))
+                                <a href="{{ $siteSocialLinks['tiktok'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn tt" aria-label="TikTok" title="Follow us on TikTok"><i class="fab fa-tiktok"></i></a>
+                            @endif
+                        </div>
+                    @endif
+                </div>
             </div>
             <div class="headerNavBar">
-                <nav class="headerNavInner" aria-label="Categories">
-                    <a class="headerNavItem" href="/">
-                        <i class="fas fa-border-all" aria-hidden="true"></i>
+                <nav class="headerNavInner" aria-label="Tool Categories">
+                    <a class="headerNavItem {{ request()->is('/') ? 'active' : '' }}" href="/">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i>
                         <span>All Tools</span>
                     </a>
 
@@ -288,7 +538,7 @@
                             'calculator' => 'fa-calculator',
                             'construction' => 'fa-helmet-safety',
                             'construction-engineering' => 'fa-helmet-safety',
-                            'converter' => 'fa-exchange-alt',
+                            'converter' => 'fa-arrow-right-arrow-left',
                             'generator' => 'fa-wand-magic-sparkles',
                             'colors' => 'fa-palette',
                             'tiktok' => 'fa-tiktok fab',
@@ -297,7 +547,7 @@
                             'twitter' => 'fa-x-twitter fab',
                             'images' => 'fa-image',
                             'image-style-prompt' => 'fa-image',
-                            'text' => 'fa-font',
+                            'text' => 'fa-align-left',
                             'seo' => 'fa-chart-line',
                             'security-privacy' => 'fa-shield-halved',
                             'health-and-fitness-calculators' => 'fa-heart-pulse',
@@ -312,8 +562,9 @@
                                 $pIcon = $categoryIcons[$pKey] ?? 'fa-cube';
                                 $pUrl = ($pKey === 'images') ? '/image-style-prompt' : ('/' . $pKey);
                                 $isFab = str_contains($pIcon, 'fab');
+                                $isActive = request()->is(ltrim($pUrl, '/')) || request()->is(ltrim($pUrl, '/') . '/*');
                             @endphp
-                            <a class="headerNavItem" href="{{ $pUrl }}">
+                            <a class="headerNavItem {{ $isActive ? 'active' : '' }}" href="{{ $pUrl }}">
                                 <i class="{{ $isFab ? $pIcon : 'fas ' . $pIcon }}" aria-hidden="true"></i>
                                 <span>{{ $pLabel }}</span>
                             </a>
