@@ -388,7 +388,7 @@
         }
 
         function generateToolArticle(toolId, toolLabel, btnEl) {
-            if (!confirm('Generate a comprehensive, SEO-optimized draft blog article for "' + toolLabel + '" with cross-tool internal links?')) {
+            if (!confirm('Generate a comprehensive, SEO-optimized draft blog article for "' + toolLabel + '" with cross-tool internal links and an authoritative Wikipedia reference?')) {
                 return;
             }
 

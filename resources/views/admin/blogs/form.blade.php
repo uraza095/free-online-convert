@@ -239,7 +239,7 @@
                 </div>
                 <div class="modal-body p-4">
                     <p class="text-muted" style="font-size: 14px;">
-                        Enter a topic or leave it blank to let AI generate a full article with Title, Excerpt, 600+ word HTML guide, Meta Title, Description, Keywords, and automatic internal tool links.
+                        Enter a topic or leave it blank to let AI generate a full article with Title, Excerpt, 800+ word HTML guide, Meta Title, Description, Keywords, automatic internal tool links, and an authoritative Wikipedia reference.
                     </p>
                     <div class="form-group">
                         <label for="formAiTopicPrompt" class="font-weight-bold">Topic or Focus Keyword (Optional)</label>
@@ -249,7 +249,7 @@
 
                     <div id="formAiProgress" style="display:none;" class="p-3 bg-light rounded text-center my-3">
                         <div class="spinner-border text-primary mb-2" role="status"></div>
-                        <div class="font-weight-bold text-dark">Writing 600+ word SEO article with internal links...</div>
+                        <div class="font-weight-bold text-dark">Writing 800+ word SEO article with internal links &amp; Wikipedia reference...</div>
                         <small class="text-muted">This usually takes 10–20 seconds.</small>
                     </div>
 

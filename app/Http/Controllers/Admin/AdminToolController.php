@@ -1431,7 +1431,7 @@ class AdminToolController extends Controller
             '   - Do NOT use <h1> in description.',
             '   - In-depth sections on understanding ' . $toolLabel . ', benefits, practical workflows, and real-world applications.',
             '   - MANDATORY INTERNAL LINKING: Include a natural contextual link to the featured tool (<a href="/' . $slug . '">' . $toolLabel . '</a>) AND seamlessly weave 2 to 3 internal links to OTHER tools provided in the context list above (<a href="/tool-slug">Other Tool Name</a>).',
-            '   - MANDATORY EXTERNAL CITATION: Include EXACTLY 1 authoritative external reference link to Wikipedia or an established technical source (<a href="https://en.wikipedia.org/wiki/..." target="_blank" rel="noopener noreferrer">source</a>) to boost E-E-A-T and research credibility.',
+            '   - MANDATORY WIKIPEDIA REFERENCE LINK: You MUST include EXACTLY 1 authoritative Wikipedia reference link (<a href="https://en.wikipedia.org/wiki/..." target="_blank" rel="noopener noreferrer">Wikipedia Topic / Source</a>) directly related to the tool, algorithm, formula, format, or standard (e.g., related Wikipedia article for "' . $toolLabel . '") to boost E-E-A-T and research credibility.',
             '5. meta_title: High-CTR SEO title (50-60 characters) ending with " - Free Online Convert".',
             '6. meta_description: Action-oriented meta description (140-160 characters) with a clear call-to-action.',
             '7. meta_keywords: 8-12 comma-separated high-intent search keywords.',
