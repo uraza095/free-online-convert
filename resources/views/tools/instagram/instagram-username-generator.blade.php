@@ -214,7 +214,7 @@
     <div class="iugHeader">
         <div class="iugBadge"><i class="fa-brands fa-instagram"></i> Brand & Aesthetic Handle Generator</div>
         <h1 class="iugTitle">Instagram Username Generator</h1>
-        <p class="iugSub">Generate clean, memorable, aesthetic, creator, and business Instagram usernames tailored to your name or niche with one click.</p>
+        <p class="iugSub">Generate clean, memorable, stylish, aesthetic, creator, and business Instagram usernames tailored to your name or niche with one click.</p>
     </div>
 
     <div class="iugCard">
@@ -243,6 +243,7 @@
 
         <div class="iugTabs">
             <button class="iugTab active" data-filter="all">All Handles</button>
+            <button class="iugTab" data-filter="stylish">Stylish & Fancy</button>
             <button class="iugTab" data-filter="aesthetic">Aesthetic & Soft</button>
             <button class="iugTab" data-filter="creator">Creator & Personal</button>
             <button class="iugTab" data-filter="studio">Brand & Studio</button>
@@ -281,6 +282,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const base = raw.replace(/[^a-z0-9]/g, '') || 'insta';
 
         handlesData = [
+            // Stylish & Fancy
+            { name: `꧁༒${base}༒꧂`, style: "Stylish Ornament", category: "stylish" },
+            { name: `★${base}★`, style: "Stylish Star", category: "stylish" },
+            { name: `⚡${base}⚡`, style: "Stylish Bolt", category: "stylish" },
+            { name: `亗${base}亗`, style: "Stylish Crown", category: "stylish" },
+            { name: `༺${base}༻`, style: "Stylish Flourish", category: "stylish" },
+            { name: `×͜×_${base}`, style: "Stylish Gamer", category: "stylish" },
+
             // Aesthetic & Soft
             { name: `${base}.aesthetic`, style: "Aesthetic", category: "aesthetic" },
             { name: `vibe.with.${base}`, style: "Aesthetic", category: "aesthetic" },

@@ -80,7 +80,6 @@ return [
             ['slug' => 'instagram-bio-analyzer', 'label' => 'Instagram Bio Analyzer'],
             ['slug' => 'instagram-font-generator', 'label' => 'Instagram Font Generator'],
             ['slug' => 'instagram-fancy-text-generator', 'label' => 'Instagram Fancy Text Generator'],
-            ['slug' => 'instagram-stylish-name-generator', 'label' => 'Instagram Stylish Name Generator'],
             ['slug' => 'instagram-username-generator', 'label' => 'Instagram Username Generator'],
             // ['slug' => 'instagram-username-checker', 'label' => 'Instagram Username Checker'],
         ],

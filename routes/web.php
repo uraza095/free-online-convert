@@ -6203,6 +6203,7 @@ Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedT
         'body-fat-percentage-calculator' => 'body-fat-calculator',
         'fat-free-mass-calculator' => 'lean-body-mass-calculator',
         'currency-calculator' => 'currency-converter',
+        'instagram-stylish-name-generator' => 'instagram-username-generator',
     ];
     if (isset($redirects[$toolSlug])) {
         return redirect('/'.$redirects[$toolSlug], 301);
@@ -6273,6 +6274,7 @@ Route::get('/{category}/{toolSlug}', function (string $category, string $toolSlu
         'pace-calculator' => 'running-pace-calculator',
         'png-transparent-background-maker' => 'png-background-remover',
         'instagram-engagement-calculator' => 'instagram-engagement-rate-calculator',
+        'instagram-stylish-name-generator' => 'instagram-username-generator',
     ];
 
     $target = $legacyToolRedirects[$toolSlug] ?? $toolSlug;

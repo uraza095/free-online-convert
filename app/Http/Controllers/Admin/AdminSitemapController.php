@@ -270,6 +270,7 @@ class AdminSitemapController extends Controller
             'color-palette-generator',
             'palette',
             'color/palette',
+            'instagram-stylish-name-generator',
         ];
 
         $slugRewrites = [

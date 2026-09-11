@@ -38,6 +38,7 @@ class ToolPreviewController extends Controller
             'youtube-video-summarizer',
             'color-palette-generator',
             'palette',
+            'instagram-stylish-name-generator',
         ];
 
         if (in_array($toolSlug, $removedToolSlugs, true)) {
