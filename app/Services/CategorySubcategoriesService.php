@@ -133,10 +133,10 @@ class CategorySubcategoriesService
 
             'calculator' => [
                 [
-                    'name' => 'Loan, Mortgage & Debt Calculators',
-                    'slug' => 'loans-mortgages',
+                    'name' => 'Financial Calculators',
+                    'slug' => 'financial-calculators',
                     'patterns' => [
-                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*emi*', '*split-bill*', '*rent*'
+                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*emi*', '*split-bill*', '*rent*'
                     ],
                 ],
                 [
@@ -160,8 +160,11 @@ class CategorySubcategoriesService
                     'slug' => 'math-algebra-statistics',
                     'patterns' => [
                         '*percentage*', '*fraction*', '*decimal*', '*ratio*', '*proportion*',
-                        '*average*', '*mean-median*', '*standard-deviation*', '*algebra*',
-                        '*basic-calculator*', '*sequence*', '*pythagorean*'
+                        '*average*', '*mean-median*', '*standard-deviation*', '*statistics*', '*probability*',
+                        '*algebra*', '*linear-equation*', '*quadratic*', '*equation-solver*',
+                        '*square-root*', '*cube-root*', '*exponent*', '*logarithm*', '*scientific*',
+                        '*basic-calculator*', '*sequence*', '*pythagorean*', '*prime-number*',
+                        '*permutation*', '*combination*', '*factorial*', '*gcf*', '*lcm*'
                     ],
                 ],
                 [
@@ -170,7 +173,7 @@ class CategorySubcategoriesService
                     'patterns' => [
                         '*triangle*', '*circle*', '*area-calculator*', '*perimeter*', '*volume-calculator*',
                         '*surface-area*', '*cbm*', '*cubic-feet*', '*cubic-yards*', '*distance-calculator*',
-                        '*midpoint*'
+                        '*midpoint*', '*geometry*'
                     ],
                 ],
                 [
