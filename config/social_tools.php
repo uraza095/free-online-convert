@@ -209,6 +209,7 @@ return [
             ['slug' => 'pythagorean-theorem-calculator', 'label' => 'Pythagorean Theorem Calculator'],
             ['slug' => 'distance-calculator', 'label' => 'Distance Calculator'],
             ['slug' => 'midpoint-calculator', 'label' => 'Midpoint Calculator'],
+            ['slug' => 'slope-calculator', 'label' => 'Slope Calculator'],
             ['slug' => 'sequence-calculator', 'label' => 'Sequence Calculator'],
             ['slug' => 'mortgage-calculator', 'label' => 'Mortgage Calculator'],
             ['slug' => 'refinance-calculator', 'label' => 'Refinance Calculator'],

@@ -170,7 +170,7 @@ class CategorySubcategoriesService
                         '*average*', '*mean-median*', '*standard-deviation*', '*statistics*', '*probability*',
                         '*algebra*', '*linear-equation*', '*quadratic*', '*equation-solver*',
                         '*basic-calculator*', '*sequence*', '*pythagorean*', '*prime-number*',
-                        '*permutation*', '*combination*', '*factorial*', '*gcf*', '*lcm*'
+                        '*permutation*', '*combination*', '*factorial*', '*gcf*', '*lcm*', '*slope*'
                     ],
                 ],
                 [
