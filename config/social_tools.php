@@ -208,6 +208,7 @@ return [
             ['slug' => 'midpoint-calculator', 'label' => 'Midpoint Calculator'],
             ['slug' => 'sequence-calculator', 'label' => 'Sequence Calculator'],
             ['slug' => 'mortgage-calculator', 'label' => 'Mortgage Calculator'],
+            ['slug' => 'refinance-calculator', 'label' => 'Refinance Calculator'],
             ['slug' => 'emi-calculator', 'label' => 'EMI Calculator'],
             ['slug' => 'auto-loan-calculator', 'label' => 'Auto Loan Calculator'],
             ['slug' => 'lease-calculator', 'label' => 'Lease Calculator'],
