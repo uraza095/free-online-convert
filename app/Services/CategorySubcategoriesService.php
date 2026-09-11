@@ -151,7 +151,7 @@ class CategorySubcategoriesService
                     'name' => 'Salary, Tax & Business Financials',
                     'slug' => 'salary-tax-business',
                     'patterns' => [
-                        '*salary*', '*hourly*', '*overtime*', '*income-tax*', '*tax*', '*sales-tax*',
+                        '*salary*', '*paycheck*', '*hourly*', '*overtime*', '*income-tax*', '*tax*', '*sales-tax*',
                         '*vat*', '*depreciation*', '*profit*', '*margin*', '*markup*', '*discount*', '*break-even*'
                     ],
                 ],

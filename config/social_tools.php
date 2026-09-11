@@ -229,6 +229,7 @@ return [
             ['slug' => 'overtime-calculator', 'label' => 'Overtime Calculator'],
             ['slug' => 'income-tax-calculator', 'label' => 'Income Tax Calculator'],
             ['slug' => 'net-salary-calculator', 'label' => 'Net Salary Calculator'],
+            ['slug' => 'take-home-paycheck-calculator', 'label' => 'Take-Home-Paycheck Calculator'],
             ['slug' => 'fire-calculator', 'label' => 'FIRE Calculator'],
             ['slug' => 'percentage-calculator', 'label' => 'Percentage Calculator'],
             ['slug' => 'percentage-increase-calculator', 'label' => 'Percentage Increase Calculator'],
