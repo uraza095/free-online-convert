@@ -48,6 +48,7 @@ use App\Http\Controllers\YouTube\YouTubeSeoTitleGeneratorController;
 use App\Http\Controllers\YouTube\YouTubeVideoOutlineGeneratorController;
 use App\Models\Platform;
 use App\Models\Tool;
+use App\Services\CategorySubcategoriesService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -654,6 +655,13 @@ foreach ($platforms as $p) {
                 'platform' => $platform,
                 'imageTools' => $imageTools,
             ]);
+        }
+
+        if (empty($platform['subcategories'])) {
+            $platform['subcategories'] = CategorySubcategoriesService::getSubcategoriesForCategory(
+                $key,
+                $platform['tools'] ?? []
+            );
         }
 
         return view('platform', ['platforms' => $platforms, 'platform' => $platform]);
