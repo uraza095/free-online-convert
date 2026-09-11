@@ -159,7 +159,7 @@ class CategorySubcategoriesService
                     'name' => 'Scientific & Engineering Calculators',
                     'slug' => 'scientific-calculators',
                     'patterns' => [
-                        '*scientific*', '*binary*', '*hex*', '*exponent*', '*logarithm*', '*square-root*', '*cube-root*'
+                        '*scientific*', '*binary*', '*hex*', '*half-life*', '*exponent*', '*logarithm*', '*square-root*', '*cube-root*'
                     ],
                 ],
                 [

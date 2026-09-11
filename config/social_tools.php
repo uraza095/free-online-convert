@@ -180,6 +180,7 @@ return [
             ['slug' => 'scientific-calculator', 'label' => 'Scientific Calculator'],
             ['slug' => 'binary-calculator', 'label' => 'Binary Calculator'],
             ['slug' => 'hex-calculator', 'label' => 'Hex Calculator'],
+            ['slug' => 'half-life-calculator', 'label' => 'Half-Life Calculator'],
 
             ['slug' => 'algebra-calculator', 'label' => 'Algebra Calculator'],
             ['slug' => 'equation-solver', 'label' => 'Equation Solver'],
