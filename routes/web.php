@@ -6204,6 +6204,7 @@ Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedT
         'fat-free-mass-calculator' => 'lean-body-mass-calculator',
         'currency-calculator' => 'currency-converter',
         'instagram-stylish-name-generator' => 'instagram-username-generator',
+        'number-sequence-calculator' => 'sequence-calculator',
     ];
     if (isset($redirects[$toolSlug])) {
         return redirect('/'.$redirects[$toolSlug], 301);
