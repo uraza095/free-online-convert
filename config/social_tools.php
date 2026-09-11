@@ -268,6 +268,7 @@ return [
             ['slug' => 'date-difference-calculator', 'label' => 'Date Difference Calculator'],
             ['slug' => 'rent-calculator', 'label' => 'Rent Calculator'],
             ['slug' => 'real-estate-calculator', 'label' => 'Real Estate Calculator'],
+            ['slug' => 'rental-property-calculator', 'label' => 'Rental Property Calculator'],
             ['slug' => 'cbm-calculator', 'label' => 'CBM Calculator'],
             ['slug' => 'cubic-feet-calculator', 'label' => 'Cubic Feet Calculator'],
             ['slug' => 'cubic-yards-calculator', 'label' => 'Cubic Yards Calculator'],
