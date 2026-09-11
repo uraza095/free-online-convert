@@ -210,6 +210,7 @@ return [
             ['slug' => 'mortgage-calculator', 'label' => 'Mortgage Calculator'],
             ['slug' => 'emi-calculator', 'label' => 'EMI Calculator'],
             ['slug' => 'auto-loan-calculator', 'label' => 'Auto Loan Calculator'],
+            ['slug' => 'lease-calculator', 'label' => 'Lease Calculator'],
             ['slug' => 'personal-loan-calculator', 'label' => 'Personal Loan Calculator'],
             ['slug' => 'business-loan-calculator', 'label' => 'Business Loan Calculator'],
             ['slug' => 'boat-loan-calculator', 'label' => 'Boat Loan Calculator'],
