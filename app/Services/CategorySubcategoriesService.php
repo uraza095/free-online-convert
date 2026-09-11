@@ -136,7 +136,7 @@ class CategorySubcategoriesService
                     'name' => 'Financial Calculators',
                     'slug' => 'financial-calculators',
                     'patterns' => [
-                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*interest*', '*retirement*', '*investment*', '*currency*', '*split-bill*', '*rent*'
+                        '*mortgage*', '*auto-loan*', '*personal-loan*', '*loan*', '*payment*', '*amortiz*', '*emi*', '*interest*', '*retirement*', '*investment*', '*inflation*', '*currency*', '*split-bill*', '*rent*'
                     ],
                 ],
                 [
