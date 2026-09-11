@@ -104,6 +104,15 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="faq_content" class="mb-1 font-weight-bold">Frequently Asked Questions (FAQ Section)</label>
+                            <small class="form-text text-muted mb-2">Rich HTML containing 5–7 questions and answers displayed below the tool listing and guide.</small>
+                            <input type="hidden" name="faq_content" id="faq_content" value="{{ old('faq_content', $category->faq_content) }}">
+                            <div id="quillFaqEditor" style="min-height: 240px; background: #ffffff; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;">
+                                {!! old('faq_content', $category->faq_content) !!}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
                             <label for="sort_order">Sort Order</label>
                             <input id="sort_order" name="sort_order" type="number" min="0" class="form-control" value="{{ old('sort_order', $category->sort_order) }}">
                         </div>
@@ -231,6 +240,22 @@
             placeholder: 'Write or generate comprehensive SEO description, headings, paragraphs, and guides...'
         });
 
+        // Initialize Bottom FAQ Quill Editor
+        var quillFaq = new Quill('#quillFaqEditor', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    [{ 'header': [2, 3, 4, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'color': [] }, { 'background': [] }],
+                    ['link', 'blockquote'],
+                    ['clean']
+                ]
+            },
+            placeholder: 'Write or paste FAQ accordion / list HTML...'
+        });
+
         // Sync Quill HTML before submit
         var categoryEditForm = document.getElementById('categoryEditForm');
         if (categoryEditForm) {
@@ -250,6 +275,15 @@
                         richInput.value = '';
                     } else {
                         richInput.value = quill.root.innerHTML;
+                    }
+                }
+
+                var faqInput = document.getElementById('faq_content');
+                if (faqInput) {
+                    if (quillFaq.getText().trim().length === 0) {
+                        faqInput.value = '';
+                    } else {
+                        faqInput.value = quillFaq.root.innerHTML;
                     }
                 }
             });

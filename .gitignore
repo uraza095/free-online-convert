@@ -26,6 +26,8 @@ Thumbs.db
 
 # Tooling and zips
 tool.zip
+vendor.zip
+*.zip
 .claude/
 .openclaude/
 scratch/

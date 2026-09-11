@@ -78,6 +78,7 @@ try {
                         'intro_content' => $platform->intro_content,
                         'description' => $platform->description,
                         'rich_content' => $platform->rich_content,
+                        'faq_content' => $platform->faq_content,
                         'seo_title' => $platform->seo_title,
                         'seo_description' => $platform->seo_description,
                         'seo_keywords' => $platform->seo_keywords,

@@ -506,6 +506,98 @@
         </div>
     @endif
 
+    @if (!empty($platform['faq_content']) && strlen(strip_tags($platform['faq_content'])) > 50)
+        <!-- Category Frequently Asked Questions (FAQ) Section -->
+        <div class="cat-faq-section-wrap">
+            <div class="cat-faq-header">
+                <div class="cat-faq-icon">
+                    <i class="fas fa-circle-question"></i>
+                </div>
+                <div>
+                    <h2 class="cat-faq-title">Frequently Asked Questions</h2>
+                    <p class="cat-faq-subtitle">Common questions and answers about our {{ strtolower($pLabel) }} tools, security, and usage.</p>
+                </div>
+            </div>
+            <div class="set-link-color cat-faq-body">
+                {!! $platform['faq_content'] !!}
+            </div>
+        </div>
+    @endif
+
+    @php
+        $categoryArticles = [
+            'converter' => [
+                ['title' => 'How to Convert Units and File Formats Accurately', 'url' => '/blog/unit-conversion-guide', 'desc' => 'Understand conversion factor precision, decimal rounding, and international standard conventions.', 'badge' => 'Guide'],
+                ['title' => 'Bits vs Bytes & Data Transfer Speeds Explained', 'url' => '/blog/bits-vs-bytes-guide', 'desc' => 'Demystifying bandwidth calculations, storage sizing, and networking throughput for developers.', 'badge' => 'Tutorial'],
+                ['title' => 'Time Zone Planning for Global Remote Teams', 'url' => '/blog/time-zone-conversion-tips', 'desc' => 'Best practices for coordinating asynchronous product releases and virtual meetings worldwide.', 'badge' => 'Productivity'],
+            ],
+            'calculator' => [
+                ['title' => 'How Compound Interest Works: Formula & Wealth Growth', 'url' => '/blog/compound-interest-formula-guide', 'desc' => 'Learn how continuous compounding accelerates savings, retirement portfolios, and loan amortization.', 'badge' => 'Finance'],
+                ['title' => 'Understanding BMI, Body Fat & Caloric Calculations', 'url' => '/blog/understanding-bmi-and-body-fat', 'desc' => 'Clinical insights into body surface area, metabolic rate, and healthy weight management metrics.', 'badge' => 'Health'],
+                ['title' => 'Construction Estimating: Concrete & Material Wastage Buffers', 'url' => '/blog/construction-material-estimating-guide', 'desc' => 'Practical rules of thumb to prevent project delays, material shortages, and budget overruns.', 'badge' => 'Engineering'],
+            ],
+            'pdf' => [
+                ['title' => 'PDF vs DOCX: Which Format Should You Choose?', 'url' => '/blog/pdf-vs-docx', 'desc' => 'Comparison of layout preservation, editable workflows, and digital document security.', 'badge' => 'Comparison'],
+                ['title' => 'How to Reduce PDF File Size Without Losing Quality', 'url' => '/blog/how-to-reduce-pdf-file-size', 'desc' => 'Techniques to optimize raster resolution, strip unnecessary metadata, and compress vectors.', 'badge' => 'How-To'],
+                ['title' => 'The Complete Guide to Browser-Based PDF Merging & Splitting', 'url' => '/blog/how-to-compress-pdf', 'desc' => 'Fast, privacy-safe workflows for preparing client deliverables and legal documents.', 'badge' => 'Workflow'],
+            ],
+            'youtube' => [
+                ['title' => 'YouTube SEO: How to Rank in Search and Suggested Feeds', 'url' => '/blog/youtube-seo-ranking-guide', 'desc' => 'Target high-volume long-tail keywords, structure metadata, and design high-CTR thumbnails.', 'badge' => 'SEO'],
+                ['title' => 'Optimizing Video Descriptions and Timestamps for Google Sitelinks', 'url' => '/blog/youtube-description-timestamps-guide', 'desc' => 'How chapters help search engines index key moments for rich video snippets.', 'badge' => 'Strategy'],
+            ],
+            'instagram' => [
+                ['title' => 'How to Calculate and Improve Your Instagram Engagement Rate', 'url' => '/blog/instagram-engagement-rate-guide', 'desc' => 'Formulas to benchmark saves, shares, and comments for influencer partnerships.', 'badge' => 'Analytics'],
+                ['title' => 'Instagram Reel & Carousel Aspect Ratios for Crisp Uploads', 'url' => '/blog/instagram-dimensions-guide', 'desc' => 'Prevent awkward compression and blurriness across 9:16 and 1:1 image formats.', 'badge' => 'Visuals'],
+            ],
+            'tiktok' => [
+                ['title' => 'TikTok Algorithm Breakdown: How Videos Go Viral on the FYP', 'url' => '/blog/tiktok-algorithm-breakdown', 'desc' => 'The crucial role of 2.5-second hooks, sound trending velocity, and completion rates.', 'badge' => 'Growth'],
+                ['title' => 'Extracting and Remixing Audio for Short-Form Video', 'url' => '/blog/tiktok-audio-editing-tips', 'desc' => 'Best practices for leveling soundboards, speech clarity, and background music.', 'badge' => 'Audio'],
+            ],
+            'twitter' => [
+                ['title' => 'Writing High-Engagement X (Twitter) Threads That Get Shared', 'url' => '/blog/twitter-thread-writing-guide', 'desc' => 'Hook formatting, whitespace cadence, and link placement rules for maximum reach.', 'badge' => 'Copywriting'],
+            ],
+            'colors' => [
+                ['title' => 'CMYK vs RGB vs HSL: The Designer’s Guide to Color Spaces', 'url' => '/blog/cmyk-vs-rgb-color-spaces', 'desc' => 'How to maintain color fidelity across digital UI screens and physical print presses.', 'badge' => 'Design'],
+                ['title' => 'WCAG Color Contrast & Accessibility Standards Explained', 'url' => '/blog/wcag-color-contrast-standards', 'desc' => 'Ensuring AA and AAA compliance for readable web typography and UI components.', 'badge' => 'Accessibility'],
+            ],
+            'construction' => [
+                ['title' => 'Concrete Slab & Footing Estimating: Formulas & Bag Counts', 'url' => '/blog/concrete-calculation-formulas', 'desc' => 'Step-by-step math for rectangular, circular, and irregular structural pours.', 'badge' => 'Estimating'],
+                ['title' => 'Tile, Brick & Lumber Takeoffs with Wastage Allowances', 'url' => '/blog/construction-takeoff-wastage-guide', 'desc' => 'Calculating corner breakage, cuts, and ground settling buffers on job sites.', 'badge' => 'Field Work'],
+            ],
+        ];
+
+        $currentArticles = $categoryArticles[$pKey] ?? [
+            ['title' => 'Universal Guide to Free Online Productivity Tools', 'url' => '/blog/online-productivity-tools-guide', 'desc' => 'Streamline daily calculations and media formatting securely in your browser.', 'badge' => 'Overview'],
+            ['title' => 'Why Client-Side Browser Tools Protect Your Privacy', 'url' => '/blog/client-side-privacy-benefits', 'desc' => 'Understanding sandbox execution, zero file uploads, and data security.', 'badge' => 'Privacy'],
+        ];
+    @endphp
+
+    <!-- Related Educational Guides & Articles (Topic Cluster Internal Linking) -->
+    <div class="cat-related-articles-wrap">
+        <div class="cat-related-header">
+            <div class="cat-related-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <div>
+                <h2 class="cat-related-title">Related Guides &amp; Educational Resources</h2>
+                <p class="cat-related-subtitle">Expand your knowledge with in-depth tutorials, technical comparisons, and workflow tips.</p>
+            </div>
+        </div>
+        <div class="cat-related-grid">
+            @foreach($currentArticles as $art)
+                <a href="{{ $art['url'] }}" class="cat-article-card">
+                    <span class="cat-article-badge">{{ $art['badge'] }}</span>
+                    <h3 class="cat-article-title">{{ $art['title'] }}</h3>
+                    <p class="cat-article-desc">{{ $art['desc'] }}</p>
+                    <div class="cat-article-footer">
+                        <span>Read Article</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </div>
+
     <!-- Value Proposition & Trust Signals -->
     <div class="cat-trust-grid">
         <div class="cat-trust-item">

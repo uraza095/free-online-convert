@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'intro_content',
     'description',
     'rich_content',
+    'faq_content',
     'seo_title',
     'seo_description',
     'seo_keywords',
