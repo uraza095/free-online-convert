@@ -199,6 +199,7 @@ return [
             ['slug' => 'combination-calculator', 'label' => 'Combination Calculator'],
             ['slug' => 'probability-calculator', 'label' => 'Probability Calculator'],
             ['slug' => 'statistics-calculator', 'label' => 'Statistics Calculator'],
+            ['slug' => 'sample-size-calculator', 'label' => 'Sample Size Calculator'],
             ['slug' => 'geometry-calculator', 'label' => 'Geometry Calculator'],
             ['slug' => 'triangle-calculator', 'label' => 'Triangle Calculator'],
             ['slug' => 'circle-calculator', 'label' => 'Circle Calculator'],
