@@ -525,7 +525,7 @@ class CategorySubcategoriesService
                     'name' => 'Identity, Names & Text Generators',
                     'slug' => 'identity-names-text',
                     'patterns' => [
-                        '*name*', '*address*', '*emoji*', '*text-to-speech*', '*lorem*', '*password*', '*uuid*', '*qr*'
+                        '*name*', '*address*', '*number*', '*phone*', '*emoji*', '*text-to-speech*', '*lorem*', '*password*', '*uuid*', '*qr*', '*word*'
                     ],
                 ],
             ],
