@@ -302,21 +302,6 @@
         </div>
     </div>
 
-    <!-- Category Navigation Pills -->
-    <div class="cat-nav-bar">
-        <span class="cat-nav-label">Categories:</span>
-        <a href="/" class="cat-nav-pill">All Tools</a>
-        @foreach($platforms as $p)
-            @php
-                $pLoopKey = $p['key'] ?? '';
-                $isCurrent = $pLoopKey === $pKey;
-                $pNavUrl = ($pLoopKey === 'images') ? '/image-style-prompt' : ('/' . $pLoopKey);
-            @endphp
-            <a href="{{ $pNavUrl }}" class="cat-nav-pill {{ $isCurrent ? 'active' : '' }}">
-                {{ $p['label'] }}
-            </a>
-        @endforeach
-    </div>
 
     @if(!empty($platform['intro_content']))
         <!-- Category Top SEO Intro Section (Above Tools Grid) -->

@@ -53,17 +53,6 @@
         </div>
     </div>
 
-    <!-- Category Navigation Pills -->
-    <div class="cat-nav-bar">
-        <span class="cat-nav-label">Categories:</span>
-        <a href="/" class="cat-nav-pill">All Tools</a>
-        @foreach($platforms as $p)
-            @php $isCurrent = ($p['key'] ?? '') === 'images'; @endphp
-            <a href="/{{ $p['key'] }}" class="cat-nav-pill {{ $isCurrent ? 'active' : '' }}">
-                {{ $p['label'] }}
-            </a>
-        @endforeach
-    </div>
 
     <!-- Styles Grid -->
     @if (!empty($imageTools))
