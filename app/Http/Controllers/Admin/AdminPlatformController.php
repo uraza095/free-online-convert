@@ -55,6 +55,10 @@ class AdminPlatformController extends Controller
 
     public function edit(Platform $category): View
     {
+        $category->load(['tools' => function ($q) {
+            $q->orderBy('sort_order')->orderBy('label');
+        }]);
+
         return view('admin.categories.edit', [
             'category' => $category,
         ]);
@@ -563,7 +567,7 @@ class AdminPlatformController extends Controller
                 continue;
             }
 
-            Platform::query()->firstOrCreate(
+            $platform = Platform::query()->firstOrCreate(
                 ['key' => $platformKey],
                 [
                     'label' => (string) ($configuredPlatform['label'] ?? Str::headline($platformKey)),
@@ -571,6 +575,34 @@ class AdminPlatformController extends Controller
                     'sort_order' => (int) ($configuredPlatform['sort_order'] ?? 0),
                 ],
             );
+
+            if (Schema::hasTable('tools')) {
+                $tools = $configuredPlatform['tools'] ?? [];
+                if (is_array($tools)) {
+                    $order = 0;
+                    foreach ($tools as $configuredTool) {
+                        $slug = (string) ($configuredTool['slug'] ?? '');
+                        $label = (string) ($configuredTool['label'] ?? '');
+
+                        if ($slug === '' || $label === '') {
+                            continue;
+                        }
+
+                        Tool::query()->firstOrCreate(
+                            ['slug' => $slug],
+                            [
+                                'platform_id' => $platform->id,
+                                'label' => $label,
+                                'description' => null,
+                                'is_active' => true,
+                                'sort_order' => $order,
+                            ],
+                        );
+
+                        $order += 1;
+                    }
+                }
+            }
         }
     }
 

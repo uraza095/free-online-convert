@@ -198,6 +198,45 @@
 
             <div class="iq-card">
                 <div class="iq-card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0">Tools in Category</h5>
+                        <span class="badge badge-primary font-size-12 px-2 py-1">{{ $category->tools->count() }} Tools</span>
+                    </div>
+                    <p class="text-muted font-size-12 mb-3">All tools currently registered under this category.</p>
+                    @if($category->tools->isNotEmpty())
+                        <div style="max-height: 320px; overflow-y: auto; padding-right: 4px;">
+                            <ul class="list-group list-group-flush">
+                                @foreach($category->tools as $tool)
+                                    <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                        <div class="text-truncate mr-2" style="max-width: 190px;">
+                                            <span class="font-weight-bold font-size-13 text-dark d-block text-truncate" title="{{ $tool->label }}">{{ $tool->label }}</span>
+                                            <code class="font-size-11 text-muted">/{{ $tool->slug }}</code>
+                                        </div>
+                                        <div class="text-nowrap">
+                                            <a href="{{ route('admin.tools.edit', $tool) }}" class="btn btn-sm btn-outline-primary py-0 px-2" title="Edit Tool">
+                                                <i class="las la-pen"></i>
+                                            </a>
+                                            <a href="{{ url('/' . $tool->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary py-0 px-2 ml-1" title="View Tool">
+                                                <i class="las la-external-link-alt"></i>
+                                            </a>
+                                        </div>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <div class="mt-3">
+                            <a href="{{ route('admin.tools.index', ['category' => $category->id]) }}" class="btn btn-outline-secondary btn-sm w-100">
+                                <i class="las la-list mr-1"></i> Manage All {{ $category->tools->count() }} Tools
+                            </a>
+                        </div>
+                    @else
+                        <p class="text-muted font-italic mb-0">No tools found in this category.</p>
+                    @endif
+                </div>
+            </div>
+
+            <div class="iq-card">
+                <div class="iq-card-body">
                     <h5 class="mb-3">Preview</h5>
                     <a class="btn btn-outline-primary w-100" target="_blank" href="{{ url('/' . $category->key) }}">
                         <i class="las la-external-link-alt mr-1"></i> Open Category Hub Page
