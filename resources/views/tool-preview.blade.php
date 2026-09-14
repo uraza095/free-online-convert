@@ -226,7 +226,8 @@
     <link rel="canonical" href="{{ $canonical }}">
     <!-- AI & LLM Discoverability (llms.txt) -->
     <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index">
-    <meta name="robots" content="{{ $robots }}">
+    <meta name="robots" content="{{ $robots }}, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="bingbot" content="{{ $robots }}, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <!-- Content Dates for Search Engines & E-E-A-T -->
     <meta name="date" content="{{ $publishedDateIso }}">

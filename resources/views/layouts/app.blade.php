@@ -19,6 +19,8 @@
                 $pageCanonicalUrl = preg_replace('/^http:/i', 'https:', request()->url());
             @endphp
             <link rel="canonical" href="{{ $pageCanonicalUrl }}" />
+            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+            <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
             <!-- AI & LLM Discoverability (llms.txt) -->
             <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index" />
             <!-- Content Dates for Search Engines & E-E-A-T -->
