@@ -587,6 +587,7 @@
                     </div>
                 </form>
                 <div class="headerNavActionLinks">
+                    <a href="/blog">Blog</a>
                     <a href="/about">About</a>
                     <a href="/contact">Contact</a>
                     <a href="/privacy-policy">Privacy</a>
@@ -721,6 +722,7 @@
                 </div>
                 <div>
                     <div class="footerTitle">Company & Trust</div>
+                    <a class="footerLink" href="/blog">Blog</a>
                     <a class="footerLink" href="/about">About Us</a>
                     <a class="footerLink" href="/contact">Contact Us</a>
                     <a class="footerLink" href="/editorial-policy">Editorial Policy</a>
