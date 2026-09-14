@@ -373,22 +373,103 @@
                 position: relative !important;
                 z-index: 90 !important;
             }
-            .headerNavInner {
-                width: 100% !important;
+            .headerNavWrapper {
+                position: relative !important;
                 max-width: 1360px !important;
                 margin: 0 auto !important;
-                padding: 8px 24px !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+            .headerNavInner {
+                width: 100% !important;
+                padding: 8px 36px !important;
                 box-sizing: border-box !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: flex-start !important;
                 gap: 8px !important;
                 overflow-x: auto !important;
+                scroll-behavior: smooth !important;
                 -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 transparent;
+                cursor: grab;
+                user-select: none;
+            }
+            .headerNavInner.is-dragging {
+                cursor: grabbing;
+                scroll-behavior: auto !important;
             }
             .headerNavInner::-webkit-scrollbar {
-                display: none;
+                height: 4px;
+            }
+            .headerNavInner::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            .headerNavInner::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 4px;
+            }
+            .headerNavInner::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+            .headerNavScrollBtn {
+                position: absolute !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                z-index: 10 !important;
+                width: 32px !important;
+                height: 32px !important;
+                border-radius: 50% !important;
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #334155 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                cursor: pointer !important;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+                transition: all 0.2s ease !important;
+                opacity: 0;
+                pointer-events: none;
+            }
+            .headerNavScrollBtn.visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .headerNavScrollBtn:hover {
+                background: #2563eb !important;
+                border-color: #2563eb !important;
+                color: #ffffff !important;
+                transform: translateY(-50%) scale(1.08) !important;
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+            }
+            .headerNavScrollBtn.left {
+                left: 6px !important;
+            }
+            .headerNavScrollBtn.right {
+                right: 6px !important;
+            }
+            .headerNavFade {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 42px;
+                pointer-events: none;
+                z-index: 5;
+                transition: opacity 0.2s ease;
+                opacity: 0;
+            }
+            .headerNavFade.left {
+                left: 0;
+                background: linear-gradient(to right, #ffffff 30%, rgba(255, 255, 255, 0));
+            }
+            .headerNavFade.right {
+                right: 0;
+                background: linear-gradient(to left, #ffffff 30%, rgba(255, 255, 255, 0));
+            }
+            .headerNavFade.visible {
+                opacity: 1;
             }
             .headerNavItem {
                 display: inline-flex !important;
@@ -414,14 +495,13 @@
                 transform: translateY(-1px);
                 box-shadow: 0 4px 8px -2px rgba(37, 99, 235, 0.12) !important;
             }
-            .headerNavItem.active,
-            .headerNavItem:first-child {
+            .headerNavItem.active {
                 background: #0f172a !important;
                 border-color: #0f172a !important;
                 color: #ffffff !important;
                 box-shadow: 0 3px 8px -2px rgba(15, 23, 42, 0.2) !important;
             }
-            .headerNavItem:first-child:hover {
+            .headerNavItem.active:hover {
                 background: #1e293b !important;
                 color: #ffffff !important;
             }
@@ -430,13 +510,13 @@
                 color: #64748b !important;
                 transition: color 0.15s ease !important;
             }
-            .headerNavItem:first-child i {
+            .headerNavItem.active i {
                 color: #94a3b8 !important;
             }
             .headerNavItem:hover i {
                 color: #2563eb !important;
             }
-            .headerNavItem:first-child:hover i {
+            .headerNavItem.active:hover i {
                 color: #ffffff !important;
             }
 
@@ -527,52 +607,64 @@
                 </div>
             </div>
             <div class="headerNavBar">
-                <nav class="headerNavInner" aria-label="Tool Categories">
-                    <a class="headerNavItem {{ request()->is('/') ? 'active' : '' }}" href="/">
-                        <i class="fas fa-layer-group" aria-hidden="true"></i>
-                        <span>All Tools</span>
-                    </a>
+                <div class="headerNavWrapper">
+                    <div class="headerNavFade left" id="headerNavFadeLeft"></div>
+                    <button type="button" class="headerNavScrollBtn left" id="navScrollLeft" aria-label="Scroll categories left">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
 
-                    @php
-                        $categoryIcons = [
-                            'pdf' => 'fa-file-pdf',
-                            'png' => 'fa-file-image',
-                            'calculator' => 'fa-calculator',
-                            'construction' => 'fa-helmet-safety',
-                            'construction-engineering' => 'fa-helmet-safety',
-                            'converter' => 'fa-arrow-right-arrow-left',
-                            'generator' => 'fa-wand-magic-sparkles',
-                            'colors' => 'fa-palette',
-                            'tiktok' => 'fa-tiktok fab',
-                            'instagram' => 'fa-instagram fab',
-                            'youtube' => 'fa-youtube fab',
-                            'twitter' => 'fa-x-twitter fab',
-                            'images' => 'fa-image',
-                            'image-style-prompt' => 'fa-image',
-                            'text' => 'fa-align-left',
-                            'seo' => 'fa-chart-line',
-                            'security-privacy' => 'fa-shield-halved',
-                            'health-and-fitness-calculators' => 'fa-heart-pulse',
-                        ];
-                    @endphp
+                    <nav class="headerNavInner" id="headerNavInner" aria-label="Tool Categories">
+                        <a class="headerNavItem {{ request()->is('/') ? 'active' : '' }}" href="/">
+                            <i class="fas fa-layer-group" aria-hidden="true"></i>
+                            <span>All Tools</span>
+                        </a>
 
-                    @if(!empty($platforms))
-                        @foreach($platforms as $p)
-                            @php
-                                $pKey = $p['key'] ?? '';
-                                $pLabel = $p['label'] ?? ucfirst($pKey);
-                                $pIcon = $categoryIcons[$pKey] ?? 'fa-cube';
-                                $pUrl = ($pKey === 'images') ? '/image-style-prompt' : ('/' . $pKey);
-                                $isFab = str_contains($pIcon, 'fab');
-                                $isActive = request()->is(ltrim($pUrl, '/')) || request()->is(ltrim($pUrl, '/') . '/*');
-                            @endphp
-                            <a class="headerNavItem {{ $isActive ? 'active' : '' }}" href="{{ $pUrl }}">
-                                <i class="{{ $isFab ? $pIcon : 'fas ' . $pIcon }}" aria-hidden="true"></i>
-                                <span>{{ $pLabel }}</span>
-                            </a>
-                        @endforeach
-                    @endif
-                </nav>
+                        @php
+                            $categoryIcons = [
+                                'pdf' => 'fa-file-pdf',
+                                'png' => 'fa-file-image',
+                                'calculator' => 'fa-calculator',
+                                'construction' => 'fa-helmet-safety',
+                                'construction-engineering' => 'fa-helmet-safety',
+                                'converter' => 'fa-arrow-right-arrow-left',
+                                'generator' => 'fa-wand-magic-sparkles',
+                                'colors' => 'fa-palette',
+                                'tiktok' => 'fa-tiktok fab',
+                                'instagram' => 'fa-instagram fab',
+                                'youtube' => 'fa-youtube fab',
+                                'twitter' => 'fa-x-twitter fab',
+                                'images' => 'fa-image',
+                                'image-style-prompt' => 'fa-image',
+                                'text' => 'fa-align-left',
+                                'seo' => 'fa-chart-line',
+                                'security-privacy' => 'fa-shield-halved',
+                                'health-and-fitness-calculators' => 'fa-heart-pulse',
+                            ];
+                        @endphp
+
+                        @if(!empty($platforms))
+                            @foreach($platforms as $p)
+                                @php
+                                    $pKey = $p['key'] ?? '';
+                                    $pLabel = $p['label'] ?? ucfirst($pKey);
+                                    $pIcon = $categoryIcons[$pKey] ?? 'fa-cube';
+                                    $pUrl = ($pKey === 'images') ? '/image-style-prompt' : ('/' . $pKey);
+                                    $isFab = str_contains($pIcon, 'fab');
+                                    $isActive = request()->is(ltrim($pUrl, '/')) || request()->is(ltrim($pUrl, '/') . '/*');
+                                @endphp
+                                <a class="headerNavItem {{ $isActive ? 'active' : '' }}" href="{{ $pUrl }}">
+                                    <i class="{{ $isFab ? $pIcon : 'fas ' . $pIcon }}" aria-hidden="true"></i>
+                                    <span>{{ $pLabel }}</span>
+                                </a>
+                            @endforeach
+                        @endif
+                    </nav>
+
+                    <button type="button" class="headerNavScrollBtn right" id="navScrollRight" aria-label="Scroll categories right">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <div class="headerNavFade right" id="headerNavFadeRight"></div>
+                </div>
             </div>
         </header>
 
@@ -643,6 +735,134 @@
         </footer>
 
         <script src="{{ asset('js/app.js') }}?v=1.3" defer></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const navInner = document.getElementById('headerNavInner');
+                const btnLeft = document.getElementById('navScrollLeft');
+                const btnRight = document.getElementById('navScrollRight');
+                const fadeLeft = document.getElementById('headerNavFadeLeft');
+                const fadeRight = document.getElementById('headerNavFadeRight');
+
+                if (!navInner) return;
+
+                function updateScrollControls() {
+                    const scrollLeft = navInner.scrollLeft;
+                    const maxScroll = navInner.scrollWidth - navInner.clientWidth;
+                    const hasOverflow = maxScroll > 4;
+
+                    if (!hasOverflow) {
+                        btnLeft && btnLeft.classList.remove('visible');
+                        btnRight && btnRight.classList.remove('visible');
+                        fadeLeft && fadeLeft.classList.remove('visible');
+                        fadeRight && fadeRight.classList.remove('visible');
+                        return;
+                    }
+
+                    if (btnLeft && fadeLeft) {
+                        if (scrollLeft > 6) {
+                            btnLeft.classList.add('visible');
+                            fadeLeft.classList.add('visible');
+                        } else {
+                            btnLeft.classList.remove('visible');
+                            fadeLeft.classList.remove('visible');
+                        }
+                    }
+
+                    if (btnRight && fadeRight) {
+                        if (scrollLeft < maxScroll - 6) {
+                            btnRight.classList.add('visible');
+                            fadeRight.classList.add('visible');
+                        } else {
+                            btnRight.classList.remove('visible');
+                            fadeRight.classList.remove('visible');
+                        }
+                    }
+                }
+
+                // Scroll with buttons
+                const SCROLL_STEP = 260;
+                if (btnLeft) {
+                    btnLeft.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        navInner.scrollBy({ left: -SCROLL_STEP, behavior: 'smooth' });
+                    });
+                }
+                if (btnRight) {
+                    btnRight.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        navInner.scrollBy({ left: SCROLL_STEP, behavior: 'smooth' });
+                    });
+                }
+
+                // Mouse wheel horizontal scrolling
+                navInner.addEventListener('wheel', function(e) {
+                    if (e.deltaY !== 0 && e.deltaX === 0) {
+                        e.preventDefault();
+                        navInner.scrollLeft += e.deltaY;
+                        updateScrollControls();
+                    }
+                }, { passive: false });
+
+                // Drag to scroll
+                let isDown = false;
+                let startX = 0;
+                let scrollLeftInitial = 0;
+                let hasDragged = false;
+
+                navInner.addEventListener('mousedown', function(e) {
+                    // Only left click
+                    if (e.button !== 0) return;
+                    isDown = true;
+                    hasDragged = false;
+                    startX = e.pageX - navInner.offsetLeft;
+                    scrollLeftInitial = navInner.scrollLeft;
+                    navInner.classList.add('is-dragging');
+                });
+
+                window.addEventListener('mousemove', function(e) {
+                    if (!isDown) return;
+                    const x = e.pageX - navInner.offsetLeft;
+                    const walk = (x - startX);
+                    if (Math.abs(walk) > 4) {
+                        hasDragged = true;
+                    }
+                    navInner.scrollLeft = scrollLeftInitial - walk;
+                    updateScrollControls();
+                });
+
+                window.addEventListener('mouseup', function() {
+                    if (isDown) {
+                        isDown = false;
+                        navInner.classList.remove('is-dragging');
+                    }
+                });
+
+                // Prevent clicking link if user was dragging
+                navInner.addEventListener('click', function(e) {
+                    if (hasDragged) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        hasDragged = false;
+                    }
+                }, true);
+
+                // Scroll active category into view on load
+                const activeItem = navInner.querySelector('.headerNavItem.active');
+                if (activeItem) {
+                    const itemLeft = activeItem.offsetLeft;
+                    const itemWidth = activeItem.offsetWidth;
+                    const containerWidth = navInner.clientWidth;
+                    navInner.scrollLeft = itemLeft - (containerWidth / 2) + (itemWidth / 2);
+                }
+
+                navInner.addEventListener('scroll', updateScrollControls, { passive: true });
+                window.addEventListener('resize', updateScrollControls);
+
+                // Initial check
+                updateScrollControls();
+                setTimeout(updateScrollControls, 100);
+            });
+        </script>
         @stack('scripts')
     </body>
 </html>
