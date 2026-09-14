@@ -342,9 +342,14 @@ document.addEventListener('DOMContentLoaded', function() {
         generateGif();
     }
 
+    let currentGifUrl = null;
+
     function generateGif() {
         if (loadedImages.length === 0) return;
-        if (animInterval) clearInterval(animInterval);
+        if (animInterval) {
+            clearInterval(animInterval);
+            animInterval = null;
+        }
 
         const first = loadedImages[0];
         const w = first.naturalWidth;
@@ -360,34 +365,82 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (loadedImages.length === 1) {
             ctx.drawImage(first, 0, 0, w, h);
+
+            // Immediately display preview via dataURL (100% reliable across all browsers)
+            try {
+                gifPreview.src = canvas.toDataURL('image/png');
+            } catch (e) {
+                if (first.src) gifPreview.src = first.src;
+            }
+
             canvas.toBlob(function(blob) {
-                if (!blob) return;
+                if (!blob) {
+                    // Fallback to standard png blob if browser does not support image/gif in canvas.toBlob
+                    canvas.toBlob(function(fallbackBlob) {
+                        if (!fallbackBlob) return;
+                        convertedBlob = fallbackBlob;
+                        gifSizeSpan.textContent = formatBytes(fallbackBlob.size);
+                    }, 'image/png');
+                    return;
+                }
                 convertedBlob = blob;
-                gifPreview.src = URL.createObjectURL(blob);
                 gifSizeSpan.textContent = formatBytes(blob.size);
             }, 'image/gif');
         } else {
-            // Animated sequence cycling preview
+            // Animated sequence cycling preview directly on canvas
             let currentFrame = 0;
             const delay = parseInt(frameDelayInput.value) || 500;
 
             function drawNextFrame() {
+                if (loadedImages.length === 0) return;
+                const frameImg = loadedImages[currentFrame];
                 ctx.clearRect(0, 0, w, h);
-                ctx.drawImage(loadedImages[currentFrame], 0, 0, w, h);
-                canvas.toBlob(function(blob) {
-                    if (blob) {
-                        convertedBlob = blob;
-                        gifPreview.src = URL.createObjectURL(blob);
-                        gifSizeSpan.textContent = formatBytes(blob.size * loadedImages.length);
-                    }
-                }, 'image/gif');
+                ctx.drawImage(frameImg, 0, 0, w, h);
+
+                try {
+                    gifPreview.src = canvas.toDataURL('image/png');
+                } catch (e) {
+                    if (frameImg.src) gifPreview.src = frameImg.src;
+                }
+
                 currentFrame = (currentFrame + 1) % loadedImages.length;
             }
 
             drawNextFrame();
             animInterval = setInterval(drawNextFrame, delay);
+
+            // Generate blob for download
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(first, 0, 0, w, h);
+            canvas.toBlob(function(blob) {
+                if (!blob) {
+                    canvas.toBlob(function(fallbackBlob) {
+                        if (!fallbackBlob) return;
+                        convertedBlob = fallbackBlob;
+                        gifSizeSpan.textContent = formatBytes(fallbackBlob.size * loadedImages.length);
+                    }, 'image/png');
+                    return;
+                }
+                convertedBlob = blob;
+                gifSizeSpan.textContent = formatBytes(blob.size * loadedImages.length);
+            }, 'image/gif');
         }
     }
+
+    gifPreview.addEventListener('error', function() {
+        if (loadedImages.length > 0) {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = loadedImages[0].naturalWidth;
+                canvas.height = loadedImages[0].naturalHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(loadedImages[0], 0, 0);
+                gifPreview.src = canvas.toDataURL('image/png');
+            } catch (e) {
+                if (loadedImages[0].src) gifPreview.src = loadedImages[0].src;
+            }
+        }
+    });
 
     reconvertGifBtn.addEventListener('click', generateGif);
     colorPaletteSelect.addEventListener('change', generateGif);
@@ -396,7 +449,9 @@ document.addEventListener('DOMContentLoaded', function() {
     gifDlBtn.addEventListener('click', function() {
         if (!convertedBlob) return;
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(convertedBlob);
+        if (currentGifUrl) URL.revokeObjectURL(currentGifUrl);
+        currentGifUrl = URL.createObjectURL(convertedBlob);
+        a.href = currentGifUrl;
         const origName = originalFiles[0].name.replace(/\.[^/.]+$/, "");
         a.download = `${origName}-converted.gif`;
         a.click();

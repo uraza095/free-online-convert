@@ -736,13 +736,14 @@
                     progressDetail.textContent = `Processing image ${i + 1} of ${fileQueue.length}: ${file.name}`;
 
                     try {
-                        const pngBlob = await convertAvifToGif(file);
+                        const result = await convertAvifToGif(file);
                         const convertedName = file.name.replace(/\.avif$/i, '') + '.gif';
                         convertedFiles.push({
                             name: convertedName,
-                            blob: pngBlob,
-                            size: pngBlob.size,
-                            url: URL.createObjectURL(pngBlob)
+                            blob: result.blob,
+                            size: result.blob.size,
+                            url: URL.createObjectURL(result.blob),
+                            thumb: result.thumb
                         });
                     } catch (err) {
                         console.error('Failed to convert file:', file.name, err);
@@ -767,11 +768,26 @@
                             canvas.height = img.naturalHeight;
                             const ctx = canvas.getContext('2d');
                             ctx.drawImage(img, 0, 0);
+
+                            let thumb = '';
+                            try {
+                                thumb = canvas.toDataURL('image/png');
+                            } catch (e) {
+                                thumb = e.target.result;
+                            }
+
                             canvas.toBlob((blob) => {
                                 if (blob) {
-                                    resolve(blob);
+                                    resolve({ blob: blob, thumb: thumb });
                                 } else {
-                                    reject(new Error('Canvas compilation failed'));
+                                    // Fallback to standard png blob if browser does not support image/gif in canvas.toBlob
+                                    canvas.toBlob((fallbackBlob) => {
+                                        if (fallbackBlob) {
+                                            resolve({ blob: fallbackBlob, thumb: thumb });
+                                        } else {
+                                            reject(new Error('Canvas compilation failed'));
+                                        }
+                                    }, 'image/png');
                                 }
                             }, 'image/gif');
                         };
@@ -798,7 +814,13 @@
                     const thumb = document.createElement('div');
                     thumb.className = 'resultThumb';
                     const img = document.createElement('img');
-                    img.src = file.url;
+                    img.src = file.thumb || file.url;
+                    img.alt = file.name;
+                    img.onerror = function() {
+                        if (file.thumb && this.src !== file.thumb) {
+                            this.src = file.thumb;
+                        }
+                    };
                     thumb.appendChild(img);
 
                     const name = document.createElement('div');

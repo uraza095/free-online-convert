@@ -301,13 +301,14 @@ document.addEventListener('DOMContentLoaded', function() {
             progressDetail.textContent = `Converting ${i + 1} of ${fileQueue.length}: ${file.name}`;
 
             try {
-                const blob = await convertImage(file, targetFormat);
+                const result = await convertImage(file, targetFormat);
                 const outName = file.name.substring(0, file.name.lastIndexOf('.')) + '.' + targetFormat;
                 convertedFiles.push({
                     name: outName,
-                    blob: blob,
-                    url: URL.createObjectURL(blob),
-                    size: blob.size
+                    blob: result.blob,
+                    url: URL.createObjectURL(result.blob),
+                    thumb: result.thumb,
+                    size: result.blob.size
                 });
             } catch (err) {
                 console.error('Failed to convert file:', file.name, err);
@@ -338,32 +339,52 @@ document.addEventListener('DOMContentLoaded', function() {
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="${imgSize.width}px" height="${imgSize.height}px" viewBox="0 0 ${imgSize.width} ${imgSize.height}">
     <image width="${imgSize.width}" height="${imgSize.height}" href="${base64Data}"/>
 </svg>`;
-            return new Blob([svgString], { type: 'image/svg+xml' });
+            return {
+                blob: new Blob([svgString], { type: 'image/svg+xml' }),
+                thumb: base64Data
+            };
         }
 
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = (e) => {
                 const img = new Image();
-                img.onload = function() {
+                img.onload = () => {
                     const canvas = document.createElement('canvas');
                     canvas.width = img.naturalWidth;
                     canvas.height = img.naturalHeight;
                     const ctx = canvas.getContext('2d');
 
-                    if (format === 'jpg') {
+                    if (format === 'jpg' || format === 'jpeg') {
                         ctx.fillStyle = '#FFFFFF';
                         ctx.fillRect(0, 0, canvas.width, canvas.height);
                     }
 
                     ctx.drawImage(img, 0, 0);
 
+                    let thumb = '';
+                    try {
+                        thumb = canvas.toDataURL('image/png');
+                    } catch (e) {
+                        thumb = e.target.result;
+                    }
+
                     const mimeType = format === 'jpg' ? 'image/jpeg' : (format === 'webp' ? 'image/webp' : (format === 'avif' ? 'image/avif' : (format === 'gif' ? 'image/gif' : 'image/png')));
                     const quality = (format === 'jpg' || format === 'webp' || format === 'avif') ? 0.92 : undefined;
 
                     canvas.toBlob((blob) => {
-                        if (blob) resolve(blob);
-                        else reject(new Error('Canvas rasterization failed'));
+                        if (blob) {
+                            resolve({ blob: blob, thumb: thumb });
+                        } else {
+                            // Fallback to standard png blob if target format is unsupported by browser canvas
+                            canvas.toBlob((fallbackBlob) => {
+                                if (fallbackBlob) {
+                                    resolve({ blob: fallbackBlob, thumb: thumb });
+                                } else {
+                                    reject(new Error('Canvas rasterization failed'));
+                                }
+                            }, 'image/png');
+                        }
                     }, mimeType, quality);
                 };
                 img.onerror = () => reject(new Error('Failed to load image'));
@@ -405,7 +426,13 @@ document.addEventListener('DOMContentLoaded', function() {
             card.style.cssText = 'background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px;';
 
             const img = document.createElement('img');
-            img.src = f.url;
+            img.src = f.thumb || f.url;
+            img.alt = f.name;
+            img.onerror = function() {
+                if (f.thumb && this.src !== f.thumb) {
+                    this.src = f.thumb;
+                }
+            };
             img.style.cssText = 'width: 100%; height: 110px; object-fit: cover; border-radius: 6px; background: #e2e8f0;';
 
             const name = document.createElement('div');
