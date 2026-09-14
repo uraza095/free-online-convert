@@ -295,7 +295,7 @@
                     // Update live preview
                     if (previewImg) previewImg.src = data.image_url;
                     if (labelBadge) {
-                        labelBadge.textContent = 'AI Generated Preview';
+                        labelBadge.textContent = data.source ? (data.source + ' Preview') : 'AI Generated Preview';
                         labelBadge.className = 'badge badge-pill badge-success';
                     }
                     if (removeBtn) removeBtn.style.display = 'inline-block';

@@ -301,27 +301,47 @@ class AdminBlogController extends Controller
             ], 422);
         }
 
+        $provider = trim((string) $request->input('provider', 'free')); // 'free' (Pollinations AI) or 'openai'
+        $imageBytes = null;
+        $sourceUsed = 'Free AI (Pollinations)';
+
+        // 1. If Free AI is requested (default) or OpenAI fails, use Pollinations.ai (100% Free, No API key needed, high-res SDXL/Flux)
+        if ($provider === 'free' || $provider === 'pollinations') {
+            try {
+                $cleanTitle = preg_replace('/[^\w\s\-]/', '', $title);
+                $seed = rand(10000, 999999);
+                $prompt = urlencode("modern clean editorial illustration for {$cleanTitle}, high quality digital art, minimalist, vibrant colors, tech productivity aesthetic, 4k resolution, no text, no letters, no typography, no watermarks");
+                $pollinationsUrl = "https://image.pollinations.ai/prompt/{$prompt}?width=1200&height=675&nologo=true&seed={$seed}&enhance=true";
+
+                $res = \Illuminate\Support\Facades\Http::timeout(35)->get($pollinationsUrl);
+                if ($res->ok() && strlen($res->body()) > 5000 && str_starts_with($res->header('Content-Type', ''), 'image/')) {
+                    $imageBytes = $res->body();
+                    $sourceUsed = 'Free AI (Pollinations Flux/SDXL)';
+                }
+            } catch (\Throwable $e) {
+                // fallback below
+            }
+        }
+
+        // 2. If provider is openai or free provider was temporarily unreachable, try OpenAI if API key exists
         $apiKey = config('services.openai.key') ?: env('OPENAI_API_KEY');
         $imageModel = config('services.openai.image_model', 'gpt-image-1');
 
-        $prompt = implode(' ', [
-            'A modern, premium, editorial header illustration for an article titled:',
-            '"' . addslashes($title) . '".',
-            'Professional digital artwork, high resolution, clean tech and productivity aesthetic, vibrant yet balanced colors, minimalist composition.',
-            'No words, no letters, no text, no typography, no watermarks, no logos.'
-        ]);
-
-        $imageBytes = null;
-
-        // Try OpenAI Image Generation
-        if (is_string($apiKey) && trim($apiKey) !== '') {
+        if (!$imageBytes && is_string($apiKey) && trim($apiKey) !== '') {
             try {
+                $aiPrompt = implode(' ', [
+                    'A modern, premium, editorial header illustration for an article titled:',
+                    '"' . addslashes($title) . '".',
+                    'Professional digital artwork, high resolution, clean tech and productivity aesthetic, vibrant yet balanced colors, minimalist composition.',
+                    'No words, no letters, no text, no typography, no watermarks, no logos.'
+                ]);
+
                 $response = \Illuminate\Support\Facades\Http::withToken($apiKey)
                     ->acceptJson()
                     ->timeout(120)
                     ->post('https://api.openai.com/v1/images/generations', [
                         'model' => $imageModel,
-                        'prompt' => $prompt,
+                        'prompt' => $aiPrompt,
                         'size' => '1024x1024',
                         'n' => 1,
                     ]);
@@ -330,22 +350,39 @@ class AdminBlogController extends Controller
                     $b64 = (string) data_get($response->json(), 'data.0.b64_json', '');
                     if ($b64 !== '') {
                         $imageBytes = base64_decode($b64);
+                        $sourceUsed = 'OpenAI';
                     } else {
                         $imgUrl = (string) data_get($response->json(), 'data.0.url', '');
                         if ($imgUrl !== '') {
                             $fetchRes = \Illuminate\Support\Facades\Http::timeout(30)->get($imgUrl);
                             if ($fetchRes->ok()) {
                                 $imageBytes = $fetchRes->body();
+                                $sourceUsed = 'OpenAI';
                             }
                         }
                     }
                 }
             } catch (\Throwable $e) {
-                // OpenAI failed, fallback to high-quality topic image
+                // OpenAI failed, fallback below
             }
         }
 
-        // Fallback: If OpenAI failed or key not present, fetch relevant high-resolution image from Unsplash/Picsum
+        // 3. Fallback: If still no image, try Pollinations with direct keyword prompt
+        if (!$imageBytes) {
+            try {
+                $cleanTitle = urlencode(substr(preg_replace('/[^\w\s]/', '', $title), 0, 100));
+                $directUrl = "https://image.pollinations.ai/prompt/{$cleanTitle}?width=1200&height=675&nologo=true";
+                $resDirect = \Illuminate\Support\Facades\Http::timeout(25)->get($directUrl);
+                if ($resDirect->ok() && strlen($resDirect->body()) > 5000) {
+                    $imageBytes = $resDirect->body();
+                    $sourceUsed = 'Free AI (Pollinations)';
+                }
+            } catch (\Throwable) {
+                // fallback to Unsplash
+            }
+        }
+
+        // 4. Ultimate Fallback: Unsplash curated high-res photo matching topic
         if (!$imageBytes) {
             try {
                 $keywords = urlencode(implode(',', array_slice(array_filter(explode(' ', preg_replace('/[^a-zA-Z0-9\s]/', '', $title))), 0, 4)));
@@ -354,16 +391,18 @@ class AdminBlogController extends Controller
                     $searchRes = \Illuminate\Support\Facades\Http::timeout(15)->get("https://source.unsplash.com/1200x675/?{$keywords}");
                     if ($searchRes->ok() && strlen($searchRes->body()) > 1000) {
                         $imageBytes = $searchRes->body();
+                        $sourceUsed = 'Unsplash Free Photo';
                     }
                 }
                 if (!$imageBytes) {
                     $resFallback = \Illuminate\Support\Facades\Http::timeout(15)->get($fallbackUrl);
                     if ($resFallback->ok()) {
                         $imageBytes = $resFallback->body();
+                        $sourceUsed = 'Unsplash Free Photo';
                     }
                 }
             } catch (\Throwable) {
-                // If network fallback also fails
+                // failed
             }
         }
 
@@ -393,9 +432,10 @@ class AdminBlogController extends Controller
 
         return response()->json([
             'ok' => true,
+            'source' => $sourceUsed,
             'image_path' => $relativePath,
             'image_url' => asset($relativePath),
-            'message' => 'Image generated successfully from title.',
+            'message' => "Image generated successfully for free ({$sourceUsed}).",
         ]);
     }
 
