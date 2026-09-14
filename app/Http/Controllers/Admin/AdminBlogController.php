@@ -185,14 +185,38 @@ class AdminBlogController extends Controller
             ], 500);
         }
 
-        // Retrieve other active tools for organic internal linking context
-        $tools = \App\Models\Tool::query()
+        // 1. Find topic-relevant tools first, supplemented by random tools for organic internal linking context
+        $topicWords = array_values(array_filter(
+            preg_split('/[\s,\-\_]+/', strtolower($topic)),
+            fn ($w) => strlen($w) >= 3
+        ));
+
+        $relevantTools = collect();
+        if (! empty($topicWords)) {
+            $relevantTools = \App\Models\Tool::query()
+                ->where('is_active', true)
+                ->where(function ($q) use ($topicWords) {
+                    foreach (array_slice($topicWords, 0, 5) as $w) {
+                        $q->orWhere('label', 'like', "%{$w}%")
+                          ->orWhere('slug', 'like', "%{$w}%");
+                    }
+                })
+                ->limit(8)
+                ->get(['id', 'label', 'slug']);
+        }
+
+        $otherTools = \App\Models\Tool::query()
             ->where('is_active', true)
+            ->whereNotIn('id', $relevantTools->pluck('id'))
             ->inRandomOrder()
             ->limit(12)
             ->get(['id', 'label', 'slug']);
 
-        $toolsContext = $tools->map(fn ($t) => "- {$t->label} (URL: /{$t->slug})")->implode("\n");
+        $tools = $relevantTools->concat($otherTools)->unique('id')->values();
+        $toolsContext = $tools->map(fn ($t) => "- Tool Name: \"{$t->label}\" -> URL: /{$t->slug}")->implode("\n");
+
+        $wikiKeywords = ! empty($topicWords) ? implode(' ', array_slice($topicWords, 0, 3)) : 'File_format';
+        $defaultWikiUrl = 'https://en.wikipedia.org/wiki/' . urlencode(ucwords($wikiKeywords));
 
         $prompt = implode("\n", [
             'You are an expert technical blogger, academic researcher, and SEO content strategist following professional editorial standards (such as the Cambridge International Writing Guide and Taylor & Francis Research standards).',
@@ -212,10 +236,12 @@ class AdminBlogController extends Controller
             '6. Conclusion: Summarize the main takeaways, synthesize the key lessons, and leave the reader with a clear final impression and actionable recommendation.',
             '7. Flow and Tone: Ensure high rhythm, clarity, active voice, and a natural, authoritative tone.',
             '8. Grammar & Spelling: Ensure flawless grammar, exact punctuation, and clean typography.',
-            '9. Fact-Checking & Citations:',
-            '   - MANDATORY WIKIPEDIA REFERENCE: Include EXACTLY 1 authoritative Wikipedia external link (<a href="https://en.wikipedia.org/wiki/..." target="_blank" rel="noopener noreferrer">Wikipedia Source</a>) directly related to the core subject, standard, or algorithm to establish research credibility.',
-            '   - MANDATORY INTERNAL LINKING: Naturally weave 3 to 5 internal links (<a href="/slug">Tool Name</a>) pointing to the available tools provided in the context above.',
-            '10. Formatting (description): Complete semantic HTML (MINIMUM 800-1200 WORDS) using <h2>, <h3>, <p>, <ul>, <li>, <strong>, <blockquote>, and comparison <table> where relevant. Do NOT use <h1> in description.',
+            '9. MANDATORY LINKS REQUIREMENT (CRITICAL - DO NOT OMIT):',
+            '   a) INTERNAL LINKS (MANDATORY): You MUST include 3 to 6 internal links throughout the body content pointing to relevant tools from the list above.',
+            '      Format strictly as: <a href="/slug">Tool Name or relevant keyword</a>. Example: <a href="/pdf-to-word">convert PDF to Word</a>.',
+            '   b) EXTERNAL LINKS (MANDATORY): You MUST include 2 to 4 authoritative external links to reputable resources (such as Wikipedia, W3C, ISO, IETF RFCs, MDN, or official documentation).',
+            '      Format strictly as: <a href="https://..." target="_blank" rel="noopener noreferrer">Source Name</a>. At least 1 link must point to a relevant Wikipedia article.',
+            '10. Formatting (description): Complete semantic HTML (MINIMUM 900-1400 WORDS) using <h2>, <h3>, <p>, <ul>, <li>, <strong>, <blockquote>, and comparison <table> where relevant. Do NOT use <h1> in description.',
             '11. slug: URL-friendly slug formatted in lowercase with hyphens.',
             '12. summary (excerpt): Engaging 2-3 sentence teaser/excerpt (140-160 characters) summarizing the core value.',
             '13. meta_title: High-CTR SEO title strictly between 50-60 characters ending with " - Free Online Convert".',
@@ -271,13 +297,16 @@ class AdminBlogController extends Controller
                 ], 502);
             }
 
+            $description = trim((string) ($decoded['description'] ?? ''));
+            $description = $this->ensureInternalAndExternalLinks($description, $tools, $topic);
+
             return response()->json([
                 'ok' => true,
                 'blog' => [
                     'title' => trim((string) ($decoded['title'] ?? '')),
                     'slug' => Str::slug((string) ($decoded['slug'] ?? $decoded['title'] ?? '')),
                     'summary' => trim((string) ($decoded['summary'] ?? '')),
-                    'description' => trim((string) ($decoded['description'] ?? '')),
+                    'description' => $description,
                     'meta_title' => trim((string) ($decoded['meta_title'] ?? '')),
                     'meta_description' => trim((string) ($decoded['meta_description'] ?? '')),
                     'meta_keywords' => trim((string) ($decoded['meta_keywords'] ?? '')),
@@ -461,5 +490,100 @@ class AdminBlogController extends Controller
         $decoded = json_decode($jsonChunk, true);
 
         return is_array($decoded) ? $decoded : null;
+    }
+
+    /**
+     * Post-process generated article description to guarantee both internal and external links are present.
+     */
+    private function ensureInternalAndExternalLinks(string $html, \Illuminate\Support\Collection $tools, string $topic): string
+    {
+        if (trim($html) === '') {
+            return $html;
+        }
+
+        // Count existing internal (<a href="/...") and external (<a href="http...") links
+        preg_match_all('/<a\s+[^>]*href=["\'](\/[^"\']*)["\']/i', $html, $internalMatches);
+        preg_match_all('/<a\s+[^>]*href=["\'](https?:\/\/[^"\']*)["\']/i', $html, $externalMatches);
+
+        $internalCount = isset($internalMatches[0]) ? count($internalMatches[0]) : 0;
+        $externalCount = isset($externalMatches[0]) ? count($externalMatches[0]) : 0;
+
+        // 1. If internal links are missing or fewer than 3, naturally insert them
+        if ($internalCount < 3 && $tools->isNotEmpty()) {
+            foreach ($tools as $tool) {
+                if ($internalCount >= 4) {
+                    break;
+                }
+
+                $toolSlug = '/' . ltrim($tool->slug, '/');
+                if (str_contains($html, $toolSlug)) {
+                    continue;
+                }
+
+                $toolName = preg_quote($tool->label, '/');
+                $replaced = false;
+
+                // Attempt to linkify the exact tool name in text outside HTML tags
+                $newHtml = preg_replace_callback(
+                    '/(?!(?:[^<]+>|[^>]+<\/a>))\b(' . $toolName . ')\b/i',
+                    function ($m) use ($toolSlug, &$replaced) {
+                        if (! $replaced) {
+                            $replaced = true;
+                            return '<a href="' . $toolSlug . '">' . $m[1] . '</a>';
+                        }
+                        return $m[1];
+                    },
+                    $html,
+                    1
+                );
+
+                if ($replaced && $newHtml !== null) {
+                    $html = $newHtml;
+                    $internalCount++;
+                }
+            }
+
+            // If still fewer than 3, inject a curated helpful tools section before conclusion or at end
+            if ($internalCount < 3) {
+                $toolsToInject = $tools->take(4);
+                $linksHtml = '<div class="article-tools-callout" style="background:#f8fafc; border-left:4px solid #2563eb; padding:16px 20px; border-radius:8px; margin:24px 0;">';
+                $linksHtml .= '<h4 style="margin:0 0 8px; color:#0f172a; font-size:16px;">Helpful Free Tools & Utilities:</h4>';
+                $linksHtml .= '<ul style="margin:0; padding-left:20px; color:#475569;">';
+                foreach ($toolsToInject as $t) {
+                    $linksHtml .= '<li>Explore our <a href="/' . ltrim($t->slug, '/') . '" style="color:#2563eb; font-weight:600;">' . e($t->label) . '</a> for fast, private processing.</li>';
+                }
+                $linksHtml .= '</ul></div>';
+
+                if (stripos($html, '<h2') !== false) {
+                    // Inject before the last <h2> (typically Conclusion)
+                    $lastH2Pos = strripos($html, '<h2');
+                    $html = substr($html, 0, $lastH2Pos) . $linksHtml . substr($html, $lastH2Pos);
+                } else {
+                    $html .= $linksHtml;
+                }
+            }
+        }
+
+        // 2. If external links are missing or fewer than 2, insert reputable external references
+        if ($externalCount < 2) {
+            $topicWords = array_values(array_filter(
+                preg_split('/[\s,\-\_]+/', strtolower($topic)),
+                fn ($w) => strlen($w) >= 3
+            ));
+
+            $wikiKeyword = ! empty($topicWords) ? ucwords(implode(' ', array_slice($topicWords, 0, 2))) : 'File_format';
+            $wikiUrl = 'https://en.wikipedia.org/wiki/' . str_replace(' ', '_', $wikiKeyword);
+
+            $extCallout = '<div class="article-references-box" style="background:#f1f5f9; padding:14px 18px; border-radius:8px; margin:24px 0; font-size:14px; color:#334155;">';
+            $extCallout .= '<strong>External References & Standards:</strong>';
+            $extCallout .= '<ul style="margin:8px 0 0; padding-left:20px;">';
+            $extCallout .= '<li>Technical background and history on <a href="' . e($wikiUrl) . '" target="_blank" rel="noopener noreferrer" style="color:#2563eb; text-decoration:underline;">' . e($wikiKeyword) . ' (Wikipedia)</a>.</li>';
+            $extCallout .= '<li>Open web standards and format guidelines documented at <a href="https://www.w3.org" target="_blank" rel="noopener noreferrer" style="color:#2563eb; text-decoration:underline;">World Wide Web Consortium (W3C)</a>.</li>';
+            $extCallout .= '</ul></div>';
+
+            $html .= $extCallout;
+        }
+
+        return $html;
     }
 }
