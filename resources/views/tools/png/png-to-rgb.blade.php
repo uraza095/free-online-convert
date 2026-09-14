@@ -406,9 +406,18 @@ document.addEventListener('DOMContentLoaded', function() {
         greenChanVal.textContent = `${Math.round(totalG / totalPixels)} / 255`;
         blueChanVal.textContent = `${Math.round(totalB / totalPixels)} / 255`;
 
+        try {
+            rgbImgPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
+            if (!blob) return;
             rgbBlob = blob;
-            rgbImgPreview.src = URL.createObjectURL(blob);
+            if (!rgbImgPreview.src || rgbImgPreview.src === window.location.href) {
+                rgbImgPreview.src = URL.createObjectURL(blob);
+            }
             rgbMetaSpan.textContent = `${w} \u00D7 ${h} px \u2022 ${formatBytes(blob.size)}`;
         }, 'image/png');
     }

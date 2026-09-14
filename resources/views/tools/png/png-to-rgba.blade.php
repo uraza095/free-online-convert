@@ -373,10 +373,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
         ctx.putImageData(imgData, 0, 0);
 
+        try {
+            rgbaImgPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             rgbaBlob = blob;
-            rgbaImgPreview.src = URL.createObjectURL(blob);
+            if (!rgbaImgPreview.src || rgbaImgPreview.src === window.location.href) {
+                rgbaImgPreview.src = URL.createObjectURL(blob);
+            }
             rgbaMetaSpan.textContent = `${w} \u00D7 ${h} px \u2022 ${formatBytes(blob.size)}`;
         }, 'image/png');
     }

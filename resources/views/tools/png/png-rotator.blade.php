@@ -442,10 +442,18 @@ document.addEventListener('DOMContentLoaded', function() {
         ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
         ctx.drawImage(originalImg, -originalImg.naturalWidth / 2, -originalImg.naturalHeight / 2);
 
+        try {
+            rotatedPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             rotatedBlob = blob;
-            rotatedPreview.src = URL.createObjectURL(blob);
+            if (!rotatedPreview.src || rotatedPreview.src === window.location.href) {
+                rotatedPreview.src = URL.createObjectURL(blob);
+            }
         }, 'image/png');
     }
 

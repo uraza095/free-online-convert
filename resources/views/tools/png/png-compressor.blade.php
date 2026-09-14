@@ -360,14 +360,16 @@ document.addEventListener('DOMContentLoaded', function() {
         reader.readAsDataURL(file);
     }
 
+    let currentCompUrl = null;
+
     function compressImage() {
         if (!originalImg) return;
 
         const quality = parseFloat(qualityRange.value) / 100;
         const scale = parseFloat(scaleSelect.value);
 
-        const targetW = Math.round(originalImg.naturalWidth * scale);
-        const targetH = Math.round(originalImg.naturalHeight * scale);
+        const targetW = Math.max(1, Math.round(originalImg.naturalWidth * scale));
+        const targetH = Math.max(1, Math.round(originalImg.naturalHeight * scale));
 
         const canvas = document.createElement('canvas');
         canvas.width = targetW;
@@ -377,20 +379,51 @@ document.addEventListener('DOMContentLoaded', function() {
         // Draw image onto canvas
         ctx.drawImage(originalImg, 0, 0, targetW, targetH);
 
-        // Convert to compressed PNG / WebP/JPEG canvas blob
-        // High-quality lossy compression via WebP/PNG canvas fallback
+        // Instantly display preview via canvas directly (100% reliable in all browsers)
+        try {
+            compImgPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Direct toDataURL failed, fallback to blob URL', e);
+        }
+
+        // Convert to compressed PNG canvas blob for downloading and exact file size stats
         canvas.toBlob(function(blob) {
             if (!blob) return;
             compressedBlob = blob;
-            const compUrl = URL.createObjectURL(blob);
-            compImgPreview.src = compUrl;
+
+            if (currentCompUrl) {
+                URL.revokeObjectURL(currentCompUrl);
+            }
+            currentCompUrl = URL.createObjectURL(blob);
+
+            // Ensure preview source is populated
+            if (!compImgPreview.src || compImgPreview.src === window.location.href) {
+                compImgPreview.src = currentCompUrl;
+            }
+
             compDim.textContent = `${targetW} x ${targetH}`;
             compSize.textContent = formatBytes(blob.size);
 
             const saved = Math.max(0, Math.round(((originalFile.size - blob.size) / originalFile.size) * 100));
             savedBadge.textContent = `-${saved}% SAVED`;
-        }, 'image/png', quality);
+        }, 'image/png');
     }
+
+    compImgPreview.addEventListener('error', function() {
+        if (originalImg) {
+            try {
+                const canvas = document.createElement('canvas');
+                const scale = parseFloat(scaleSelect.value) || 1;
+                canvas.width = Math.max(1, Math.round(originalImg.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(originalImg.naturalHeight * scale));
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(originalImg, 0, 0, canvas.width, canvas.height);
+                compImgPreview.src = canvas.toDataURL('image/png');
+            } catch (err) {
+                console.error('Fallback failed', err);
+            }
+        }
+    });
 
     qualityRange.addEventListener('input', function() {
         qualityVal.textContent = this.value + '%';
@@ -407,6 +440,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const origName = originalFile.name.replace(/\.[^/.]+$/, "");
         a.download = `${origName}-compressed.png`;
         a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
 });
 </script>

@@ -362,10 +362,18 @@ document.addEventListener('DOMContentLoaded', function() {
         ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
         ctx.drawImage(originalImg, -w / 2, -h / 2);
 
+        try {
+            flippedPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             flippedBlob = blob;
-            flippedPreview.src = URL.createObjectURL(blob);
+            if (!flippedPreview.src || flippedPreview.src === window.location.href) {
+                flippedPreview.src = URL.createObjectURL(blob);
+            }
         }, 'image/png');
     }
 

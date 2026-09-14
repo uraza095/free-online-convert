@@ -448,10 +448,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
         ctx.drawImage(originalImg, 0, 0, targetW, targetH);
 
+        try {
+            resizedPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             resizedBlob = blob;
-            resizedPreview.src = URL.createObjectURL(blob);
+            if (!resizedPreview.src || resizedPreview.src === window.location.href) {
+                resizedPreview.src = URL.createObjectURL(blob);
+            }
         }, 'image/png');
     }
 

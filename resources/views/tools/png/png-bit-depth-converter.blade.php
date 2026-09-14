@@ -454,10 +454,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
         convertedTitleSpan.textContent = label;
 
+        try {
+            convertedImgPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             convertedBlob = blob;
-            convertedImgPreview.src = URL.createObjectURL(blob);
+            if (!convertedImgPreview.src || convertedImgPreview.src === window.location.href) {
+                convertedImgPreview.src = URL.createObjectURL(blob);
+            }
             convertedMetaSpan.textContent = `${w} \u00D7 ${h} px \u2022 ${formatBytes(blob.size)}`;
         }, 'image/png');
     }

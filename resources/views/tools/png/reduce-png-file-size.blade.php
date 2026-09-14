@@ -423,17 +423,25 @@ document.addEventListener('DOMContentLoaded', function() {
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(originalImg, 0, 0, w, h);
 
+        try {
+            reducedImgPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             reducedBlob = blob;
-            reducedImgPreview.src = URL.createObjectURL(blob);
+            if (!reducedImgPreview.src || reducedImgPreview.src === window.location.href) {
+                reducedImgPreview.src = URL.createObjectURL(blob);
+            }
             reducedMetaSpan.textContent = `${w} \u00D7 ${h} px \u2022 ${formatBytes(blob.size)}`;
 
             const savedBytes = originalFile.size - blob.size;
             const savedPercent = Math.max(0, Math.round((savedBytes / originalFile.size) * 100));
 
             savingsBanner.innerHTML = `<i class="fas fa-arrow-trend-down"></i> Reduced file size by ${savedPercent}% (Saved ${formatBytes(Math.max(0, savedBytes))})`;
-        }, 'image/png', quality);
+        }, 'image/png');
     }
 
     reducedDlBtn.addEventListener('click', function() {

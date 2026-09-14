@@ -379,6 +379,8 @@ document.addEventListener('DOMContentLoaded', function() {
         reader.readAsDataURL(file);
     }
 
+    let currentOptUrl = null;
+
     function optimizeImage() {
         if (!originalImg) return;
 
@@ -389,18 +391,47 @@ document.addEventListener('DOMContentLoaded', function() {
 
         ctx.drawImage(originalImg, 0, 0);
 
+        try {
+            compOptPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             optimizedBlob = blob;
-            const compUrl = URL.createObjectURL(blob);
-            compOptPreview.src = compUrl;
+
+            if (currentOptUrl) {
+                URL.revokeObjectURL(currentOptUrl);
+            }
+            currentOptUrl = URL.createObjectURL(blob);
+
+            if (!compOptPreview.src || compOptPreview.src === window.location.href) {
+                compOptPreview.src = currentOptUrl;
+            }
+
             compOptDim.textContent = `${originalImg.naturalWidth} x ${originalImg.naturalHeight}`;
             compOptSize.textContent = formatBytes(blob.size);
 
             const saved = Math.max(0, Math.round(((originalFile.size - blob.size) / originalFile.size) * 100));
             optSavedBadge.textContent = `-${saved}% SAVED`;
-        }, 'image/png', currentQuality);
+        }, 'image/png');
     }
+
+    compOptPreview.addEventListener('error', function() {
+        if (originalImg) {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = originalImg.naturalWidth;
+                canvas.height = originalImg.naturalHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(originalImg, 0, 0);
+                compOptPreview.src = canvas.toDataURL('image/png');
+            } catch (err) {
+                console.error('Fallback failed', err);
+            }
+        }
+    });
 
     presetBtns.forEach(btn => {
         btn.addEventListener('click', function() {

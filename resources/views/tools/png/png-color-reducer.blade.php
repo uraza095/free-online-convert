@@ -483,10 +483,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
         ctx.putImageData(imgData, 0, 0);
 
+        try {
+            quantImgPreview.src = canvas.toDataURL('image/png');
+        } catch (e) {
+            console.warn('Canvas toDataURL failed', e);
+        }
+
         canvas.toBlob(function(blob) {
             if (!blob) return;
             quantizedBlob = blob;
-            quantImgPreview.src = URL.createObjectURL(blob);
+            if (!quantImgPreview.src || quantImgPreview.src === window.location.href) {
+                quantImgPreview.src = URL.createObjectURL(blob);
+            }
             quantMetaSpan.textContent = `${w} \u00D7 ${h} px \u2022 ${palette.length} Colors \u2022 ${formatBytes(blob.size)}`;
         }, 'image/png');
     }
