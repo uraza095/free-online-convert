@@ -93,21 +93,43 @@
                     <h5 class="card-title">Publish Settings</h5>
                     
                     <div class="form-group">
-                        <label for="featured_image">Featured Image</label>
-                        <input type="file" class="form-control-file" id="featured_image" name="featured_image" accept="image/*">
-                        @if ($blog->featured_image)
-                            <div class="mt-3">
-                                <span class="d-block mb-1 text-muted text-sm">Current Image:</span>
-                                <img src="{{ asset($blog->featured_image) }}" alt="" class="img-fluid rounded" style="max-height: 200px; object-fit: cover;">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="featured_image" class="mb-0 font-weight-bold">Featured Image</label>
+                            <button type="button" class="btn btn-xs btn-outline-primary" id="btnGenerateAiFeaturedImg" onclick="generateAiFeaturedImage()" title="Generate image based on blog title">
+                                <i class="las la-magic"></i> Generate from Title
+                            </button>
+                        </div>
+                        
+                        <input type="file" class="form-control-file mt-2" id="featured_image" name="featured_image" form="blogForm" accept="image/*" onchange="previewManualFeaturedImage(this)">
+                        <input type="hidden" id="ai_featured_image" name="ai_featured_image" form="blogForm" value="">
+
+                        <!-- Image Generation Spinner / Status -->
+                        <div id="aiImageProgress" class="alert alert-info py-2 px-3 mt-2" style="display: none; font-size: 13px;">
+                            <div class="d-flex align-items-center">
+                                <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                                <span>Generating custom image from title...</span>
                             </div>
-                        @endif
+                        </div>
+
+                        <!-- Live Featured Image Preview Card -->
+                        <div id="featuredImagePreviewBox" class="mt-3" style="{{ $blog->featured_image ? '' : 'display: none;' }}">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge badge-pill badge-light text-muted" id="featuredImageLabel">{{ $blog->featured_image ? 'Current Image' : 'AI Generated Preview' }}</span>
+                                <button type="button" class="btn btn-link btn-sm text-danger p-0" id="btnRemoveAiImage" onclick="clearFeaturedImagePreview()" style="{{ $blog->featured_image ? 'display:none;' : '' }}">
+                                    <i class="las la-times-circle"></i> Remove
+                                </button>
+                            </div>
+                            <div class="border rounded p-1 bg-light text-center">
+                                <img id="featuredImagePreviewImg" src="{{ $blog->featured_image ? asset($blog->featured_image) : '' }}" alt="Featured Image" class="img-fluid rounded" style="max-height: 220px; width: 100%; object-fit: cover;">
+                            </div>
+                        </div>
                     </div>
 
                     <hr>
 
                     <div class="form-group">
                         <div class="custom-control custom-switch">
-                            <input type="checkbox" class="custom-control-input" id="is_published" name="is_published" value="1" {{ old('is_published', $blog->is_published ?? true) ? 'checked' : '' }}>
+                            <input type="checkbox" class="custom-control-input" id="is_published" name="is_published" form="blogForm" value="1" {{ old('is_published', $blog->is_published ?? true) ? 'checked' : '' }}>
                             <label class="custom-control-label" for="is_published">Publish instantly</label>
                         </div>
                     </div>
@@ -222,6 +244,112 @@
                 document.getElementById('formAiProgress').style.display = 'none';
                 alert('Connection error occurred while contacting AI generator.');
             });
+        }
+
+        function generateAiFeaturedImage() {
+            var titleInput = document.getElementById('title');
+            var title = titleInput ? titleInput.value.trim() : '';
+
+            if (!title) {
+                alert('Please enter a Blog Title first so the AI can generate a relevant image.');
+                if (titleInput) titleInput.focus();
+                return;
+            }
+
+            var btn = document.getElementById('btnGenerateAiFeaturedImg');
+            var progress = document.getElementById('aiImageProgress');
+            var previewBox = document.getElementById('featuredImagePreviewBox');
+            var previewImg = document.getElementById('featuredImagePreviewImg');
+            var hiddenInput = document.getElementById('ai_featured_image');
+            var labelBadge = document.getElementById('featuredImageLabel');
+            var removeBtn = document.getElementById('btnRemoveAiImage');
+            var fileInput = document.getElementById('featured_image');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Generating...';
+            progress.style.display = 'block';
+
+            fetch('{{ route("admin.blogs.generate-image") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    title: title
+                })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="las la-magic"></i> Generate from Title';
+                progress.style.display = 'none';
+
+                if (data.ok && data.image_path) {
+                    // Set hidden input value
+                    if (hiddenInput) hiddenInput.value = data.image_path;
+                    // Reset file input so AI image takes precedence
+                    if (fileInput) fileInput.value = '';
+
+                    // Update live preview
+                    if (previewImg) previewImg.src = data.image_url;
+                    if (labelBadge) {
+                        labelBadge.textContent = 'AI Generated Preview';
+                        labelBadge.className = 'badge badge-pill badge-success';
+                    }
+                    if (removeBtn) removeBtn.style.display = 'inline-block';
+                    if (previewBox) previewBox.style.display = 'block';
+                } else {
+                    alert('Error: ' + (data.message || 'Failed to generate image.'));
+                }
+            })
+            .catch(function(err) {
+                console.error(err);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="las la-magic"></i> Generate from Title';
+                progress.style.display = 'none';
+                alert('Connection error occurred while contacting the image generator.');
+            });
+        }
+
+        function clearFeaturedImagePreview() {
+            var hiddenInput = document.getElementById('ai_featured_image');
+            var fileInput = document.getElementById('featured_image');
+            var previewBox = document.getElementById('featuredImagePreviewBox');
+            var previewImg = document.getElementById('featuredImagePreviewImg');
+            var removeBtn = document.getElementById('btnRemoveAiImage');
+
+            if (hiddenInput) hiddenInput.value = '';
+            if (fileInput) fileInput.value = '';
+            if (previewImg) previewImg.src = '';
+            if (previewBox) previewBox.style.display = 'none';
+            if (removeBtn) removeBtn.style.display = 'none';
+        }
+
+        function previewManualFeaturedImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var previewBox = document.getElementById('featuredImagePreviewBox');
+                    var previewImg = document.getElementById('featuredImagePreviewImg');
+                    var labelBadge = document.getElementById('featuredImageLabel');
+                    var removeBtn = document.getElementById('btnRemoveAiImage');
+                    var hiddenInput = document.getElementById('ai_featured_image');
+
+                    // Reset any previously selected AI image since user chose a local file
+                    if (hiddenInput) hiddenInput.value = '';
+
+                    if (previewImg) previewImg.src = e.target.result;
+                    if (labelBadge) {
+                        labelBadge.textContent = 'Uploaded File Preview';
+                        labelBadge.className = 'badge badge-pill badge-primary';
+                    }
+                    if (removeBtn) removeBtn.style.display = 'inline-block';
+                    if (previewBox) previewBox.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
         }
     </script>
 

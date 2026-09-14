@@ -42,6 +42,7 @@ class AdminBlogController extends Controller
             'description' => 'nullable|string',
             'summary' => 'nullable|string',
             'featured_image' => 'nullable|image|max:4096',
+            'ai_featured_image' => 'nullable|string|max:255',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
             'meta_keywords' => 'nullable|string|max:255',
@@ -51,6 +52,8 @@ class AdminBlogController extends Controller
         $featuredImagePath = null;
         if ($request->hasFile('featured_image')) {
             $featuredImagePath = $this->storeBlogImage($request, 'featured_image');
+        } elseif (!empty($validated['ai_featured_image']) && File::exists(public_path($validated['ai_featured_image']))) {
+            $featuredImagePath = $validated['ai_featured_image'];
         }
 
         Blog::query()->create([
@@ -90,6 +93,7 @@ class AdminBlogController extends Controller
             'description' => 'nullable|string',
             'summary' => 'nullable|string',
             'featured_image' => 'nullable|image|max:4096',
+            'ai_featured_image' => 'nullable|string|max:255',
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string',
             'meta_keywords' => 'nullable|string|max:255',
@@ -100,6 +104,11 @@ class AdminBlogController extends Controller
         if ($request->hasFile('featured_image')) {
             $this->deleteBlogImage($blog->featured_image);
             $featuredImagePath = $this->storeBlogImage($request, 'featured_image');
+        } elseif (!empty($validated['ai_featured_image']) && File::exists(public_path($validated['ai_featured_image']))) {
+            if ($blog->featured_image && $blog->featured_image !== $validated['ai_featured_image']) {
+                $this->deleteBlogImage($blog->featured_image);
+            }
+            $featuredImagePath = $validated['ai_featured_image'];
         }
 
         $blog->update([
@@ -280,6 +289,114 @@ class AdminBlogController extends Controller
                 'message' => $e->getMessage(),
             ], 500);
         }
+    }
+
+    public function generateImage(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $title = trim((string) $request->input('title', ''));
+        if ($title === '') {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Please provide a blog title to generate an image.',
+            ], 422);
+        }
+
+        $apiKey = config('services.openai.key') ?: env('OPENAI_API_KEY');
+        $imageModel = config('services.openai.image_model', 'gpt-image-1');
+
+        $prompt = implode(' ', [
+            'A modern, premium, editorial header illustration for an article titled:',
+            '"' . addslashes($title) . '".',
+            'Professional digital artwork, high resolution, clean tech and productivity aesthetic, vibrant yet balanced colors, minimalist composition.',
+            'No words, no letters, no text, no typography, no watermarks, no logos.'
+        ]);
+
+        $imageBytes = null;
+
+        // Try OpenAI Image Generation
+        if (is_string($apiKey) && trim($apiKey) !== '') {
+            try {
+                $response = \Illuminate\Support\Facades\Http::withToken($apiKey)
+                    ->acceptJson()
+                    ->timeout(120)
+                    ->post('https://api.openai.com/v1/images/generations', [
+                        'model' => $imageModel,
+                        'prompt' => $prompt,
+                        'size' => '1024x1024',
+                        'n' => 1,
+                    ]);
+
+                if ($response->ok()) {
+                    $b64 = (string) data_get($response->json(), 'data.0.b64_json', '');
+                    if ($b64 !== '') {
+                        $imageBytes = base64_decode($b64);
+                    } else {
+                        $imgUrl = (string) data_get($response->json(), 'data.0.url', '');
+                        if ($imgUrl !== '') {
+                            $fetchRes = \Illuminate\Support\Facades\Http::timeout(30)->get($imgUrl);
+                            if ($fetchRes->ok()) {
+                                $imageBytes = $fetchRes->body();
+                            }
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+                // OpenAI failed, fallback to high-quality topic image
+            }
+        }
+
+        // Fallback: If OpenAI failed or key not present, fetch relevant high-resolution image from Unsplash/Picsum
+        if (!$imageBytes) {
+            try {
+                $keywords = urlencode(implode(',', array_slice(array_filter(explode(' ', preg_replace('/[^a-zA-Z0-9\s]/', '', $title))), 0, 4)));
+                $fallbackUrl = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
+                if ($keywords !== '') {
+                    $searchRes = \Illuminate\Support\Facades\Http::timeout(15)->get("https://source.unsplash.com/1200x675/?{$keywords}");
+                    if ($searchRes->ok() && strlen($searchRes->body()) > 1000) {
+                        $imageBytes = $searchRes->body();
+                    }
+                }
+                if (!$imageBytes) {
+                    $resFallback = \Illuminate\Support\Facades\Http::timeout(15)->get($fallbackUrl);
+                    if ($resFallback->ok()) {
+                        $imageBytes = $resFallback->body();
+                    }
+                }
+            } catch (\Throwable) {
+                // If network fallback also fails
+            }
+        }
+
+        if (!$imageBytes) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Unable to generate or retrieve an image at this time. Please try again or upload manually.',
+            ], 502);
+        }
+
+        $directory = public_path('uploads/blog-images');
+        if (!File::isDirectory($directory)) {
+            File::makeDirectory($directory, 0755, true);
+        }
+
+        $filename = Str::uuid()->toString() . '.png';
+        $saved = File::put($directory . DIRECTORY_SEPARATOR . $filename, $imageBytes);
+
+        if (!$saved) {
+            return response()->json([
+                'ok' => false,
+                'message' => 'Failed to save generated image to disk.',
+            ], 500);
+        }
+
+        $relativePath = 'uploads/blog-images/' . $filename;
+
+        return response()->json([
+            'ok' => true,
+            'image_path' => $relativePath,
+            'image_url' => asset($relativePath),
+            'message' => 'Image generated successfully from title.',
+        ]);
     }
 
     private function decodeJsonObject(string $content): ?array

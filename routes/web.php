@@ -6116,6 +6116,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->middleware(['auth', 'admin'])
         ->name('blogs.generate');
 
+    Route::post('blogs/generate-image', [\App\Http\Controllers\Admin\AdminBlogController::class, 'generateImage'])
+        ->middleware(['auth', 'admin'])
+        ->name('blogs.generate-image');
+
     Route::resource('blogs', \App\Http\Controllers\Admin\AdminBlogController::class)
         ->middleware(['auth', 'admin']);
 
