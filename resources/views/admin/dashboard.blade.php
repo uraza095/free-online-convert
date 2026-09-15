@@ -39,17 +39,22 @@
                 <div class="iq-card-body">
                     <h4 class="mb-2">Quick Links</h4>
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <a class="btn btn-outline-primary w-100 mb-3" href="{{ route('admin.dashboard') }}">
                                 <i class="ri-dashboard-line mr-1"></i> Dashboard
                             </a>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
+                            <a class="btn btn-outline-success w-100 mb-3" href="{{ route('admin.analytics.index') }}">
+                                <i class="las la-chart-bar mr-1"></i> Analytics
+                            </a>
+                        </div>
+                        <div class="col-md-3">
                             <a class="btn btn-outline-secondary w-100 mb-3" href="{{ url('/') }}">
                                 <i class="ri-external-link-line mr-1"></i> Website
                             </a>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <form method="POST" action="{{ route('admin.logout') }}">
                                 @csrf
                                 <button type="submit" class="btn btn-outline-danger w-100 mb-3">

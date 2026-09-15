@@ -47,6 +47,12 @@
                                 <span>Dashboard</span>
                             </a>
                         </li>
+                        <li class="{{ request()->routeIs('admin.analytics.*') ? 'active active-menu' : '' }}">
+                            <a href="{{ route('admin.analytics.index') }}" class="iq-waves-effect">
+                                <i class="las la-chart-bar iq-arrow-left"></i>
+                                <span>Analytics</span>
+                            </a>
+                        </li>
                         <li class="{{ request()->routeIs('admin.tools.*') ? 'active active-menu' : '' }}">
                             <a href="{{ route('admin.tools.index') }}" class="iq-waves-effect">
                                 <i class="las la-tools iq-arrow-left"></i>

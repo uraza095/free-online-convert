@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAnalyticsController;
 use App\Http\Controllers\Admin\AdminAssetController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
@@ -6012,6 +6013,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('dashboard', [AdminDashboardController::class, 'index'])
         ->middleware(['auth', 'admin'])
         ->name('dashboard');
+
+    Route::get('analytics', [AdminAnalyticsController::class, 'index'])
+        ->middleware(['auth', 'admin'])
+        ->name('analytics.index');
 
     Route::get('tools', [AdminToolController::class, 'index'])
         ->middleware(['auth', 'admin'])
