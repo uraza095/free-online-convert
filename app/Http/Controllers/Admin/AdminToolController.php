@@ -84,10 +84,23 @@ class AdminToolController extends Controller
             });
         }
 
+        $sort = trim((string) $request->query('sort', 'default'));
+        $direction = strtolower((string) $request->query('direction', 'desc')) === 'asc' ? 'asc' : 'desc';
+
+        if ($sort === 'views') {
+            $toolsQuery->orderBy('views', $direction);
+        } elseif ($sort === 'label') {
+            $toolsQuery->orderBy('label', $direction);
+        } elseif ($sort === 'slug') {
+            $toolsQuery->orderBy('slug', $direction);
+        } else {
+            $toolsQuery
+                ->orderBy('platform_id')
+                ->orderBy('sort_order')
+                ->orderBy('label');
+        }
+
         $tools = $toolsQuery
-            ->orderBy('platform_id')
-            ->orderBy('sort_order')
-            ->orderBy('label')
             ->paginate(20)
             ->withQueryString();
 
@@ -102,6 +115,8 @@ class AdminToolController extends Controller
             'search' => $search,
             'categories' => $categories,
             'selectedCategory' => is_numeric($category) ? (int) $category : null,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 

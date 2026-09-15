@@ -551,6 +551,22 @@ $renderImageStyleLibrary = function (string $pageHeading, string $pageTitle) use
         ];
     }
 
+    try {
+        $pId = $platform['id'] ?? null;
+        if (!$pId && Schema::hasTable('platforms')) {
+            $pId = Platform::query()->where('key', 'images')->value('id');
+        }
+        if ($pId) {
+            $sessionKey = 'viewed_category_' . $pId;
+            if (!request()->session()->has($sessionKey)) {
+                request()->session()->put($sessionKey, true);
+                Platform::query()->where('id', $pId)->increment('views');
+            }
+        }
+    } catch (\Throwable) {
+        // ignore safely
+    }
+
     return view('platform-images', [
         'platforms' => $platforms,
         'platform' => $platform,
@@ -662,6 +678,23 @@ foreach ($platforms as $p) {
                 $key,
                 $platform['tools'] ?? []
             );
+        }
+
+        // Track and increment platform/category views
+        try {
+            $pId = $platform['id'] ?? null;
+            if (!$pId && Schema::hasTable('platforms')) {
+                $pId = Platform::query()->where('key', $key)->value('id');
+            }
+            if ($pId) {
+                $sessionKey = 'viewed_category_' . $pId;
+                if (!request()->session()->has($sessionKey)) {
+                    request()->session()->put($sessionKey, true);
+                    Platform::query()->where('id', $pId)->increment('views');
+                }
+            }
+        } catch (\Throwable) {
+            // ignore safely
         }
 
         return view('platform', ['platforms' => $platforms, 'platform' => $platform]);
@@ -5942,6 +5975,18 @@ $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($plat
             // Prevent duplicate H1 tags from nested inner tool blade views
             $toolUiHtml = preg_replace('/<h1(\s+[^>]*)?>/i', '<div$1>', $toolUiHtml);
             $toolUiHtml = preg_replace('/<\/h1>/i', '</div>', $toolUiHtml);
+        }
+    }
+
+    if ($toolModel && $toolModel->id) {
+        try {
+            $sessionKey = 'viewed_tool_' . $toolModel->id;
+            if (!request()->session()->has($sessionKey)) {
+                request()->session()->put($sessionKey, true);
+                Tool::query()->where('id', $toolModel->id)->increment('views');
+            }
+        } catch (\Throwable) {
+            // ignore safely
         }
     }
 

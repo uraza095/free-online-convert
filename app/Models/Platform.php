@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'twitter_description',
     'twitter_image_url',
     'sort_order',
+    'views',
 ])]
 class Platform extends Model
 {

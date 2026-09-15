@@ -31,6 +31,19 @@
                                     <th>Category Name</th>
                                     <th>Slug / Key</th>
                                     <th>Tools Count</th>
+                                    <th>
+                                        @php
+                                            $viewsDirection = ($sort === 'views' && $direction === 'desc') ? 'asc' : 'desc';
+                                        @endphp
+                                        <a href="{{ route('admin.categories.index', array_merge(request()->query(), ['sort' => 'views', 'direction' => $viewsDirection])) }}" class="text-dark d-inline-flex align-items-center" title="Click to sort by views">
+                                            <span>Views</span>
+                                            @if ($sort === 'views')
+                                                <i class="las la-sort-{{ $direction === 'desc' ? 'down' : 'up' }} ml-1 font-size-16 text-primary"></i>
+                                            @else
+                                                <i class="las la-sort ml-1 text-muted"></i>
+                                            @endif
+                                        </a>
+                                    </th>
                                     <th>SEO Status</th>
                                     <th>Sort Order</th>
                                     <th class="text-right">Action</th>
@@ -61,6 +74,11 @@
                                                     {{ $cat->tools_count }} tools <i class="las la-arrow-right ml-1"></i>
                                                 </a>
                                             @endif
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-light font-size-13 px-2 py-1 border">
+                                                <i class="las la-eye text-primary mr-1"></i>{{ number_format($cat->views ?? 0) }}
+                                            </span>
                                         </td>
                                         <td>
                                             @if ($hasSeo)

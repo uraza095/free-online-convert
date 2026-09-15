@@ -18,7 +18,8 @@ class Blog extends Model
         'meta_title',
         'meta_description',
         'meta_keywords',
-        'is_published'
+        'is_published',
+        'views',
     ];
 
     protected $casts = [

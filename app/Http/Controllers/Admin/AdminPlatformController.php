@@ -28,6 +28,8 @@ class AdminPlatformController extends Controller
         $this->ensureConfiguredPlatformsExist();
 
         $search = trim((string) $request->query('q', ''));
+        $sort = trim((string) $request->query('sort', 'sort_order'));
+        $direction = strtolower((string) $request->query('direction', 'asc')) === 'desc' ? 'desc' : 'asc';
 
         $query = Platform::query()
             ->whereNotIn('key', self::REMOVED_PLATFORM_KEYS)
@@ -41,15 +43,25 @@ class AdminPlatformController extends Controller
             });
         }
 
+        if ($sort === 'views') {
+            $query->orderBy('views', $direction);
+        } elseif ($sort === 'tools_count') {
+            $query->orderBy('tools_count', $direction);
+        } elseif ($sort === 'label') {
+            $query->orderBy('label', $direction);
+        } else {
+            $query->orderBy('sort_order', $direction)->orderBy('label');
+        }
+
         $categories = $query
-            ->orderBy('sort_order')
-            ->orderBy('label')
             ->paginate(20)
             ->withQueryString();
 
         return view('admin.categories.index', [
             'categories' => $categories,
             'search' => $search,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 

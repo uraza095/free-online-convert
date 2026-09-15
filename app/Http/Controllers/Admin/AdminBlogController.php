@@ -12,11 +12,37 @@ use Illuminate\Support\Str;
 
 class AdminBlogController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $blogs = Blog::query()->orderBy('created_at', 'desc')->paginate(15);
+        $search = trim((string) $request->query('q', ''));
+        $sort = trim((string) $request->query('sort', 'created_at'));
+        $direction = strtolower((string) $request->query('direction', 'desc')) === 'asc' ? 'asc' : 'desc';
+
+        $query = Blog::query();
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('slug', 'like', '%'.$search.'%')
+                    ->orWhere('summary', 'like', '%'.$search.'%');
+            });
+        }
+
+        if ($sort === 'views') {
+            $query->orderBy('views', $direction);
+        } elseif ($sort === 'title') {
+            $query->orderBy('title', $direction);
+        } else {
+            $query->orderBy('created_at', $direction);
+        }
+
+        $blogs = $query->paginate(15)->withQueryString();
+
         return view('admin.blogs.index', [
             'blogs' => $blogs,
+            'search' => $search,
+            'sort' => $sort,
+            'direction' => $direction,
             'pageTitle' => 'Blogs Management',
             'pageHeading' => 'Blogs Management',
         ]);

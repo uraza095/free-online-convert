@@ -11,6 +11,10 @@
                             <p class="text-muted mb-0">Add, edit, or delete articles and blogs published on the site.</p>
                         </div>
                         <div class="d-flex align-items-center flex-wrap mb-3">
+                            <form method="GET" action="{{ route('admin.blogs.index') }}" class="d-flex align-items-center mr-3 mb-2">
+                                <input type="text" name="q" value="{{ $search ?? '' }}" class="form-control mr-2" placeholder="Search blogs...">
+                                <button class="btn btn-primary" type="submit">Search</button>
+                            </form>
                             <button type="button" class="btn btn-outline-success mr-2 mb-2" onclick="openGenerateBlogModal()">
                                 <i class="las la-magic mr-1" style="font-size: 18px;"></i> Generate Blog (AI)
                             </button>
@@ -39,6 +43,19 @@
                                     <th style="width: 80px;">Image</th>
                                     <th>Title</th>
                                     <th>Slug</th>
+                                    <th>
+                                        @php
+                                            $viewsDirection = (($sort ?? '') === 'views' && ($direction ?? '') === 'desc') ? 'asc' : 'desc';
+                                        @endphp
+                                        <a href="{{ route('admin.blogs.index', array_merge(request()->query(), ['sort' => 'views', 'direction' => $viewsDirection])) }}" class="text-dark d-inline-flex align-items-center" title="Click to sort by views">
+                                            <span>Views</span>
+                                            @if (($sort ?? '') === 'views')
+                                                <i class="las la-sort-{{ ($direction ?? '') === 'desc' ? 'down' : 'up' }} ml-1 font-size-16 text-primary"></i>
+                                            @else
+                                                <i class="las la-sort ml-1 text-muted"></i>
+                                            @endif
+                                        </a>
+                                    </th>
                                     <th>Status</th>
                                     <th>Created At</th>
                                     <th class="text-right">Action</th>
@@ -56,6 +73,11 @@
                                         </td>
                                         <td class="font-weight-bold">{{ $blog->title }}</td>
                                         <td><code class="mono">{{ $blog->slug }}</code></td>
+                                        <td>
+                                            <span class="badge badge-light font-size-13 px-2 py-1 border">
+                                                <i class="las la-eye text-primary mr-1"></i>{{ number_format($blog->views ?? 0) }}
+                                            </span>
+                                        </td>
                                         <td>
                                             @if ($blog->is_published)
                                                 <span class="badge badge-success">Published</span>

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'description',
     'is_active',
     'sort_order',
+    'views',
     'feature_image_path',
     'image_prompt',
     'button_link',
