@@ -8,7 +8,6 @@ use App\Models\Platform;
 use App\Models\Tool;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class AdminAnalyticsController extends Controller
 {
@@ -47,6 +46,12 @@ class AdminAnalyticsController extends Controller
 
     public function index(Request $request): View
     {
+        $chartScope = trim((string) $request->query('chart_scope', 'tools')); // 'tools', 'categories', 'blogs'
+        $chartLimit = (int) $request->query('chart_limit', 10);
+        if ($chartLimit < 5 || $chartLimit > 25) {
+            $chartLimit = 10;
+        }
+
         $type = trim((string) $request->query('type', 'tools')); // 'tools', 'categories', 'blogs'
         $categoryId = $request->query('category');
         $minViews = $request->query('min_views');
@@ -54,7 +59,7 @@ class AdminAnalyticsController extends Controller
         $sort = trim((string) $request->query('sort', 'views'));
         $direction = strtolower((string) $request->query('direction', 'desc')) === 'asc' ? 'asc' : 'desc';
 
-        // 1. Calculate high-level summary KPIs
+        // 1. Summary KPIs
         $totalToolViews = (int) Tool::query()
             ->whereNotIn('slug', self::REMOVED_TOOL_SLUGS)
             ->whereHas('platform', fn ($q) => $q->whereNotIn('key', self::REMOVED_PLATFORM_KEYS))
@@ -79,7 +84,48 @@ class AdminAnalyticsController extends Controller
 
         $totalBlogsCount = Blog::query()->count();
 
-        // 2. Fetch Top Performing Lists for Quick Leaderboards
+        // 2. Chart Dataset Generation based on chartScope filter
+        $chartLabels = [];
+        $chartValues = [];
+
+        if ($chartScope === 'categories') {
+            $chartData = Platform::query()
+                ->whereNotIn('key', self::REMOVED_PLATFORM_KEYS)
+                ->orderBy('views', 'desc')
+                ->limit($chartLimit)
+                ->get(['label', 'views']);
+
+            foreach ($chartData as $cd) {
+                $chartLabels[] = $cd->label;
+                $chartValues[] = (int) $cd->views;
+            }
+        } elseif ($chartScope === 'blogs') {
+            $chartData = Blog::query()
+                ->orderBy('views', 'desc')
+                ->limit($chartLimit)
+                ->get(['title', 'views']);
+
+            foreach ($chartData as $cd) {
+                $chartLabels[] = mb_strimwidth($cd->title, 0, 30, '...');
+                $chartValues[] = (int) $cd->views;
+            }
+        } else {
+            // Default: Tools
+            $chartScope = 'tools';
+            $chartData = Tool::query()
+                ->whereNotIn('slug', self::REMOVED_TOOL_SLUGS)
+                ->whereHas('platform', fn ($q) => $q->whereNotIn('key', self::REMOVED_PLATFORM_KEYS))
+                ->orderBy('views', 'desc')
+                ->limit($chartLimit)
+                ->get(['label', 'views']);
+
+            foreach ($chartData as $cd) {
+                $chartLabels[] = mb_strimwidth($cd->label, 0, 26, '...');
+                $chartValues[] = (int) $cd->views;
+            }
+        }
+
+        // 3. Top Leaderboard Lists
         $topTools = Tool::query()
             ->with('platform')
             ->whereNotIn('slug', self::REMOVED_TOOL_SLUGS)
@@ -100,7 +146,7 @@ class AdminAnalyticsController extends Controller
             ->limit(5)
             ->get();
 
-        // 3. Query according to the active filter tab ('tools', 'categories', 'blogs')
+        // 4. Query according to the active filter tab ('tools', 'categories', 'blogs')
         if ($type === 'categories') {
             $catQuery = Platform::query()
                 ->whereNotIn('key', self::REMOVED_PLATFORM_KEYS)
@@ -180,13 +226,17 @@ class AdminAnalyticsController extends Controller
             $items = $toolsQuery->paginate(20)->withQueryString();
         }
 
-        // 4. Platforms list for dropdown filter
+        // 5. Platforms list for dropdown filter
         $categoriesList = Platform::query()
             ->whereNotIn('key', self::REMOVED_PLATFORM_KEYS)
             ->orderBy('label')
             ->get(['id', 'label', 'key']);
 
         return view('admin.analytics.index', [
+            'chartScope' => $chartScope,
+            'chartLimit' => $chartLimit,
+            'chartLabels' => $chartLabels,
+            'chartValues' => $chartValues,
             'type' => $type,
             'selectedCategory' => is_numeric($categoryId) ? (int) $categoryId : null,
             'minViews' => $minViews,
