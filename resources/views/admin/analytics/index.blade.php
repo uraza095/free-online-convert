@@ -86,7 +86,7 @@
                         <small class="text-muted">Breakdown of most visited items across the site</small>
                     </div>
 
-                    <!-- Chart Filter Controls -->
+                    <!-- Time Range & Series Controls -->
                     <form method="GET" action="{{ route('admin.analytics.index') }}" id="chartFilterForm" class="d-flex align-items-center flex-wrap">
                         <input type="hidden" name="type" value="{{ $type }}">
                         @if ($selectedCategory) <input type="hidden" name="category" value="{{ $selectedCategory }}"> @endif
@@ -95,47 +95,39 @@
                         @if ($sort) <input type="hidden" name="sort" value="{{ $sort }}"> @endif
                         @if ($direction) <input type="hidden" name="direction" value="{{ $direction }}"> @endif
 
-                        <!-- Filter by Entity -->
+                        <!-- Filter by Date Range -->
                         <div class="d-flex align-items-center mr-3 mb-2 mb-md-0">
-                            <span class="text-muted font-size-13 mr-2 font-weight-bold">View:</span>
+                            <span class="text-muted font-size-13 mr-2 font-weight-bold"><i class="las la-calendar mr-1"></i>Range:</span>
                             <div class="btn-group btn-group-toggle" data-toggle="buttons">
-                                <label class="btn btn-sm btn-outline-primary @if($chartScope === 'tools') active @endif">
-                                    <input type="radio" name="chart_scope" value="tools" @checked($chartScope === 'tools') onchange="this.form.submit()"> Tools
+                                <label class="btn btn-sm btn-outline-primary @if($chartDays === 7) active @endif">
+                                    <input type="radio" name="chart_days" value="7" @checked($chartDays === 7) onchange="this.form.submit()"> 7 Days
                                 </label>
-                                <label class="btn btn-sm btn-outline-info @if($chartScope === 'categories') active @endif">
-                                    <input type="radio" name="chart_scope" value="categories" @checked($chartScope === 'categories') onchange="this.form.submit()"> Categories
+                                <label class="btn btn-sm btn-outline-primary @if($chartDays === 14) active @endif">
+                                    <input type="radio" name="chart_days" value="14" @checked($chartDays === 14) onchange="this.form.submit()"> 14 Days
                                 </label>
-                                <label class="btn btn-sm btn-outline-warning @if($chartScope === 'blogs') active @endif">
-                                    <input type="radio" name="chart_scope" value="blogs" @checked($chartScope === 'blogs') onchange="this.form.submit()"> Blogs
+                                <label class="btn btn-sm btn-outline-primary @if($chartDays === 30) active @endif">
+                                    <input type="radio" name="chart_days" value="30" @checked($chartDays === 30) onchange="this.form.submit()"> 30 Days
+                                </label>
+                                <label class="btn btn-sm btn-outline-primary @if($chartDays === 60) active @endif">
+                                    <input type="radio" name="chart_days" value="60" @checked($chartDays === 60) onchange="this.form.submit()"> 60 Days
                                 </label>
                             </div>
                         </div>
 
-                        <!-- Filter by Limit -->
-                        <div class="d-flex align-items-center mr-3 mb-2 mb-md-0">
-                            <span class="text-muted font-size-13 mr-2 font-weight-bold">Show:</span>
-                            <select name="chart_limit" class="form-control form-control-sm" style="width: 105px;" onchange="this.form.submit()">
-                                <option value="5" @selected($chartLimit === 5)>Top 5</option>
-                                <option value="10" @selected($chartLimit === 10)>Top 10</option>
-                                <option value="15" @selected($chartLimit === 15)>Top 15</option>
-                                <option value="20" @selected($chartLimit === 20)>Top 20</option>
-                            </select>
-                        </div>
-
-                        <!-- Chart Type Buttons -->
+                        <!-- Series Toggle / Legend Quick Controls -->
                         <div class="d-flex align-items-center mb-2 mb-md-0">
-                            <span class="text-muted font-size-13 mr-2 font-weight-bold">Chart:</span>
-                            <div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="btn btn-primary text-white" id="btnChartTypeBar" onclick="switchChartType('bar')" title="Bar Chart">
-                                    <i class="las la-chart-bar"></i> Bar
-                                </button>
-                                <button type="button" class="btn btn-outline-secondary" id="btnChartTypeLine" onclick="switchChartType('line')" title="Line Chart">
-                                    <i class="las la-chart-line"></i> Line
-                                </button>
-                                <button type="button" class="btn btn-outline-secondary" id="btnChartTypePie" onclick="switchChartType('doughnut')" title="Doughnut Chart">
-                                    <i class="las la-chart-pie"></i> Doughnut
-                                </button>
-                            </div>
+                            <span class="badge badge-warning text-dark mr-2 px-2 py-1 font-size-12" style="cursor: pointer;" onclick="toggleDataset(0)">
+                                <span class="d-inline-block rounded-circle mr-1" style="width: 8px; height: 8px; background-color: #f59e0b;"></span> Total Views
+                            </span>
+                            <span class="badge badge-info mr-2 px-2 py-1 font-size-12" style="cursor: pointer;" onclick="toggleDataset(1)">
+                                <span class="d-inline-block rounded-circle mr-1" style="width: 8px; height: 8px; background-color: #38bdf8;"></span> Tools
+                            </span>
+                            <span class="badge badge-success mr-2 px-2 py-1 font-size-12" style="cursor: pointer;" onclick="toggleDataset(2)">
+                                <span class="d-inline-block rounded-circle mr-1" style="width: 8px; height: 8px; background-color: #10b981;"></span> Categories
+                            </span>
+                            <span class="badge badge-secondary px-2 py-1 font-size-12" style="cursor: pointer;" onclick="toggleDataset(3)">
+                                <span class="d-inline-block rounded-circle mr-1" style="width: 8px; height: 8px; background-color: #a855f7;"></span> Blogs
+                            </span>
                         </div>
                     </form>
                 </div>
@@ -257,8 +249,7 @@
 
                     <!-- Comprehensive Filter Bar -->
                     <form method="GET" action="{{ route('admin.analytics.index') }}" class="p-3 bg-light rounded mb-4 border">
-                        <input type="hidden" name="chart_scope" value="{{ $chartScope }}">
-                        <input type="hidden" name="chart_limit" value="{{ $chartLimit }}">
+                        <input type="hidden" name="chart_days" value="{{ $chartDays }}">
 
                         <div class="row align-items-end">
                             <!-- Type Filter Tabs -->
@@ -310,7 +301,7 @@
                                 <button type="submit" class="btn btn-primary mr-2" title="Apply Filters">
                                     <i class="las la-search"></i>
                                 </button>
-                                <a href="{{ route('admin.analytics.index', ['type' => $type, 'chart_scope' => $chartScope, 'chart_limit' => $chartLimit]) }}" class="btn btn-outline-secondary" title="Reset Filters">
+                                <a href="{{ route('admin.analytics.index', ['type' => $type, 'chart_days' => $chartDays]) }}" class="btn btn-outline-secondary" title="Reset Filters">
                                     <i class="las la-redo-alt"></i>
                                 </a>
                             </div>
@@ -524,37 +515,14 @@
 @push('scripts')
 <script>
     const chartLabels = {!! json_encode($chartLabels) !!};
-    const chartValues = {!! json_encode($chartValues) !!};
-    const chartScope = "{{ $chartScope }}";
+    const seriesTotal = {!! json_encode($chartSeriesTotal) !!};
+    const seriesTools = {!! json_encode($chartSeriesTools) !!};
+    const seriesCategories = {!! json_encode($chartSeriesCategories) !!};
+    const seriesBlogs = {!! json_encode($chartSeriesBlogs) !!};
 
-    let currentChartType = 'bar';
     let viewsChart = null;
 
-    function getChartTheme() {
-        if (chartScope === 'categories') {
-            return {
-                bg: 'rgba(14, 165, 233, 0.8)',
-                hoverBg: 'rgba(14, 165, 233, 1)',
-                border: '#0284c7',
-                label: 'Category Views'
-            };
-        } else if (chartScope === 'blogs') {
-            return {
-                bg: 'rgba(245, 158, 11, 0.8)',
-                hoverBg: 'rgba(245, 158, 11, 1)',
-                border: '#d97706',
-                label: 'Blog Views'
-            };
-        }
-        return {
-            bg: 'rgba(37, 99, 235, 0.8)',
-            hoverBg: 'rgba(37, 99, 235, 1)',
-            border: '#1d4ed8',
-            label: 'Tool Views'
-        };
-    }
-
-    function initViewsChart(type = 'bar') {
+    function initViewsChart() {
         const ctx = document.getElementById('viewsAnalyticsChart');
         if (!ctx) return;
 
@@ -562,64 +530,110 @@
             viewsChart.destroy();
         }
 
-        const theme = getChartTheme();
-
-        const palette = [
-            '#2563eb', '#10b981', '#f59e0b', '#0ea5e9', '#8b5cf6',
-            '#ec4899', '#64748b', '#14b8a6', '#f97316', '#a855f7',
-            '#06b6d4', '#84cc16', '#e11d48', '#3b82f6', '#d97706',
-            '#4f46e5', '#059669', '#d97706', '#0284c7', '#7c3aed'
-        ];
-
-        const isDoughnut = type === 'doughnut';
-
         const config = {
-            type: type,
+            type: 'line',
             data: {
-                labels: chartLabels.length > 0 ? chartLabels : ['No Data Recorded'],
-                datasets: [{
-                    label: theme.label,
-                    data: chartValues.length > 0 ? chartValues : [0],
-                    backgroundColor: isDoughnut ? palette.slice(0, Math.max(chartLabels.length, 1)) : (type === 'line' ? 'rgba(37, 99, 235, 0.12)' : theme.bg),
-                    borderColor: isDoughnut ? '#ffffff' : theme.border,
-                    borderWidth: isDoughnut ? 2 : (type === 'line' ? 3 : 1),
-                    borderRadius: type === 'bar' ? 6 : 0,
-                    fill: type === 'line',
-                    tension: 0.35,
-                    pointBackgroundColor: '#2563eb',
-                    pointRadius: type === 'line' ? 5 : 0,
-                    pointHoverRadius: 7
-                }]
+                labels: chartLabels.length > 0 ? chartLabels : ['No Data'],
+                datasets: [
+                    {
+                        label: 'Total Views',
+                        data: seriesTotal,
+                        borderColor: '#f59e0b', // Amber / Orange (top peak line in screenshot 2)
+                        backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                        pointBackgroundColor: '#f59e0b',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 6,
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: false
+                    },
+                    {
+                        label: 'Tool Views',
+                        data: seriesTools,
+                        borderColor: '#38bdf8', // Sky Blue (mid line in screenshot 2)
+                        backgroundColor: 'rgba(56, 189, 248, 0.08)',
+                        pointBackgroundColor: '#38bdf8',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 6,
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: false
+                    },
+                    {
+                        label: 'Category Views',
+                        data: seriesCategories,
+                        borderColor: '#10b981', // Emerald Green (bottom line in screenshot 2)
+                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 6,
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: false
+                    },
+                    {
+                        label: 'Blog Views',
+                        data: seriesBlogs,
+                        borderColor: '#a855f7', // Purple
+                        backgroundColor: 'rgba(168, 85, 247, 0.08)',
+                        pointBackgroundColor: '#a855f7',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 1.5,
+                        pointRadius: 3.5,
+                        pointHoverRadius: 6,
+                        borderWidth: 2,
+                        tension: 0.35,
+                        fill: false
+                    }
+                ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
                 plugins: {
                     legend: {
-                        display: isDoughnut,
-                        position: 'right',
+                        display: true,
+                        position: 'top',
+                        align: 'end',
                         labels: {
-                            boxWidth: 14,
-                            font: { size: 12 }
+                            boxWidth: 12,
+                            boxHeight: 12,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            font: { size: 12, weight: '500' },
+                            padding: 16
                         }
                     },
                     tooltip: {
-                        backgroundColor: '#1e293b',
-                        padding: 10,
-                        titleFont: { size: 13, weight: 'bold' },
+                        backgroundColor: '#0f172a',
+                        padding: 12,
+                        titleFont: { size: 13, weight: '600' },
                         bodyFont: { size: 12 },
-                        cornerRadius: 6,
+                        cornerRadius: 8,
+                        boxPadding: 4,
                         callbacks: {
                             label: function(context) {
                                 const val = context.raw || 0;
-                                return ' ' + theme.label + ': ' + val.toLocaleString() + ' views';
+                                return ' ' + context.dataset.label + ': ' + val.toLocaleString() + ' views';
                             }
                         }
                     }
                 },
-                scales: isDoughnut ? {} : {
+                scales: {
                     x: {
-                        grid: { display: false },
+                        grid: {
+                            display: false
+                        },
                         ticks: {
                             font: { size: 11, weight: '500' },
                             color: '#64748b',
@@ -644,30 +658,17 @@
         };
 
         viewsChart = new Chart(ctx, config);
-        highlightActiveChartBtn(type);
     }
 
-    function switchChartType(type) {
-        currentChartType = type;
-        initViewsChart(type);
-    }
-
-    function highlightActiveChartBtn(type) {
-        document.querySelectorAll('#btnChartTypeBar, #btnChartTypeLine, #btnChartTypePie').forEach(btn => {
-            btn.classList.remove('btn-primary', 'text-white');
-            btn.classList.add('btn-outline-secondary');
-        });
-
-        const activeId = type === 'bar' ? 'btnChartTypeBar' : (type === 'line' ? 'btnChartTypeLine' : 'btnChartTypePie');
-        const activeBtn = document.getElementById(activeId);
-        if (activeBtn) {
-            activeBtn.classList.remove('btn-outline-secondary');
-            activeBtn.classList.add('btn-primary', 'text-white');
-        }
+    function toggleDataset(index) {
+        if (!viewsChart) return;
+        const meta = viewsChart.getDatasetMeta(index);
+        meta.hidden = meta.hidden === null ? !viewsChart.data.datasets[index].hidden : null;
+        viewsChart.update();
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        initViewsChart('bar');
+        initViewsChart();
     });
 </script>
 @endpush

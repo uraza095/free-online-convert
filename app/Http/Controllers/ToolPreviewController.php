@@ -58,16 +58,8 @@ class ToolPreviewController extends Controller
                 ->firstOrFail();
         });
 
-        // Track and increment views for tool (session de-duped)
-        try {
-            $sessionKey = 'viewed_tool_' . $tool->id;
-            if (!$request->session()->has($sessionKey)) {
-                $request->session()->put($sessionKey, true);
-                Tool::query()->where('id', $tool->id)->increment('views');
-            }
-        } catch (\Throwable) {
-            // gracefully ignore if session or table unavailable
-        }
+        // Track and increment views for tool (session de-duped + daily trend)
+        \App\Services\ViewTrackerService::record('tool', $tool->id, Tool::query()->where('id', $tool->id));
 
         $removedPlatformKeys = [
             'discord',

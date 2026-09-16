@@ -552,20 +552,12 @@ $renderImageStyleLibrary = function (string $pageHeading, string $pageTitle) use
         ];
     }
 
-    try {
-        $pId = $platform['id'] ?? null;
-        if (!$pId && Schema::hasTable('platforms')) {
-            $pId = Platform::query()->where('key', 'images')->value('id');
-        }
-        if ($pId) {
-            $sessionKey = 'viewed_category_' . $pId;
-            if (!request()->session()->has($sessionKey)) {
-                request()->session()->put($sessionKey, true);
-                Platform::query()->where('id', $pId)->increment('views');
-            }
-        }
-    } catch (\Throwable) {
-        // ignore safely
+    $pId = $platform['id'] ?? null;
+    if (!$pId && Schema::hasTable('platforms')) {
+        $pId = Platform::query()->where('key', 'images')->value('id');
+    }
+    if ($pId) {
+        \App\Services\ViewTrackerService::record('platform', $pId, Platform::query()->where('id', $pId));
     }
 
     return view('platform-images', [
@@ -681,21 +673,13 @@ foreach ($platforms as $p) {
             );
         }
 
-        // Track and increment platform/category views
-        try {
-            $pId = $platform['id'] ?? null;
-            if (!$pId && Schema::hasTable('platforms')) {
-                $pId = Platform::query()->where('key', $key)->value('id');
-            }
-            if ($pId) {
-                $sessionKey = 'viewed_category_' . $pId;
-                if (!request()->session()->has($sessionKey)) {
-                    request()->session()->put($sessionKey, true);
-                    Platform::query()->where('id', $pId)->increment('views');
-                }
-            }
-        } catch (\Throwable) {
-            // ignore safely
+        // Track and increment platform/category views (session de-duped + daily trend)
+        $pId = $platform['id'] ?? null;
+        if (!$pId && Schema::hasTable('platforms')) {
+            $pId = Platform::query()->where('key', $key)->value('id');
+        }
+        if ($pId) {
+            \App\Services\ViewTrackerService::record('platform', $pId, Platform::query()->where('id', $pId));
         }
 
         return view('platform', ['platforms' => $platforms, 'platform' => $platform]);
@@ -5980,15 +5964,7 @@ $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($plat
     }
 
     if ($toolModel && $toolModel->id) {
-        try {
-            $sessionKey = 'viewed_tool_' . $toolModel->id;
-            if (!request()->session()->has($sessionKey)) {
-                request()->session()->put($sessionKey, true);
-                Tool::query()->where('id', $toolModel->id)->increment('views');
-            }
-        } catch (\Throwable) {
-            // ignore safely
-        }
+        \App\Services\ViewTrackerService::record('tool', $toolModel->id, Tool::query()->where('id', $toolModel->id));
     }
 
     return view('tool-preview', [

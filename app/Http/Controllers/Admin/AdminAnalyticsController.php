@@ -84,45 +84,68 @@ class AdminAnalyticsController extends Controller
 
         $totalBlogsCount = Blog::query()->count();
 
-        // 2. Chart Dataset Generation based on chartScope filter
+        // 2. Multi-series Daily Views Time-Series (Matching Screenshot 2)
+        $chartDays = (int) $request->query('chart_days', 14);
+        if (!in_array($chartDays, [7, 14, 30, 60, 90], true)) {
+            $chartDays = 14;
+        }
+
+        $startDate = \Carbon\Carbon::today()->subDays($chartDays - 1)->startOfDay();
+        $endDate = \Carbon\Carbon::today()->endOfDay();
+
+        // Generate date labels and lookup map
         $chartLabels = [];
-        $chartValues = [];
+        $dateMap = [];
+        $period = \Carbon\CarbonPeriod::create($startDate, '1 day', $endDate);
+        foreach ($period as $dt) {
+            $ymd = $dt->toDateString();
+            $chartLabels[] = $dt->format('M d');
+            $dateMap[$ymd] = [
+                'total' => 0,
+                'tools' => 0,
+                'categories' => 0,
+                'blogs' => 0,
+            ];
+        }
 
-        if ($chartScope === 'categories') {
-            $chartData = Platform::query()
-                ->whereNotIn('key', self::REMOVED_PLATFORM_KEYS)
-                ->orderBy('views', 'desc')
-                ->limit($chartLimit)
-                ->get(['label', 'views']);
+        // Fetch daily views aggregated by view_date and viewable_type
+        if (\Illuminate\Support\Facades\Schema::hasTable('daily_views')) {
+            $dailyRecords = \Illuminate\Support\Facades\DB::table('daily_views')
+                ->select('view_date', 'viewable_type', \Illuminate\Support\Facades\DB::raw('SUM(views) as aggregate_views'))
+                ->where('view_date', '>=', $startDate->toDateString())
+                ->where('view_date', '<=', $endDate->toDateString())
+                ->groupBy('view_date', 'viewable_type')
+                ->get();
 
-            foreach ($chartData as $cd) {
-                $chartLabels[] = $cd->label;
-                $chartValues[] = (int) $cd->views;
+            foreach ($dailyRecords as $record) {
+                $ymd = (string) $record->view_date;
+                $vType = (string) $record->viewable_type;
+                $cnt = (int) $record->aggregate_views;
+
+                if (isset($dateMap[$ymd])) {
+                    if ($vType === 'tool') {
+                        $dateMap[$ymd]['tools'] += $cnt;
+                    } elseif ($vType === 'platform') {
+                        $dateMap[$ymd]['categories'] += $cnt;
+                    } elseif ($vType === 'blog') {
+                        $dateMap[$ymd]['blogs'] += $cnt;
+                    }
+                    $dateMap[$ymd]['total'] += $cnt;
+                }
             }
-        } elseif ($chartScope === 'blogs') {
-            $chartData = Blog::query()
-                ->orderBy('views', 'desc')
-                ->limit($chartLimit)
-                ->get(['title', 'views']);
+        }
 
-            foreach ($chartData as $cd) {
-                $chartLabels[] = mb_strimwidth($cd->title, 0, 30, '...');
-                $chartValues[] = (int) $cd->views;
-            }
-        } else {
-            // Default: Tools
-            $chartScope = 'tools';
-            $chartData = Tool::query()
-                ->whereNotIn('slug', self::REMOVED_TOOL_SLUGS)
-                ->whereHas('platform', fn ($q) => $q->whereNotIn('key', self::REMOVED_PLATFORM_KEYS))
-                ->orderBy('views', 'desc')
-                ->limit($chartLimit)
-                ->get(['label', 'views']);
+        // Populate synchronized series arrays
+        $chartSeriesTotal = [];
+        $chartSeriesTools = [];
+        $chartSeriesCategories = [];
+        $chartSeriesBlogs = [];
 
-            foreach ($chartData as $cd) {
-                $chartLabels[] = mb_strimwidth($cd->label, 0, 26, '...');
-                $chartValues[] = (int) $cd->views;
-            }
+        foreach ($dateMap as $dayData) {
+            $chartSeriesTotal[] = $dayData['total'];
+            $chartSeriesTools[] = $dayData['tools'];
+            $chartSeriesCategories[] = $dayData['categories'];
+            $chartSeriesBlogs[] = $dayData['blogs'];
         }
 
         // 3. Top Leaderboard Lists
@@ -233,10 +256,12 @@ class AdminAnalyticsController extends Controller
             ->get(['id', 'label', 'key']);
 
         return view('admin.analytics.index', [
-            'chartScope' => $chartScope,
-            'chartLimit' => $chartLimit,
+            'chartDays' => $chartDays,
             'chartLabels' => $chartLabels,
-            'chartValues' => $chartValues,
+            'chartSeriesTotal' => $chartSeriesTotal,
+            'chartSeriesTools' => $chartSeriesTools,
+            'chartSeriesCategories' => $chartSeriesCategories,
+            'chartSeriesBlogs' => $chartSeriesBlogs,
             'type' => $type,
             'selectedCategory' => is_numeric($categoryId) ? (int) $categoryId : null,
             'minViews' => $minViews,

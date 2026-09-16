@@ -49,16 +49,8 @@ class BlogController extends Controller
             ->where('is_published', true)
             ->firstOrFail();
 
-        // Track and increment blog views (session de-duped)
-        try {
-            $sessionKey = 'viewed_blog_' . $blog->id;
-            if (!request()->session()->has($sessionKey)) {
-                request()->session()->put($sessionKey, true);
-                Blog::query()->where('id', $blog->id)->increment('views');
-            }
-        } catch (\Throwable) {
-            // ignore safely
-        }
+        // Track and increment blog views (session de-duped + daily trend)
+        \App\Services\ViewTrackerService::record('blog', $blog->id, Blog::query()->where('id', $blog->id));
 
         // Dynamically resolve meta fields, falling back to basic fields if empty
         $title = $blog->meta_title ?: $blog->title . ' | ToolSpark Blog';
