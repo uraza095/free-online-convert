@@ -6159,6 +6159,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 });
 
+// Direct Storage File Serving Fallback (ensures audio, images, and public uploads are always streamable & downloadable)
+Route::get('/storage/{path}', function (string $path) {
+    if (! \Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+
+    $mime = \Illuminate\Support\Facades\Storage::disk('public')->mimeType($path) ?: 'application/octet-stream';
+
+    return response(\Illuminate\Support\Facades\Storage::disk('public')->get($path), 200, [
+        'Content-Type' => $mime,
+        'Content-Disposition' => request()->query('download') ? 'attachment; filename="' . basename($path) . '"' : 'inline; filename="' . basename($path) . '"',
+        'Cache-Control' => 'public, max-age=31536000',
+        'Accept-Ranges' => 'bytes',
+    ]);
+})->where('path', '.*');
+
 // Static Information & Authority Pages
 Route::get('/about', function () use ($platforms) {
     return view('about', ['platforms' => $platforms]);
@@ -6265,7 +6281,7 @@ Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedT
     } catch (\Throwable) {
         abort(404);
     }
-})->where('toolSlug', '^(?!admin$)[a-zA-Z0-9_-]+$');
+})->where('toolSlug', '^(?!admin$|storage$)[a-zA-Z0-9_-]+$');
 
 // Category-based tool URL 301 Redirect to root: domain.com/{category}/{tool} -> domain.com/{tool}
 Route::get('/{category}/{toolSlug}', function (string $category, string $toolSlug) use ($validCategoryKeys) {
@@ -6313,5 +6329,5 @@ Route::get('/{category}/{toolSlug}', function (string $category, string $toolSlu
     $target = $legacyToolRedirects[$toolSlug] ?? $toolSlug;
 
     return redirect('/'.$target, 301);
-})->where('category', '^(?!admin$).*');
+})->where('category', '^(?!admin$|storage$).*');
 

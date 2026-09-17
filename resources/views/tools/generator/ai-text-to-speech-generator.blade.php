@@ -341,7 +341,22 @@
             ttsError.style.display = "none";
         }
 
+        function getMimeType(format) {
+            const map = {
+                mp3: 'audio/mpeg',
+                wav: 'audio/wav',
+                aac: 'audio/aac',
+                flac: 'audio/flac',
+                opus: 'audio/opus'
+            };
+            return map[format] || ('audio/' + format);
+        }
+
         function renderResults(data) {
+            const format = document.getElementById('ttsFormat').value || 'mp3';
+            const mime = getMimeType(format);
+            const downloadUrl = data.url + (data.url.includes('?') ? '&' : '?') + 'download=1';
+
             ttsResults.className = "";
             ttsResults.innerHTML = `
                 <div class="ttsResultBox">
@@ -350,19 +365,27 @@
                         <div class="ttsVoiceDesc">Your audio is ready to listen and download.</div>
                     </div>
                     
-                    <audio controls class="ttsAudioPlayer">
-                        <source src="${data.url}" type="audio/${document.getElementById('ttsFormat').value}">
+                    <audio id="ttsAudio" controls autoplay class="ttsAudioPlayer" preload="auto">
+                        <source src="${data.url}" type="${mime}">
                         Your browser does not support the audio element.
                     </audio>
 
-                    <div style="display: flex; gap: 10px;">
-                        <a href="${data.url}" download="${data.filename}" class="ttsDownloadBtn">
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="${downloadUrl}" download="${data.filename}" class="ttsDownloadBtn">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            Download Audio
+                            Download Audio (${format.toUpperCase()})
                         </a>
                     </div>
                 </div>
             `;
+
+            const audioElem = document.getElementById('ttsAudio');
+            if (audioElem) {
+                audioElem.load();
+                audioElem.play().catch(() => {
+                    // Autoplay prevented by browser policy, user can click play
+                });
+            }
         }
 
         ttsForm.addEventListener("submit", async (event) => {

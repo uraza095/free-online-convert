@@ -86,6 +86,47 @@
         border-color: #e1306c;
         box-shadow: 0 0 0 3px rgba(225,48,108,0.15);
     }
+    .icaBtnRow {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+    .icaBtnPrimary {
+        padding: 10px 18px;
+        background: linear-gradient(135deg, #e1306c 0%, #833ab4 50%, #405de6 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .icaBtnPrimary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(225,48,108,0.25);
+    }
+    .icaBtnSecondary {
+        padding: 10px 16px;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.15s;
+    }
+    .icaBtnSecondary:hover {
+        background: #e2e8f0;
+    }
 
     /* Feed Truncation Mockup */
     .icaFeedMockup {
@@ -254,6 +295,17 @@ Most creators fail because they post without an algorithmic keyword strategy. In
 Save this post for your next content batching day! 👇
 
 #instagramgrowth #contentcreator #socialmediatips #creatoreconomy</textarea>
+                    <div class="icaBtnRow">
+                        <button type="button" id="icaAnalyzeBtn" class="icaBtnPrimary">
+                            <i class="fas fa-magnifying-glass-chart"></i> Analyze Caption
+                        </button>
+                        <button type="button" id="icaClearBtn" class="icaBtnSecondary">
+                            <i class="fas fa-eraser"></i> Clear Text
+                        </button>
+                        <button type="button" id="icaSampleBtn" class="icaBtnSecondary">
+                            <i class="fas fa-magic"></i> Load Sample
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Audit Checklist -->
@@ -323,100 +375,156 @@ Save this post for your next content batching day! 👇
             </ul>
         </div>
     </div>
+    <script>
+    (function() {
+        function initIca() {
+            const input = document.getElementById('icaInput');
+            const charCounter = document.getElementById('charCounter');
+            const scoreEl = document.getElementById('icaScore');
+            const mockFoldVisible = document.getElementById('mockFoldVisible');
+            const checklistContainer = document.getElementById('icaChecklistContainer');
+
+            const valWords = document.getElementById('valWords');
+            const valHashtags = document.getElementById('valHashtags');
+            const valReadTime = document.getElementById('valReadTime');
+            const valParagraphs = document.getElementById('valParagraphs');
+
+            const analyzeBtn = document.getElementById('icaAnalyzeBtn');
+            const clearBtn = document.getElementById('icaClearBtn');
+            const sampleBtn = document.getElementById('icaSampleBtn');
+
+            if (!input || !charCounter) return;
+
+            const sampleText = `Stop scrolling if you want to grow on Instagram in 2026. 🚨
+
+Most creators fail because they post without an algorithmic keyword strategy. In this carousel, I break down the 4 search ranking factors you need to optimize today:
+
+1. Search intent in the first 125 characters
+2. Topic cluster hashtags (3 to 5 targeted tags)
+3. Comment reply velocity
+4. High save-to-like ratios
+
+Save this post for your next content batching day! 👇
+
+#instagramgrowth #contentcreator #socialmediatips #creatoreconomy`;
+
+            function analyzeCaption() {
+                const text = input.value || '';
+                const totalChars = text.length;
+                charCounter.textContent = `${totalChars.toLocaleString()} / 2,200 chars`;
+
+                // Truncation fold at 125 chars
+                const foldSnippet = text.length > 125 ? text.substring(0, 125) : text;
+                if (mockFoldVisible) {
+                    mockFoldVisible.textContent = foldSnippet || 'Your caption will appear here...';
+                }
+
+                // Words & Read time
+                const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+                const readTimeSec = Math.max(1, Math.round((words / 200) * 60));
+
+                // Hashtags
+                const hashtagMatches = text.match(/#[a-zA-Z0-9_]+/g) || [];
+                const hashtagCount = hashtagMatches.length;
+
+                // Paragraphs
+                const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+
+                if (valWords) valWords.textContent = words.toLocaleString();
+                if (valHashtags) valHashtags.textContent = `${hashtagCount} / 30`;
+                if (valReadTime) valReadTime.textContent = `${readTimeSec} sec`;
+                if (valParagraphs) valParagraphs.textContent = `${paragraphs} blocks`;
+
+                // Audit rules
+                let score = 0;
+                const checks = [];
+
+                // 1. Hook length & power (> 30 chars in hook)
+                if (text.length >= 30) {
+                    score += 25;
+                    checks.push({ pass: true, text: "Strong Opening Hook before the '...more' fold (+25 pts)" });
+                } else {
+                    checks.push({ pass: false, text: "Caption is too brief or missing an opening hook (+0/25)" });
+                }
+
+                // 2. Readability & Line breaks
+                if (paragraphs >= 2) {
+                    score += 25;
+                    checks.push({ pass: true, text: "Clean Line Breaks & Skimmable Formatting (+25 pts)" });
+                } else {
+                    checks.push({ pass: false, text: "Wall of text: Add line breaks between points (+0/25)" });
+                }
+
+                // 3. Clear CTA (save, comment, share, link, tap)
+                const ctaRegex = /(save|comment|share|link|tap|below|grab|dm|read)/i;
+                if (ctaRegex.test(text)) {
+                    score += 25;
+                    checks.push({ pass: true, text: "Call-to-Action (Save/Comment/Share) included (+25 pts)" });
+                } else {
+                    checks.push({ pass: false, text: "Missing direct Call-To-Action (e.g. Save this post) (+0/25)" });
+                }
+
+                // 4. Optimal Hashtags (3 to 8 recommended)
+                if (hashtagCount >= 2 && hashtagCount <= 10) {
+                    score += 25;
+                    checks.push({ pass: true, text: "Optimal Hashtag Count (3-10 tags) for SEO (+25 pts)" });
+                } else if (hashtagCount > 10) {
+                    score += 15;
+                    checks.push({ pass: true, text: "Over 10 hashtags: Consider pruning to 5 high-relevance tags (+15 pts)" });
+                } else {
+                    checks.push({ pass: false, text: "Missing hashtags: Add 3-5 relevant category tags (+0/25)" });
+                }
+
+                if (scoreEl) scoreEl.textContent = `${score} / 100`;
+
+                if (checklistContainer) {
+                    checklistContainer.innerHTML = checks.map(c => `
+                        <div class="icaCheckItem">
+                            <i class="fas ${c.pass ? 'fa-circle-check icaPass' : 'fa-circle-xmark icaFail'}"></i>
+                            <span>${c.text}</span>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Bind events
+            ['input', 'keyup', 'change', 'paste'].forEach(evt => {
+                input.addEventListener(evt, analyzeCaption);
+            });
+
+            if (analyzeBtn) {
+                analyzeBtn.addEventListener('click', function() {
+                    analyzeCaption();
+                    input.focus();
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    input.value = '';
+                    analyzeCaption();
+                    input.focus();
+                });
+            }
+
+            if (sampleBtn) {
+                sampleBtn.addEventListener('click', function() {
+                    input.value = sampleText;
+                    analyzeCaption();
+                    input.focus();
+                });
+            }
+
+            // Run initial analysis
+            analyzeCaption();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initIca);
+        } else {
+            initIca();
+        }
+    })();
+    </script>
 </div>
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const input = document.getElementById('icaInput');
-    const charCounter = document.getElementById('charCounter');
-    const scoreEl = document.getElementById('icaScore');
-    const mockFoldVisible = document.getElementById('mockFoldVisible');
-    const checklistContainer = document.getElementById('icaChecklistContainer');
-
-    const valWords = document.getElementById('valWords');
-    const valHashtags = document.getElementById('valHashtags');
-    const valReadTime = document.getElementById('valReadTime');
-    const valParagraphs = document.getElementById('valParagraphs');
-
-    function analyzeCaption() {
-        const text = input.value;
-        const totalChars = text.length;
-        charCounter.textContent = `${totalChars.toLocaleString()} / 2,200 chars`;
-
-        // Truncation fold at 125 chars
-        const foldSnippet = text.length > 125 ? text.substring(0, 125) : text;
-        mockFoldVisible.textContent = foldSnippet || 'Your caption will appear here...';
-
-        // Words & Read time
-        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-        const readTimeSec = Math.max(1, Math.round((words / 200) * 60));
-
-        // Hashtags
-        const hashtagMatches = text.match(/#[a-zA-Z0-9_]+/g) || [];
-        const hashtagCount = hashtagMatches.length;
-
-        // Paragraphs
-        const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
-
-        valWords.textContent = words.toLocaleString();
-        valHashtags.textContent = `${hashtagCount} / 30`;
-        valReadTime.textContent = `${readTimeSec} sec`;
-        valParagraphs.textContent = `${paragraphs} blocks`;
-
-        // Audit rules
-        let score = 0;
-        const checks = [];
-
-        // 1. Hook length & power (> 30 chars in hook)
-        if (text.length >= 30) {
-            score += 25;
-            checks.push({ pass: true, text: "Strong Opening Hook before the '...more' fold (+25 pts)" });
-        } else {
-            checks.push({ pass: false, text: "Caption is too brief or missing an opening hook (+0/25)" });
-        }
-
-        // 2. Readability & Line breaks
-        if (paragraphs >= 2) {
-            score += 25;
-            checks.push({ pass: true, text: "Clean Line Breaks & Skimmable Formatting (+25 pts)" });
-        } else {
-            checks.push({ pass: false, text: "Wall of text: Add line breaks between points (+0/25)" });
-        }
-
-        // 3. Clear CTA (save, comment, share, link, tap)
-        const ctaRegex = /(save|comment|share|link|tap|below|grab|dm|read)/i;
-        if (ctaRegex.test(text)) {
-            score += 25;
-            checks.push({ pass: true, text: "Call-to-Action (Save/Comment/Share) included (+25 pts)" });
-        } else {
-            checks.push({ pass: false, text: "Missing direct Call-To-Action (e.g. Save this post) (+0/25)" });
-        }
-
-        // 4. Optimal Hashtags (3 to 8 recommended)
-        if (hashtagCount >= 2 && hashtagCount <= 10) {
-            score += 25;
-            checks.push({ pass: true, text: "Optimal Hashtag Count (3-10 tags) for SEO (+25 pts)" });
-        } else if (hashtagCount > 10) {
-            score += 15;
-            checks.push({ pass: true, text: "Over 10 hashtags: Consider pruning to 5 high-relevance tags (+15 pts)" });
-        } else {
-            checks.push({ pass: false, text: "Missing hashtags: Add 3-5 relevant category tags (+0/25)" });
-        }
-
-        scoreEl.textContent = `${score} / 100`;
-
-        checklistContainer.innerHTML = checks.map(c => `
-            <div class="icaCheckItem">
-                <i class="fas ${c.pass ? 'fa-circle-check icaPass' : 'fa-circle-xmark icaFail'}"></i>
-                <span>${c.text}</span>
-            </div>
-        `).join('');
-    }
-
-    input.addEventListener('input', analyzeCaption);
-    analyzeCaption();
-});
-</script>
-@endpush
 @endsection
