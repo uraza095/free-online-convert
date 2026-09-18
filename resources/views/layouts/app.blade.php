@@ -30,15 +30,6 @@
             <meta property="article:modified_time" content="{{ date('c') }}" />
             <meta property="og:updated_time" content="{{ date('c') }}" />
 
-            <!-- Google tag (gtag.js) -->
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-XS6VYN2205"></script>
-            <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-XS6VYN2205');
-            </script>
             <!-- Open Graph / Facebook -->
             <meta property="og:type" content="website" />
             <meta property="og:url" content="{{ $pageCanonicalUrl }}" />
@@ -62,15 +53,13 @@
             @endif
             <meta name="twitter:image" content="{{ asset('/favicon.png') }}" />
         @endif
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RCGWSHNH97"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RCGWSHNH97');
-</script>
+        <!-- Google Analytics dataLayer stub -->
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-RCGWSHNH97');
+        </script>
         <!-- Entity JSON-LD Schema -->
         <script type="application/ld+json">
         {
@@ -326,6 +315,32 @@
 
         <script src="{{ asset('js/app.js') }}?v=1.3" defer></script>
         <script src="{{ asset('js/nav.js') }}?v=1.1" defer></script>
+        <script>
+            // Defer Google Tag Manager until first user interaction or idle to save ~260 KiB of unused JS on initial load
+            (function() {
+                let gtagLoaded = false;
+                function loadGtag() {
+                    if (gtagLoaded) return;
+                    gtagLoaded = true;
+                    ['mousemove', 'touchstart', 'scroll', 'keydown', 'click'].forEach(function(e) {
+                        window.removeEventListener(e, loadGtag, { passive: true });
+                    });
+                    const s = document.createElement('script');
+                    s.async = true;
+                    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RCGWSHNH97';
+                    document.head.appendChild(s);
+                }
+                ['mousemove', 'touchstart', 'scroll', 'keydown', 'click'].forEach(function(e) {
+                    window.addEventListener(e, loadGtag, { passive: true, once: true });
+                });
+                // Fallback: load after 4 seconds of idle time if no interaction occurred
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(function() { setTimeout(loadGtag, 3500); });
+                } else {
+                    setTimeout(loadGtag, 4000);
+                }
+            })();
+        </script>
         @stack('scripts')
     </body>
 </html>
