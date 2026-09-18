@@ -1853,12 +1853,24 @@ $validCategoryKeys = array_values(array_filter(array_map(
 )));
 
 // Primary tool route: domain.com/{toolSlug}
-Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedToolSlugs, $renderToolHandler, $validCategoryKeys) {
+Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedToolSlugs, $renderToolHandler, $renderPlatformPage, $validCategoryKeys) {
     if (in_array($toolSlug, $removedToolSlugs, true)) {
         abort(404);
     }
     if (str_starts_with($toolSlug, 'youtube-') && str_contains($toolSlug, 'thumbnail-generator')) {
         abort(404);
+    }
+
+    // Check if URL matches a platform/category landing page
+    $categoryAliases = [
+        'construction-engineering' => 'construction',
+        'health-fitness' => 'health-and-fitness-calculators',
+        'health' => 'health-and-fitness-calculators',
+        'fitness' => 'health-and-fitness-calculators',
+    ];
+    $targetCategory = $categoryAliases[$toolSlug] ?? $toolSlug;
+    if (in_array($targetCategory, $validCategoryKeys, true)) {
+        return $renderPlatformPage($targetCategory);
     }
 
     // Renamed-tool aliases: render at this URL against the canonical tool record
