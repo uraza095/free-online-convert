@@ -1,27 +1,32 @@
 # Free Online Convert
-> Free, fast, private, and browser-based online tools, file converters, calculators, and generators.
 
-Free Online Convert (https://free-online-convert.com) provides over 200+ high-precision web utilities that run client-side in the user's browser sandbox without requiring software installations, accounts, or file retention.
+> Free, fast, private, and browser-based online tools, file converters, calculators, and generators. 200+ high-precision utilities that run entirely client-side in the user's browser — no software installation, no accounts, no file retention.
 
-## Key Capabilities & Hubs
-- /pdf: PDF conversion, compression, merging, splitting, and OCR utilities.
-- /png: Image conversions (PNG, JPG, WebP, SVG, AVIF), cropping, resizing, and optimizations.
-- /calculator: Scientific calculators, financial formulas, metric/imperial unit conversions, and algebraic solvers.
-- /construction-engineering: Specialized construction volume, concrete mix, beam load, and material estimators adhering to standard SI units and IEEE-754 precision.
-- /colors: Hex/RGB color pickers, contrast ratios, and color palette generators.
-- /tiktok: Engagement calculators, video length estimators, script and caption generators.
-- /youtube: Title generators, SEO description creators, script outlines, and tag optimizers.
-- /instagram: Caption generators, hashtag finders, bio writers, and post ideas.
-- /twitter: Tweet formatters, thread generators, and bio generators.
+Free Online Convert provides over 200 web utilities for file conversion, image editing, calculations, and content generation. All processing executes client-side in the browser sandbox, so user files and data never leave their device.
 
-## Core Trust, Policies & Leadership
-- Author & Technical Lead: Urraish Raza (uraza095@gmail.com)
-- Editorial Policy: https://free-online-convert.com/editorial-policy
-- About the Platform: https://free-online-convert.com/about
-- Contact Desk: https://free-online-convert.com/contact
-- Privacy Policy: https://free-online-convert.com/privacy-policy
-- Terms of Service: https://free-online-convert.com/terms-of-service
+## Tool Categories
 
-## Algorithmic Standards & Privacy
-- Zero Server Storage: Computations and conversions execute client-side in the browser.
-- Benchmark Standards: SI unit definitions, NIST references, and IEEE-754 floating-point accuracy.
+- [PDF Tools](https://free-online-convert.com/pdf): PDF conversion, compression, merging, splitting, and OCR utilities.
+- [Image & PNG Tools](https://free-online-convert.com/png): Conversions between PNG, JPG, WebP, SVG, and AVIF, plus cropping, resizing, and optimization.
+- [Calculators](https://free-online-convert.com/calculator): Scientific calculators, financial formulas, metric/imperial unit conversions, and algebraic solvers.
+- [Construction & Engineering](https://free-online-convert.com/construction): Concrete volume, beam load, and material estimators using standard SI units.
+- [Color Tools](https://free-online-convert.com/colors): Hex/RGB color pickers, contrast checkers, and palette generators.
+- [TikTok Tools](https://free-online-convert.com/tiktok): Engagement calculators, video length estimators, script and caption generators.
+- [YouTube Tools](https://free-online-convert.com/youtube): Title generators, SEO description creators, script outlines, and tag optimizers.
+- [Instagram Tools](https://free-online-convert.com/instagram): Caption generators, hashtag finders, bio writers, and post ideas.
+- [Twitter/X Tools](https://free-online-convert.com/twitter): Tweet formatters, thread generators, and bio generators.
+- [Blog](https://free-online-convert.com/blog): Guides on file formats, compression, and document workflows.
+
+## Policies
+
+- [Editorial Policy](https://free-online-convert.com/editorial-policy): Content accuracy and review standards.
+- [About](https://free-online-convert.com/about): Platform background and methodology.
+- [Contact](https://free-online-convert.com/contact): Support and feedback.
+
+Author & Technical Lead: Urraish Raza (uraza095@gmail.com)
+
+## Privacy & Technical Standards
+
+- Zero server storage: all computations and conversions execute client-side in the browser.
+- Accuracy follows SI unit definitions, NIST references, and IEEE-754 floating-point precision.
+- No accounts required; no files are uploaded, stored, or retained.
