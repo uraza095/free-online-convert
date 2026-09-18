@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminAnalyticsController;
 use App\Http\Controllers\Admin\AdminAssetController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminDatabaseController;
 use App\Http\Controllers\Admin\AdminPlatformController;
 use App\Http\Controllers\Admin\AdminSitemapController;
 use App\Http\Controllers\Admin\AdminToolController;
@@ -1790,6 +1791,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('settings/social', [\App\Http\Controllers\Admin\AdminSettingController::class, 'updateSocial'])
         ->middleware(['auth', 'admin'])
         ->name('settings.social.update');
+
+    Route::get('settings/database', [AdminDatabaseController::class, 'index'])
+        ->middleware(['auth', 'admin'])
+        ->name('settings.database');
+
+    Route::post('settings/database/export', [AdminDatabaseController::class, 'export'])
+        ->middleware(['auth', 'admin'])
+        ->name('settings.database.export');
 
 });
 

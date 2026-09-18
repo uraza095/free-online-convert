@@ -50,6 +50,11 @@
                             </a>
                         </div>
                         <div class="col-md-3">
+                            <a class="btn btn-outline-info w-100 mb-3" href="{{ route('admin.settings.database') }}">
+                                <i class="las la-database mr-1"></i> Database Export
+                            </a>
+                        </div>
+                        <div class="col-md-3">
                             <a class="btn btn-outline-secondary w-100 mb-3" href="{{ url('/') }}">
                                 <i class="ri-external-link-line mr-1"></i> Website
                             </a>

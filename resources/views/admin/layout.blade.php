@@ -89,10 +89,16 @@
                                 <span>Blogs Management</span>
                             </a>
                         </li>
-                        <li class="{{ request()->routeIs('admin.settings.*') ? 'active active-menu' : '' }}">
+                        <li class="{{ request()->routeIs('admin.settings.social') ? 'active active-menu' : '' }}">
                             <a href="{{ route('admin.settings.social') }}" class="iq-waves-effect">
                                 <i class="las la-share-alt iq-arrow-left"></i>
                                 <span>Social Media Links</span>
+                            </a>
+                        </li>
+                        <li class="{{ request()->routeIs('admin.settings.database*') ? 'active active-menu' : '' }}">
+                            <a href="{{ route('admin.settings.database') }}" class="iq-waves-effect">
+                                <i class="las la-database iq-arrow-left"></i>
+                                <span>Database Export &amp; Backup</span>
                             </a>
                         </li>
                     </ul>
