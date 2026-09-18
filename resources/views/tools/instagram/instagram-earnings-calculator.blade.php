@@ -337,7 +337,17 @@
             </ul>
         </div>
     </div>
-</div>
+
+        <!-- Primary Action Button Bar -->
+        <div style="display: flex; gap: 12px; margin-top: 18px; margin-bottom: 24px; flex-wrap: wrap;">
+            <button type="button" id="btnSubmitTool_575b4388" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25); transition: transform 0.15s, box-shadow 0.15s;">
+                <i class="fas fa-instagram"></i> Calculate Earnings
+            </button>
+            <button type="button" id="btnResetTool_575b4388" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer; transition: background 0.15s;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
+    </div>
 
 @push('scripts')
 <script>
@@ -411,6 +421,21 @@ document.addEventListener('DOMContentLoaded', function() {
     digitalSalesInput.addEventListener('input', calculateStreams);
 
     calculateStreams();
+
+    const btnSubmit = document.getElementById('btnSubmitTool_575b4388');
+    if (btnSubmit) {
+        btnSubmit.addEventListener('click', function() {
+            calculateStreams();
+        });
+    }
+    const btnReset = document.getElementById('btnResetTool_575b4388');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(i => { if (i.defaultValue !== undefined && i.type !== 'submit' && i.type !== 'button') i.value = i.defaultValue; });
+            calculateStreams();
+        });
+    }
 });
 </script>
 @endpush

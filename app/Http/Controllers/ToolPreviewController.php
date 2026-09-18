@@ -108,14 +108,22 @@ class ToolPreviewController extends Controller
                     'label' => $tool->label,
                 ];
 
-                $sections = ViewFacade::make($viewName, [
+                $toolScripts = null;
+                $rendered = ViewFacade::make($viewName, [
                     'platforms' => $platforms,
                     'platform' => $platformVar,
                     'tool' => $toolVar,
                     'toolRecord' => $tool,
-                ])->renderSections();
+                ])->render(function () {
+                    $factory = app('view');
+                    return [
+                        'content' => $factory->getSections()['content'] ?? null,
+                        'scripts' => $factory->yieldPushContent('scripts'),
+                    ];
+                });
 
-                $toolUiHtml = $sections['content'] ?? null;
+                $toolUiHtml = $rendered['content'] ?? null;
+                $toolScripts = $rendered['scripts'] ?? null;
                 if ($toolUiHtml !== null) {
                     $toolUiHtml = preg_replace('/<h[1-6](\s+[^>]*)?>/i', '<div$1>', $toolUiHtml);
                     $toolUiHtml = preg_replace('/<\/h[1-6]>/i', '</div>', $toolUiHtml);
@@ -127,6 +135,7 @@ class ToolPreviewController extends Controller
             'platforms' => $platforms,
             'tool' => $tool,
             'toolUiHtml' => $toolUiHtml,
+            'toolScripts' => $toolScripts ?? null,
         ]);
     }
 }

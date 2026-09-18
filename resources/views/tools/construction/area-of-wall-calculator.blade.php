@@ -255,6 +255,16 @@
             </div>
         </div>
 
+        
+        <!-- Primary Action Button Bar -->
+        <div style="display: flex; gap: 12px; margin-top: 18px; margin-bottom: 24px; flex-wrap: wrap;">
+            <button type="button" id="btnSubmitTool_c0188038" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25); transition: transform 0.15s, box-shadow 0.15s;">
+                <i class="fas fa-hammer"></i> Calculate Area Of Wall
+            </button>
+            <button type="button" id="btnResetTool_c0188038" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer; transition: background 0.15s;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
         <!-- Hero Result Card -->
         <div class="wallHeroCard">
             <div style="font-size: 11px; text-transform: uppercase; font-weight: 800; color: #94a3b8; letter-spacing: 0.05em; margin-bottom: 4px;" id="heroWallLbl">Net Paintable &amp; Coverable Wall Area</div>
@@ -406,6 +416,21 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.wallInput').forEach(el => el.addEventListener('input', calculate));
 
     calculate();
+
+    const btnSubmit = document.getElementById('btnSubmitTool_c0188038');
+    if (btnSubmit) {
+        btnSubmit.addEventListener('click', function() {
+            calculate();
+        });
+    }
+    const btnReset = document.getElementById('btnResetTool_c0188038');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(i => { if (i.defaultValue !== undefined && i.type !== 'submit' && i.type !== 'button') i.value = i.defaultValue; });
+            calculate();
+        });
+    }
 });
 </script>
 @endsection

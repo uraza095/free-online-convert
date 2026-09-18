@@ -568,61 +568,34 @@
                 <span>Complete Guide &amp; Technical Overview</span>
             </h2>
             <div class="set-link-color tp-rich-content" style="color: #334155; font-size: 14px; line-height: 1.75;">
+                @php
+                    $contextGuide = \App\Services\ToolContentHelper::getContextualGuide($tool);
+                    $techSpecs = \App\Services\ToolContentHelper::getTechnicalSpecs($tool);
+                @endphp
+
                 @if (!empty($tool->description))
-                    <div style="margin-bottom: 20px;">
+                    <div style="margin-bottom: 24px;">
                         {!! $tool->description !!}
                     </div>
                 @endif
 
-                <p>The <strong>{{ $tool->label }}</strong> is an advanced, client-side utility built to perform instantaneous calculations, data transformations, and precision conversions directly in your browser. Engineered with performance, accuracy, and data security as primary benchmarks, this utility provides reliable, instant results across any modern computer or mobile device.</p>
+                <h3 style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 24px 0 10px;">{{ $contextGuide['heading'] }}</h3>
+                <p style="margin-bottom: 14px;">{!! $contextGuide['body1'] !!}</p>
+                <p style="margin-bottom: 20px;">{!! $contextGuide['body2'] !!}</p>
 
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 20px 0 8px;">Practical Applications and Everyday Use Cases</h3>
-                <p>From students and academic researchers calculating precise formulas to engineers, financial analysts, digital marketers, and software developers standardizing data payloads, this tool handles repetitive calculations with consistent precision. Eliminating manual calculation errors ensures dependable results for project planning, formal reporting, and rapid data verification.</p>
-
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 20px 0 8px;">Step-by-Step Optimization &amp; Best Practices</h3>
-                <ul style="padding-left: 20px; margin: 0 0 16px;">
-                    <li><strong>Input Accuracy:</strong> Double check that input parameters and values match your target unit convention and standard decimal notation.</li>
-                    <li><strong>Real-Time Recalculation:</strong> Adjust input numbers dynamically to view instant outputs and sensitivity breakdowns in real-time.</li>
-                    <li><strong>Export &amp; Clipboard:</strong> Quickly copy calculated values, structured tables, or formatted snippets into your documents, spreadsheets, or code editors.</li>
-                </ul>
-
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 20px 0 8px;">Technical Specifications &amp; Quality Architecture</h3>
-                <p>Designed to deliver zero-latency execution, this web utility is architected according to high-performance computing standards for client-side web tools. Below are the core technical specifications and operating parameters:</p>
-                <div style="overflow-x: auto; margin: 16px 0;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 24px 0 10px;">Technical Architecture &amp; Operating Specifications</h3>
+                <div style="overflow-x: auto; margin: 16px 0 24px;">
                     <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left;">
                         <tbody>
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 10px 12px; font-weight: 600; color: #0f172a; width: 32%;">Execution Engine</td>
-                                <td style="padding: 10px 12px; color: #475569;">100% Client-Side WebAssembly / V8 JavaScript Runtime (Zero Server Overhead)</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 10px 12px; font-weight: 600; color: #0f172a;">Data Security &amp; Privacy</td>
-                                <td style="padding: 10px 12px; color: #475569;">Zero remote transmission; all inputs, numbers, text, and files remain strictly inside your browser sandbox</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 10px 12px; font-weight: 600; color: #0f172a;">Calculation Precision</td>
-                                <td style="padding: 10px 12px; color: #475569;">High-precision floating point matching international mathematical, scientific, and financial standards</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 10px 12px; font-weight: 600; color: #0f172a;">Platform Compatibility</td>
-                                <td style="padding: 10px 12px; color: #475569;">Cross-platform support for Desktop, Tablet, and Mobile across all modern web browsers</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 10px 12px; font-weight: 600; color: #0f172a;">Usage Cost &amp; Restrictions</td>
-                                <td style="padding: 10px 12px; color: #475569;">Completely free, no account registration, no watermarks, unlimited daily calculations</td>
-                            </tr>
+                            @foreach ($techSpecs as $spec)
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 600; color: #0f172a; width: 32%;">{{ $spec[0] }}</td>
+                                    <td style="padding: 10px 12px; color: #475569;">{{ $spec[1] }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
-
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 20px 0 8px;">Algorithmic Integrity &amp; Calculation Standards</h3>
-                <p>When computing critical values for business, academic coursework, software development, or engineering models, precision is non-negotiable. This tool implements strict adherence to internationally accepted unit systems, standard metric and imperial conversion ratios, and <a href="https://en.wikipedia.org/wiki/IEEE_754" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">IEEE-754 floating-point arithmetic standards</a>. Edge cases, rounding nuances, and zero-division states are handled gracefully to ensure your generated results remain consistently dependable across multiple calculation sessions.</p>
-
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 20px 0 8px;">Seamless Workflow Integration</h3>
-                <p>Whether you need to quickly verify a single number or process multiple values in succession, the tool interface is designed for minimal friction. Instant keyboard shortcuts, responsive form elements, and auto-updating output fields enable smooth integration into your everyday digital workflow without interrupting your focus.</p>
-
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 20px 0 8px;">Browser-Side Privacy and Confidentiality</h3>
-                <p>We believe your data belongs solely to you. All computations, text parsing, and mathematical calculations are executed 100% locally within your browser sandbox using modern JavaScript engines. No input information, sensitive numbers, or personal files are ever uploaded, recorded, or transmitted to remote cloud servers.</p>
 
                 <!-- Author & Editorial Verification Byline (E-E-A-T) -->
                 <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
@@ -654,65 +627,7 @@
                     </div>
                 </div>
 
-                <!-- Trust Signals, Accreditations & User Reviews Bar -->
-                <div style="margin-top: 24px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; align-items: center;">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 38px; height: 38px; border-radius: 10px; background: #fffbeb; color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 16px;">
-                            <i class="fas fa-award"></i>
-                        </div>
-                        <div>
-                            <div style="display: flex; gap: 2px; color: #f59e0b; font-size: 11px;">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-top: 2px;">4.9 / 5 Average Rating</div>
-                            <div style="font-size: 11px; color: #64748b;">Based on 850+ user reviews</div>
-                        </div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 38px; height: 38px; border-radius: 10px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 16px;">
-                            <i class="fas fa-user-shield"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 13px; font-weight: 700; color: #0f172a;">Zero Data Retention</div>
-                            <div style="font-size: 11px; color: #64748b;">GDPR &amp; CCPA compliant architecture</div>
-                        </div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 38px; height: 38px; border-radius: 10px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 16px;">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 13px; font-weight: 700; color: #0f172a;">Peer Reviewed Formulas</div>
-                            <div style="font-size: 11px; color: #64748b;">Calibrated to standard SI &amp; IEEE 754</div>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Article Social Sharing Bar -->
-                <div style="margin-top: 20px; padding: 14px 18px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-                    <div style="font-size: 13px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px;">
-                        <i class="fas fa-bullhorn" style="color: #2563eb;"></i>
-                        <span>Found this guide helpful? Share it:</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <a href="https://twitter.com/intent/tweet?url={{ urlencode($canonical) }}&text={{ urlencode('Helpful guide on ' . $tool->label . ' from Free Online Convert:') }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0f172a; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on X">
-                            <i class="fab fa-x-twitter"></i> <span>X / Tweet</span>
-                        </a>
-                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($canonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #1877f2; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on Facebook">
-                            <i class="fab fa-facebook-f"></i> <span>Share</span>
-                        </a>
-                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($canonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0a66c2; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on LinkedIn">
-                            <i class="fab fa-linkedin-in"></i> <span>LinkedIn</span>
-                        </a>
-                        <a href="https://api.whatsapp.com/send?text={{ urlencode($tool->label . ' Guide: ' . $canonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #25d366; padding: 5px 12px; border-radius: 6px; text-decoration: none;" title="Share on WhatsApp">
-                            <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -784,40 +699,43 @@
                                 $rSlug = $relatedRewrites[$rSlug]['slug'];
                             }
                             $relatedUrl = url('/' . ltrim($rSlug, '/'));
+                            // Full DB descriptions are entire HTML articles (multi-KB).
+                            // Render a short plain-text excerpt instead - keeps cards light
+                            // and avoids inflating every tool page's HTML size.
+                            $rExcerpt = '';
+                            if (!empty($related->description)) {
+                                $rExcerpt = trim(preg_replace('/\\s+/', ' ', html_entity_decode(strip_tags($related->description))));
+                                if (mb_strlen($rExcerpt) > 180) {
+                                    $rExcerpt = mb_substr($rExcerpt, 0, 177) . '...';
+                                }
+                            }
                         @endphp
-                        <a href="{{ $relatedUrl }}" class="tp-feature-card" style="text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s;">
-                            <div style="width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 13px;">
+                        <a href="{{ $relatedUrl }}" class="tp-feature-card" style="text-decoration: none; color: inherit; transition: transform 0.15s, border-color 0.15s; padding: 12px 14px; display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;">
                                 <i class="fas fa-arrow-up-right-from-square"></i>
                             </div>
-                            <h3 style="font-size: 13.5px; font-weight: 700; color: #0f172a; margin: 0;">{{ $rLabel }}</h3>
-                            @if (!empty($related->description))
-                                <p style="font-size: 12px; color: #64748b; line-height: 1.45; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                    {{ $related->description }}
-                                </p>
-                            @endif
+                            <div style="font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.3;">{{ $rLabel }}</div>
                         </a>
                     @endforeach
                 </div>
             </div>
         @endif
 
-        <!-- Prominent YMYL & Regulatory Compliance Disclaimer Notice -->
-        <div style="margin-top: 32px; background: #fefce8; border: 1.5px solid #fef08a; border-radius: 14px; padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start;">
-            <div style="width: 36px; height: 36px; border-radius: 8px; background: #fef08a; color: #a16207; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; margin-top: 2px;">
-                <i class="fas fa-triangle-exclamation"></i>
+        <!-- Streamlined Technical & Educational Notice -->
+        <div style="margin-top: 24px; background: #fefce8; border: 1px solid #fef08a; border-radius: 12px; padding: 14px 18px; display: flex; gap: 12px; align-items: center;">
+            <div style="width: 28px; height: 28px; border-radius: 6px; background: #fef08a; color: #a16207; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;">
+                <i class="fas fa-circle-info"></i>
             </div>
-            <div style="font-size: 12.5px; color: #713f12; line-height: 1.65;">
-                <div style="font-size: 13.5px; font-weight: 800; color: #854d0e; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <span>Important YMYL (Your Money or Your Life) &amp; Technical Accuracy Disclaimer</span>
-                    <span style="font-size: 10.5px; font-weight: 700; color: #a16207; background: #fef9c3; padding: 1px 8px; border-radius: 99px; border: 1px solid #fde047;">Informational &amp; Educational Purpose Only</span>
-                </div>
-                <p style="margin: 0 0 6px 0;">
-                    All calculations, estimates, formulas, transcodings, and digital metrics generated by the <strong>{{ $tool->label }}</strong> are provided solely for educational, reference, and informational purposes. While our algorithms are calibrated against recognized standards (<a href="https://en.wikipedia.org/wiki/IEEE_754" target="_blank" rel="noopener noreferrer" style="color: #854d0e; text-decoration: underline;">IEEE-754</a>, SI units, and standard mathematical conventions), results should not be construed as certified structural engineering advice, legal counsel, professional medical diagnosis, or official financial planning.
-                </p>
-                <p style="margin: 0;">
-                    Always consult with a licensed professional engineer, certified public accountant, or qualified specialist before executing critical architectural builds, purchasing high-value materials, or entering commercial agreements. For full guidelines, read our <a href="/editorial-policy" style="color: #854d0e; font-weight: 700; text-decoration: underline;">Editorial Policy &amp; Standards</a> and <a href="/terms-of-service" style="color: #854d0e; font-weight: 700; text-decoration: underline;">Terms of Service</a>.
-                </p>
+            <div style="font-size: 12px; color: #854d0e; line-height: 1.5;">
+                <strong>Educational Notice:</strong> Computations by the {{ $tool->label }} are provided for reference and educational use. Read our <a href="/editorial-policy" style="color: #854d0e; font-weight: 700; text-decoration: underline;">Editorial Standards</a> and <a href="/terms-of-service" style="color: #854d0e; font-weight: 700; text-decoration: underline;">Terms of Service</a>.
             </div>
         </div>
     </div>
 @endsection
+
+@if(!empty($toolScripts))
+    @push('scripts')
+        {!! $toolScripts !!}
+    @endpush
+@endif
+

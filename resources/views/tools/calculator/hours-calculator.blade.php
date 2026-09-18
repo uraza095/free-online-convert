@@ -276,6 +276,16 @@
         </div>
 
         <!-- Result Banner -->
+        
+        <!-- Primary Action Button Bar -->
+        <div style="display: flex; gap: 12px; margin-top: 18px; margin-bottom: 24px; flex-wrap: wrap;">
+            <button type="button" id="btnSubmitTool_efe3aec0" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25); transition: transform 0.15s, box-shadow 0.15s;">
+                <i class="fas fa-calculator"></i> Calculate Hours
+            </button>
+            <button type="button" id="btnResetTool_efe3aec0" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer; transition: background 0.15s;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
         <div class="hrsHeroCard">
             <div style="font-size: 11px; text-transform: uppercase; font-weight: 800; color: #94a3b8; letter-spacing: 0.05em; margin-bottom: 4px;">Weekly Gross Earnings</div>
             <div class="resHrsBig" id="resGrossBig">$1,018.75</div>
@@ -386,6 +396,21 @@ document.addEventListener('DOMContentLoaded', function() {
     [hourlyRateInput, otRateMultInput, otThresholdInput].forEach(el => el.addEventListener('input', calculate));
 
     calculate();
+
+    const btnSubmit = document.getElementById('btnSubmitTool_efe3aec0');
+    if (btnSubmit) {
+        btnSubmit.addEventListener('click', function() {
+            calculate();
+        });
+    }
+    const btnReset = document.getElementById('btnResetTool_efe3aec0');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(i => { if (i.defaultValue !== undefined && i.type !== 'submit' && i.type !== 'button') i.value = i.defaultValue; });
+            calculate();
+        });
+    }
 });
 </script>
 @endsection

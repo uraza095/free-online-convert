@@ -192,7 +192,17 @@
         <!-- Dual Hero: Sample vs Population -->
         <div class="sdDualHero">
             <!-- Sample SD -->
-            <div class="sdHeroCard" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+            
+        <!-- Primary Action Button Bar -->
+        <div style="display: flex; gap: 12px; margin-top: 18px; margin-bottom: 24px; flex-wrap: wrap;">
+            <button type="button" id="btnSubmitTool_660ae645" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25); transition: transform 0.15s, box-shadow 0.15s;">
+                <i class="fas fa-calculator"></i> Calculate Standard Deviation
+            </button>
+            <button type="button" id="btnResetTool_660ae645" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer; transition: background 0.15s;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
+        <div class="sdHeroCard" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
                 <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9;">Sample Standard Deviation (s)</div>
                 <div class="sdHeroVal" id="heroSampleSD">5.2372</div>
                 <div style="font-size: 13px; opacity: 0.9;" id="heroSampleVar">Sample Variance (s²): 27.4286</div>
@@ -367,6 +377,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
     sdInput.addEventListener('input', calculate);
     calculate();
+
+    const btnSubmit = document.getElementById('btnSubmitTool_660ae645');
+    if (btnSubmit) {
+        btnSubmit.addEventListener('click', function() {
+            calculate();
+        });
+    }
+    const btnReset = document.getElementById('btnResetTool_660ae645');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(i => { if (i.defaultValue !== undefined && i.type !== 'submit' && i.type !== 'button') i.value = i.defaultValue; });
+            calculate();
+        });
+    }
 });
 </script>
 @endsection

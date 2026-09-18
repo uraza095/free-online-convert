@@ -285,6 +285,16 @@
             </div>
         </div>
 
+        
+        <!-- Primary Action Button Bar -->
+        <div style="display: flex; gap: 12px; margin-top: 18px; margin-bottom: 24px; flex-wrap: wrap;">
+            <button type="button" id="btnSubmitTool_9114c7d2" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25); transition: transform 0.15s, box-shadow 0.15s;">
+                <i class="fas fa-heart-pulse"></i> Calculate Calorie Surplus
+            </button>
+            <button type="button" id="btnResetTool_9114c7d2" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer; transition: background 0.15s;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
         <!-- Hero Result Card -->
         <div class="surpHeroCard">
             <div style="font-size: 11px; text-transform: uppercase; font-weight: 800; color: #94a3b8; letter-spacing: 0.05em; margin-bottom: 4px;">Target Daily Caloric Intake (For Muscle Gain)</div>
@@ -489,6 +499,21 @@ document.addEventListener('DOMContentLoaded', function() {
     [sfGender, sfAge, sfHeightCm, sfWeightKg, sfTargetKg, sfHeightFt, sfHeightIn, sfWeightLbs, sfTargetLbs, sfActivity, sfExperience, sfPace].forEach(el => el.addEventListener('input', calculate));
 
     calculate();
+
+    const btnSubmit = document.getElementById('btnSubmitTool_9114c7d2');
+    if (btnSubmit) {
+        btnSubmit.addEventListener('click', function() {
+            calculate();
+        });
+    }
+    const btnReset = document.getElementById('btnResetTool_9114c7d2');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(i => { if (i.defaultValue !== undefined && i.type !== 'submit' && i.type !== 'button') i.value = i.defaultValue; });
+            calculate();
+        });
+    }
 });
 </script>
 @endsection

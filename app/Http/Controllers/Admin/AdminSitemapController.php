@@ -157,6 +157,7 @@ class AdminSitemapController extends Controller
         $platformKeys = array_values(array_unique(array_merge($platformKeys, $configKeys)));
 
         $indexEntries = [];
+        $globalSeenUrls = [];
 
         foreach ($platformKeys as $key) {
             $key = trim((string) $key);
@@ -198,6 +199,22 @@ class AdminSitemapController extends Controller
             }
             
             $toolSlugs = array_values(array_unique(array_merge($toolSlugs, $configSlugs)));
+
+            // Skip tool URLs that already appeared in an earlier category sitemap
+            // to keep every URL unique across the entire sitemap index.
+            $toolSlugs = array_values(array_filter($toolSlugs, function ($slug) use ($baseUrl, &$globalSeenUrls) {
+                $slug = trim((string) $slug);
+                if ($slug === '') {
+                    return false;
+                }
+                $url = $baseUrl.'/'.ltrim($slug, '/');
+                if (isset($globalSeenUrls[$url])) {
+                    return false;
+                }
+                $globalSeenUrls[$url] = true;
+
+                return true;
+            }));
 
             $categoryXml = $this->buildCategorySitemapXml($baseUrl, $categoryPath, $toolSlugs, $key);
             $categoryFilePath = $sitemapDir.DIRECTORY_SEPARATOR.$key.'.xml';

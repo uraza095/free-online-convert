@@ -273,6 +273,16 @@
         </div>
     </div>
 
+    <!-- Action Button Bar -->
+    <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+        <button type="button" id="btnCalcPctAll" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25); transition: transform 0.15s;">
+            <i class="fas fa-calculator"></i> Calculate All Percentages
+        </button>
+        <button type="button" id="btnResetPctAll" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer;">
+            <i class="fas fa-rotate-left"></i> Reset Defaults
+        </button>
+    </div>
+
     <!-- Guide Box -->
     <div class="pctGuideBox">
         <h4 style="margin: 0 0 12px; font-size: 15px; color: #0f172a;"><i class="fas fa-circle-check" style="color: #10b981;"></i> Common Percentage Formulas</h4>
@@ -424,12 +434,33 @@ document.addEventListener('DOMContentLoaded', function() {
     [c5_v1, c5_v2].forEach(el => el.addEventListener('input', calc5));
     [c6_final, c6_pct, c6_type].forEach(el => el.addEventListener('input', calc6));
 
-    calc1();
-    calc2();
-    calc3();
-    calc4();
-    calc5();
-    calc6();
+    function calcAll() {
+        calc1();
+        calc2();
+        calc3();
+        calc4();
+        calc5();
+        calc6();
+    }
+
+    const btnCalc = document.getElementById('btnCalcPctAll');
+    if (btnCalc) {
+        btnCalc.addEventListener('click', calcAll);
+    }
+    const btnReset = document.getElementById('btnResetPctAll');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            c1_x.value = 15; c1_y.value = 250;
+            c2_x.value = 45; c2_y.value = 180;
+            c3_a.value = 80; c3_b.value = 120;
+            c4_op.value = 'add'; c4_pct.value = 20; c4_val.value = 150;
+            c5_v1.value = 120; c5_v2.value = 150;
+            c6_final.value = 85; c6_pct.value = 15; c6_type.value = 'discount';
+            calcAll();
+        });
+    }
+
+    calcAll();
 });
 </script>
 @endsection

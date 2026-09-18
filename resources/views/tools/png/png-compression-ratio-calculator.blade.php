@@ -189,7 +189,10 @@
             <input type="file" id="ratioCalcFileInput" accept="image/png,.png" style="display: none;">
             <div class="ratioCalcDropIcon"><i class="fas fa-file-contract"></i></div>
             <h3 style="font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 6px;">Select or Drop a PNG File</h3>
-            <p style="font-size: 13px; color: #64748b; margin: 0;">Upload any PNG image to calculate compression ratios and efficiency</p>
+            <p style="font-size: 13px; color: #64748b; margin: 0 0 16px;">Upload any PNG image to calculate compression ratios and efficiency</p>
+            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); document.getElementById('ratioCalcFileInput').click();" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: #059669; color: #fff; font-size: 14px; font-weight: 700; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
+                <i class="fas fa-file-arrow-up"></i> Choose PNG File
+            </button>
         </div>
 
         <!-- Workspace -->

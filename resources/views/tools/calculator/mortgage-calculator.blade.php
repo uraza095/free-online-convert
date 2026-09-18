@@ -266,6 +266,16 @@
             </div>
         </div>
 
+        <!-- Primary Action Button Bar -->
+        <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+            <button type="button" id="btnCalcMortgage" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #ffffff; font-size: 15px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25); transition: transform 0.15s, box-shadow 0.15s;">
+                <i class="fas fa-calculator"></i> Calculate Monthly Payment
+            </button>
+            <button type="button" id="btnResetMortgage" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #f1f5f9; color: #475569; font-size: 14px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 12px; cursor: pointer; transition: background 0.15s;">
+                <i class="fas fa-rotate-left"></i> Reset
+            </button>
+        </div>
+
         <!-- Hero Result Card -->
         <div class="mortHeroCard">
             <div style="font-size: 11px; text-transform: uppercase; font-weight: 800; color: #94a3b8; letter-spacing: 0.05em; margin-bottom: 4px;">Total Monthly Payment (PITI)</div>
@@ -455,6 +465,25 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     [mCurrency, mPrice, mDownVal, mDownType, mRate, mYears, mTax, mIns, mHoa].forEach(el => el.addEventListener('input', calculate));
+
+    const btnCalc = document.getElementById('btnCalcMortgage');
+    if (btnCalc) {
+        btnCalc.addEventListener('click', calculate);
+    }
+    const btnReset = document.getElementById('btnResetMortgage');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            mPrice.value = 400000;
+            mDownVal.value = 20;
+            mDownType.value = 'pct';
+            mRate.value = 6.75;
+            mYears.value = 30;
+            mTax.value = 4800;
+            mIns.value = 1200;
+            mHoa.value = 0;
+            calculate();
+        });
+    }
 
     calculate();
 });

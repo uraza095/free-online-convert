@@ -24,13 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
 
-            // If request is for a static file (css, js, images, fonts, etc.), do not redirect to HTML homepage
-            $path = $request->path();
-            if (preg_match('/\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|webp|json|map|xml)$/i', $path)) {
-                return null;
-            }
-
-            return redirect('/', 301);
+            // Serve a real 404 page for unknown URLs. Redirecting missing pages to the
+            // homepage with a 301 is an SEO anti-pattern (soft redirects) and hides
+            // genuine broken links from crawlers.
+            return response()->view('errors.404', [], 404);
         });
     })->create();
 

@@ -246,6 +246,16 @@
                     <input type="text" id="ibaLink" class="ibaInput" placeholder="e.g. sarahjenkins.com/free-toolkit" value="sarahjenkins.com/free-toolkit">
                 </div>
 
+                <!-- Action Button Bar -->
+                <div style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <button type="button" id="btnAnalyzeBio" style="flex: 1; min-width: 180px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; background: linear-gradient(135deg, #e1306c 0%, #c13584 100%); color: #ffffff; font-size: 14.5px; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 14px rgba(225, 48, 108, 0.25); transition: transform 0.15s;">
+                        <i class="fas fa-magnifying-glass-chart"></i> Analyze Bio &amp; Profile
+                    </button>
+                    <button type="button" id="btnResetBio" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; background: #f1f5f9; color: #475569; font-size: 13.5px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+
                 <!-- Audit Checklist -->
                 <div class="ibaAuditBox">
                     <div class="ibaAuditHead">
@@ -382,6 +392,20 @@ document.addEventListener('DOMContentLoaded', function() {
     nameInput.addEventListener('input', analyzeBio);
     bioInput.addEventListener('input', analyzeBio);
     linkInput.addEventListener('input', analyzeBio);
+
+    const btnAnalyze = document.getElementById('btnAnalyzeBio');
+    if (btnAnalyze) {
+        btnAnalyze.addEventListener('click', analyzeBio);
+    }
+    const btnReset = document.getElementById('btnResetBio');
+    if (btnReset) {
+        btnReset.addEventListener('click', function() {
+            nameInput.value = "Sarah Jenkins | AI & Content Creator";
+            bioInput.value = "🚀 Helping 50k+ creators scale with AI workflows\n✨ Daily prompts, growth case studies & tech hacks\n👇 Grab my FREE Viral Reels Toolkit (70+ prompts)";
+            linkInput.value = "sarahjenkins.com/free-toolkit";
+            analyzeBio();
+        });
+    }
 
     analyzeBio();
 });

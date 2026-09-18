@@ -36,8 +36,14 @@ class AppServiceProvider extends ServiceProvider
             $platforms = [];
 
             try {
-                if (Schema::hasTable('platforms') && Schema::hasTable('tools')) {
-                    $platforms = Platform::query()
+                // This composer fires for every rendered view (4+ times per page).
+                // Cache the DB fetch + processing so we don't run 4 heavy queries per request.
+                $platforms = \Illuminate\Support\Facades\Cache::remember('nav_platforms_data', 600, function () {
+                    if (! (Schema::hasTable('platforms') && Schema::hasTable('tools'))) {
+                        return [];
+                    }
+
+                    $dbPlatforms = Platform::query()
                         ->with(['tools' => function ($query) {
                             $query
                                 ->where('is_active', true)
@@ -60,34 +66,32 @@ class AppServiceProvider extends ServiceProvider
                         })
                         ->values()
                         ->all();
-                }
+
+                    return $this->processNavPlatforms($dbPlatforms);
+                });
             } catch (Throwable) {
                 $platforms = [];
             }
 
             if (empty($platforms)) {
                 $platforms = config('social_tools', []);
-            } else {
-                // Merge any missing tools from config into database platforms
-                $configPlatforms = config('social_tools', []);
-                $dbKeys = array_column($platforms, 'key');
-                foreach ($configPlatforms as $cp) {
-                    $cpKey = $cp['key'] ?? '';
-                    if (!in_array($cpKey, $dbKeys, true)) {
-                        $platforms[] = $cp;
-                    }
-                }
             }
 
-            $removedPlatformKeys = [
-                'discord',
-                'linkedin',
-                'reddit',
-                'snapchat',
-                'twitch',
-            ];
+            $view->with('platforms', $platforms);
+        });
+    }
 
-            $toolSlugRewrite = [
+    private function processNavPlatforms(array $platforms): array
+    {
+        $removedPlatformKeys = [
+            'discord',
+            'linkedin',
+            'reddit',
+            'snapchat',
+            'twitch',
+        ];
+
+        $toolSlugRewrite = [
                 'youtube-title-generator' => ['slug' => 'youtube-seo-title-generator', 'label' => 'YouTube SEO Title Generator'],
                 'youtube-description-generator' => ['slug' => 'youtube-seo-description-generator', 'label' => 'YouTube SEO Description Generator'],
                 'pick-color-from-picture' => ['slug' => 'color-from-image', 'label' => 'Color From Image'],
@@ -130,42 +134,41 @@ class AppServiceProvider extends ServiceProvider
                 'palette',
             ];
 
-            $platforms = array_values(array_filter($platforms, function ($p) use ($removedPlatformKeys) {
-                $key = (string) ($p['key'] ?? '');
-                return $key === '' || ! in_array($key, $removedPlatformKeys, true);
-            }));
+        $platforms = array_values(array_filter($platforms, function ($p) use ($removedPlatformKeys) {
+            $key = (string) ($p['key'] ?? '');
+            return $key === '' || ! in_array($key, $removedPlatformKeys, true);
+        }));
 
-            foreach ($platforms as $pIndex => $p) {
-                $tools = $p['tools'] ?? [];
-                if (! is_array($tools)) {
+        foreach ($platforms as $pIndex => $p) {
+            $tools = $p['tools'] ?? [];
+            if (! is_array($tools)) {
+                continue;
+            }
+            $newTools = [];
+            $seenSlugs = [];
+            foreach ($tools as $tool) {
+                $slug = (string) ($tool['slug'] ?? '');
+                $platformKey = (string) ($p['key'] ?? '');
+                if ($slug !== '' && in_array($slug, $removedToolSlugs, true)) {
                     continue;
                 }
-                $newTools = [];
-                $seenSlugs = [];
-                foreach ($tools as $tool) {
-                    $slug = (string) ($tool['slug'] ?? '');
-                    $platformKey = (string) ($p['key'] ?? '');
-                    if ($slug !== '' && in_array($slug, $removedToolSlugs, true)) {
-                        continue;
-                    }
-                    if ($platformKey === 'youtube' && str_starts_with($slug, 'youtube-') && str_contains($slug, 'thumbnail-generator')) {
-                        continue;
-                    }
-                    if ($slug !== '' && isset($toolSlugRewrite[$slug])) {
-                        $rewritten = $toolSlugRewrite[$slug];
-                        $tool['slug'] = $rewritten['slug'];
-                        $tool['label'] = $rewritten['label'];
-                        $slug = $rewritten['slug'];
-                    }
-                    if ($slug !== '' && ! isset($seenSlugs[$slug])) {
-                        $seenSlugs[$slug] = true;
-                        $newTools[] = $tool;
-                    }
+                if ($platformKey === 'youtube' && str_starts_with($slug, 'youtube-') && str_contains($slug, 'thumbnail-generator')) {
+                    continue;
                 }
-                $platforms[$pIndex]['tools'] = $newTools;
+                if ($slug !== '' && isset($toolSlugRewrite[$slug])) {
+                    $rewritten = $toolSlugRewrite[$slug];
+                    $tool['slug'] = $rewritten['slug'];
+                    $tool['label'] = $rewritten['label'];
+                    $slug = $rewritten['slug'];
+                }
+                if ($slug !== '' && ! isset($seenSlugs[$slug])) {
+                    $seenSlugs[$slug] = true;
+                    $newTools[] = $tool;
+                }
             }
+            $platforms[$pIndex]['tools'] = $newTools;
+        }
 
-            $view->with('platforms', $platforms);
-        });
+        return $platforms;
     }
 }
