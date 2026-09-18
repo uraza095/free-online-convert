@@ -314,7 +314,7 @@
         </footer>
 
         <script src="{{ asset('js/app.js') }}?v=1.3" defer></script>
-        <script src="{{ asset('js/nav.js') }}?v=1.1" defer></script>
+        <script src="{{ asset('js/nav.js') }}?v=1.2" defer></script>
         <script>
             // Defer Google Tag Manager until first user interaction or idle to save ~260 KiB of unused JS on initial load
             (function() {
