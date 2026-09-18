@@ -153,7 +153,12 @@
         </noscript>
         <meta name="google-site-verification" content="zmTmV8yprLwDg2o_UBUpHJqqgoPD7EE3eLcw8e27xJ0" />
         <link rel="icon" type="image/png" href="{{ asset('/favicon.png') }}">
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1.7">
+        <link rel="preload" as="style" href="{{ asset('css/app.css') }}?v=1.7">
+        <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1.7" media="print" onload="this.media='all'">
+        <noscript>
+            <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1.7">
+        </noscript>
+        <style>{!! file_get_contents(public_path('css/app.css')) !!}</style>
         @stack('head')
     </head>
     <body>
