@@ -7,38 +7,53 @@
 
                 if (!navInner) return;
 
-                function updateScrollControls() {
+                // Track last-applied visibility state so we only touch the DOM
+                // when something actually changes (avoids invalidating layout).
+                let state = { left: null, right: null, fadeL: null, fadeR: null };
+
+                function setVisible(el, key, on) {
+                    if (state[key] === on) return;
+                    state[key] = on;
+                    if (el) el.classList.toggle('visible', on);
+                }
+
+                // All geometry reads happen here, batched, before any writes.
+                function computeScrollState() {
                     const scrollLeft = navInner.scrollLeft;
                     const maxScroll = navInner.scrollWidth - navInner.clientWidth;
                     const hasOverflow = maxScroll > 4;
+                    return {
+                        hasOverflow,
+                        showLeft: hasOverflow && scrollLeft > 6,
+                        showRight: hasOverflow && scrollLeft < maxScroll - 6
+                    };
+                }
 
-                    if (!hasOverflow) {
-                        btnLeft && btnLeft.classList.remove('visible');
-                        btnRight && btnRight.classList.remove('visible');
-                        fadeLeft && fadeLeft.classList.remove('visible');
-                        fadeRight && fadeRight.classList.remove('visible');
+                function updateScrollControls() {
+                    const s = computeScrollState();
+                    if (!s.hasOverflow) {
+                        setVisible(btnLeft, 'left', false);
+                        setVisible(btnRight, 'right', false);
+                        setVisible(fadeLeft, 'fadeL', false);
+                        setVisible(fadeRight, 'fadeR', false);
                         return;
                     }
+                    setVisible(btnLeft, 'left', s.showLeft);
+                    setVisible(fadeLeft, 'fadeL', s.showLeft);
+                    setVisible(btnRight, 'right', s.showRight);
+                    setVisible(fadeRight, 'fadeR', s.showRight);
+                }
 
-                    if (btnLeft && fadeLeft) {
-                        if (scrollLeft > 6) {
-                            btnLeft.classList.add('visible');
-                            fadeLeft.classList.add('visible');
-                        } else {
-                            btnLeft.classList.remove('visible');
-                            fadeLeft.classList.remove('visible');
-                        }
-                    }
-
-                    if (btnRight && fadeRight) {
-                        if (scrollLeft < maxScroll - 6) {
-                            btnRight.classList.add('visible');
-                            fadeRight.classList.add('visible');
-                        } else {
-                            btnRight.classList.remove('visible');
-                            fadeRight.classList.remove('visible');
-                        }
-                    }
+                // Coalesce bursts of events (scroll/mousemove/resize) into one
+                // update per animation frame: reads and writes stay batched.
+                let rafPending = false;
+                function scheduleUpdate() {
+                    if (rafPending) return;
+                    rafPending = true;
+                    requestAnimationFrame(function() {
+                        rafPending = false;
+                        updateScrollControls();
+                    });
                 }
 
                 // Scroll with buttons
@@ -61,7 +76,7 @@
                     if (e.deltaY !== 0 && e.deltaX === 0) {
                         e.preventDefault();
                         navInner.scrollLeft += e.deltaY;
-                        updateScrollControls();
+                        scheduleUpdate();
                     }
                 }, { passive: false });
 
@@ -89,7 +104,7 @@
                         hasDragged = true;
                     }
                     navInner.scrollLeft = scrollLeftInitial - walk;
-                    updateScrollControls();
+                    scheduleUpdate();
                 });
 
                 window.addEventListener('mouseup', function() {
@@ -117,10 +132,10 @@
                     navInner.scrollLeft = itemLeft - (containerWidth / 2) + (itemWidth / 2);
                 }
 
-                navInner.addEventListener('scroll', updateScrollControls, { passive: true });
-                window.addEventListener('resize', updateScrollControls);
+                navInner.addEventListener('scroll', scheduleUpdate, { passive: true });
+                window.addEventListener('resize', scheduleUpdate);
 
                 // Initial check
                 updateScrollControls();
-                setTimeout(updateScrollControls, 100);
+                setTimeout(scheduleUpdate, 100);
             });

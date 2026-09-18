@@ -468,22 +468,22 @@
                     <span>Share Tool:</span>
                 </span>
                 <!-- Twitter / X -->
-                <a href="https://twitter.com/intent/tweet?url={{ urlencode($canonical) }}&text={{ urlencode('Check out this free ' . $tool->label . ' on Free Online Convert:') }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0f172a; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on X (Twitter)">
+                <a href="https://twitter.com/intent/tweet?url={{ urlencode($canonical) }}&text={{ urlencode('Check out this free ' . $tool->label . ' on Free Online Convert:') }}" target="_blank" rel="nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0f172a; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on X (Twitter)">
                     <i class="fab fa-x-twitter"></i>
                     <span>Tweet</span>
                 </a>
                 <!-- Facebook -->
-                <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($canonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #1877f2; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on Facebook">
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($canonical) }}" target="_blank" rel="nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #1877f2; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on Facebook">
                     <i class="fab fa-facebook-f"></i>
                     <span>Share</span>
                 </a>
                 <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($canonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0a66c2; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on LinkedIn">
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode($canonical) }}" target="_blank" rel="nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #0a66c2; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on LinkedIn">
                     <i class="fab fa-linkedin-in"></i>
                     <span>Post</span>
                 </a>
                 <!-- WhatsApp -->
-                <a href="https://api.whatsapp.com/send?text={{ urlencode('Check out this free ' . $tool->label . ': ' . $canonical) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #25d366; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on WhatsApp">
+                <a href="https://api.whatsapp.com/send?text={{ urlencode('Check out this free ' . $tool->label . ': ' . $canonical) }}" target="_blank" rel="nofollow noopener noreferrer" style="display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #ffffff; background: #25d366; padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: opacity 0.15s;" title="Share on WhatsApp">
                     <i class="fab fa-whatsapp"></i>
                     <span>WhatsApp</span>
                 </a>

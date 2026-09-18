@@ -149,6 +149,7 @@
         }
         </script>
 
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Outfit:wght@500;600;700;800;900&display=swap">
@@ -156,13 +157,14 @@
         <noscript>
             <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Outfit:wght@500;600;700;800;900&display=swap">
         </noscript>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-        <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2">
-        <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2">
+        <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+        <noscript>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        </noscript>
         <meta name="google-site-verification" content="zmTmV8yprLwDg2o_UBUpHJqqgoPD7EE3eLcw8e27xJ0" />
         <link rel="icon" type="image/png" href="{{ asset('/favicon.png') }}">
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1.6">
-        <link rel="stylesheet" href="{{ asset('css/layout.css') }}?v=1.0">
+        <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1.7">
         @stack('head')
     </head>
     <body>
@@ -191,22 +193,6 @@
                     @php
                         $siteSocialLinks = \App\Services\SettingService::getSocialLinks();
                     @endphp
-                    @if(!empty($siteSocialLinks['instagram']) || !empty($siteSocialLinks['facebook']) || !empty($siteSocialLinks['youtube']) || !empty($siteSocialLinks['tiktok']))
-                        <div class="headerSocialIcons">
-                            @if(!empty($siteSocialLinks['instagram']))
-                                <a href="{{ $siteSocialLinks['instagram'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn ig" aria-label="Instagram" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
-                            @endif
-                            @if(!empty($siteSocialLinks['facebook']))
-                                <a href="{{ $siteSocialLinks['facebook'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn fb" aria-label="Facebook" title="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
-                            @endif
-                            @if(!empty($siteSocialLinks['youtube']))
-                                <a href="{{ $siteSocialLinks['youtube'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn yt" aria-label="YouTube" title="Subscribe to YouTube"><i class="fab fa-youtube"></i></a>
-                            @endif
-                            @if(!empty($siteSocialLinks['tiktok']))
-                                <a href="{{ $siteSocialLinks['tiktok'] }}" target="_blank" rel="noopener noreferrer" class="headerSocialBtn tt" aria-label="TikTok" title="Follow us on TikTok"><i class="fab fa-tiktok"></i></a>
-                            @endif
-                        </div>
-                    @endif
                 </div>
             </div>
             <div class="headerNavBar">
@@ -288,22 +274,22 @@
                         <span style="font-family:'Outfit',sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; display: block; margin-bottom: 8px;">Follow Us At</span>
                         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                             @if(!empty($siteSocialLinks['instagram']))
-                                <a href="{{ $siteSocialLinks['instagram'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow FreeOnlineConvert on Instagram" title="Follow us on Instagram" style="width: 36px; height: 36px; border-radius: 8px; background: #fdf2f8; color: #db2777; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #fbcfe8;">
+                                <a href="{{ $siteSocialLinks['instagram'] }}" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow FreeOnlineConvert on Instagram" title="Follow us on Instagram" style="width: 36px; height: 36px; border-radius: 8px; background: #fdf2f8; color: #db2777; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #fbcfe8;">
                                     <i class="fab fa-instagram"></i>
                                 </a>
                             @endif
                             @if(!empty($siteSocialLinks['facebook']))
-                                <a href="{{ $siteSocialLinks['facebook'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow FreeOnlineConvert on Facebook" title="Follow us on Facebook" style="width: 36px; height: 36px; border-radius: 8px; background: #eff6ff; color: #2563eb; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #bfdbfe;">
+                                <a href="{{ $siteSocialLinks['facebook'] }}" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow FreeOnlineConvert on Facebook" title="Follow us on Facebook" style="width: 36px; height: 36px; border-radius: 8px; background: #eff6ff; color: #2563eb; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #bfdbfe;">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
                             @endif
                             @if(!empty($siteSocialLinks['youtube']))
-                                <a href="{{ $siteSocialLinks['youtube'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow FreeOnlineConvert on YouTube" title="Subscribe to us on YouTube" style="width: 36px; height: 36px; border-radius: 8px; background: #fef2f2; color: #dc2626; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #fecaca;">
+                                <a href="{{ $siteSocialLinks['youtube'] }}" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow FreeOnlineConvert on YouTube" title="Subscribe to us on YouTube" style="width: 36px; height: 36px; border-radius: 8px; background: #fef2f2; color: #dc2626; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #fecaca;">
                                     <i class="fab fa-youtube"></i>
                                 </a>
                             @endif
                             @if(!empty($siteSocialLinks['tiktok']))
-                                <a href="{{ $siteSocialLinks['tiktok'] }}" target="_blank" rel="noopener noreferrer" aria-label="Follow FreeOnlineConvert on TikTok" title="Follow us on TikTok" style="width: 36px; height: 36px; border-radius: 8px; background: #f8fafc; color: #0f172a; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #e2e8f0;">
+                                <a href="{{ $siteSocialLinks['tiktok'] }}" target="_blank" rel="nofollow noopener noreferrer" aria-label="Follow FreeOnlineConvert on TikTok" title="Follow us on TikTok" style="width: 36px; height: 36px; border-radius: 8px; background: #f8fafc; color: #0f172a; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; transition: transform 0.15s ease, background 0.15s ease; text-decoration: none; border: 1px solid #e2e8f0;">
                                     <i class="fab fa-tiktok"></i>
                                 </a>
                             @endif
@@ -339,7 +325,7 @@
         </footer>
 
         <script src="{{ asset('js/app.js') }}?v=1.3" defer></script>
-        <script src="{{ asset('js/nav.js') }}?v=1.0" defer></script>
+        <script src="{{ asset('js/nav.js') }}?v=1.1" defer></script>
         @stack('scripts')
     </body>
 </html>

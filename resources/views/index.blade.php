@@ -5,7 +5,7 @@
 ])
 
 @push('head')
-  <link rel="stylesheet" href="{{ asset('css/home.css') }}?v=1.0">
+  <style>{!! file_get_contents(public_path('css/home.css')) !!}</style>
 @endpush
 
 @section('content')
