@@ -88,5 +88,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 6
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'page-speed-insights'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Page Speed Insights & Core Web Vitals Analyzer',
+                'description' => 'Estimate page load metrics, audit Core Web Vitals (LCP, INP, CLS, TTFB), inspect transfer size breakdowns, and discover speed optimization opportunities.',
+                'is_active' => true,
+                'sort_order' => 7
+            ]
+        );
     }
 }

@@ -889,6 +889,49 @@ Route::get('/heading-analyzer', function () use ($platforms) {
 });
 
 
+Route::get('/page-speed-insights', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'page-speed-insights',
+        'label' => 'Page Speed Insights & Core Web Vitals Analyzer',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'page-speed-insights')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Estimate page load metrics, audit Core Web Vitals (LCP, INP, CLS, TTFB), inspect transfer size breakdowns, and discover speed optimization opportunities.',
+            'is_active' => true,
+            'sort_order' => 7,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.page-speed-insights', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {
