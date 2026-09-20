@@ -44,5 +44,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 2
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'url-slug-generator'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'URL Slug Generator',
+                'description' => 'Create clean, readable, SEO-friendly URL slugs and permalinks from any article title or headline.',
+                'is_active' => true,
+                'sort_order' => 3
+            ]
+        );
     }
 }

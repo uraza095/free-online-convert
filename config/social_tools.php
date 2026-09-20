@@ -1090,6 +1090,30 @@ return [
                     ['question' => 'Can I use multiple schema types on a single page?', 'answer' => 'Yes! You can add multiple separate <script type="application/ld+json"> tags on the same page (for example, Article schema plus an FAQPage schema), or combine them inside an @graph array.'],
                 ],
             ],
+            [
+                'slug' => 'url-slug-generator',
+                'label' => 'URL Slug Generator',
+                'description' => 'Create clean, readable, SEO-friendly URL slugs and permalinks from any article title or headline. Supports stop words removal, custom separators (hyphen, underscore), accented characters transliteration, and live URL preview.',
+                'page_how_heading' => 'How to Generate SEO-Friendly URL Slugs',
+                'page_how_steps' => [
+                    ['title' => 'Enter Your Headline or Title', 'description' => 'Type or paste any article title, product name, or phrase into the input box.'],
+                    ['title' => 'Customize Slug Formatting Options', 'description' => 'Choose your preferred separator (hyphen, underscore), letter casing, stop words filtering, and length limit.'],
+                    ['title' => 'Copy Clean Slug or Full URL', 'description' => 'Copy the generated SEO permalink with 1 click or export batch slugs for your CMS or ecommerce catalog.'],
+                ],
+                'page_features_heading' => 'URL Slug Generator Features',
+                'page_features' => [
+                    ['title' => 'Custom Separator & Case Controls', 'description' => 'Supports standard Google-recommended hyphens, underscores, dots, slashes, or camelCase formatting.'],
+                    ['title' => 'Intelligent Stop Word Filtering', 'description' => 'Optionally filters English filler words (a, an, the, in, on, with, for) to produce concise, keyword-focused permalinks.'],
+                    ['title' => 'Accented Character Transliteration', 'description' => 'Automatically normalizes accented Latin and international characters (e.g. é -> e, ü -> u, ñ -> n, ø -> o).'],
+                    ['title' => 'Single & Bulk Multi-Line Mode', 'description' => 'Convert a single headline or batch-convert hundreds of article titles into clean URL permalinks instantly.'],
+                ],
+                'page_faqs' => [
+                    ['question' => 'Should I use hyphens or underscores in URL slugs?', 'answer' => 'Google explicitly recommends using hyphens (-) instead of underscores (_). Search engine crawlers treat hyphens as spaces between words, whereas underscores are treated as joiners (e.g., "seo-tools" is indexed as "seo tools", while "seo_tools" is treated as one word).'],
+                    ['question' => 'How long should an SEO URL slug be?', 'answer' => 'The best practice for SEO permalinks is 3 to 5 words (approximately 30 to 60 characters). Shorter URLs are easier for users to remember, share on social media, and read in SERP snippets.'],
+                    ['question' => 'Should I remove stop words from my URLs?', 'answer' => 'Removing unnecessary stop words like "the", "and", "in", "with", "a" keeps your URL concise and focused on high-intent target keywords, unless removing them changes the grammatical meaning of the topic.'],
+                    ['question' => 'Can I use uppercase letters in URLs?', 'answer' => 'It is strongly recommended to use all lowercase letters. URLs are case-sensitive on many web servers (such as Linux/Apache/Nginx), and mixed casing can cause duplicate content issues or 404 errors.'],
+                ],
+            ],
         ],
     ],
 ];
