@@ -596,6 +596,40 @@ Route::get('/image-style-prompt', function () use ($renderImageStyleLibrary) {
     return $renderImageStyleLibrary('AI Image Style Prompts & Visual Presets - Free Online Convert', 'Explore AI Image Style Prompts - Free Online Convert');
 });
 
+// Direct Storage File Serving (ensures audio, images, and public uploads are always streamable & downloadable)
+Route::get('/storage/{path}', function (string $path) {
+    $fullPath = storage_path('app/public/' . $path);
+    if (! file_exists($fullPath) || ! is_file($fullPath)) {
+        abort(404);
+    }
+
+    $mime = match (strtolower(pathinfo($fullPath, PATHINFO_EXTENSION))) {
+        'mp3' => 'audio/mpeg',
+        'wav' => 'audio/wav',
+        'aac' => 'audio/aac',
+        'flac' => 'audio/flac',
+        'opus' => 'audio/opus',
+        'ogg' => 'audio/ogg',
+        'png' => 'image/png',
+        'jpg', 'jpeg' => 'image/jpeg',
+        'webp' => 'image/webp',
+        'svg' => 'image/svg+xml',
+        'pdf' => 'application/pdf',
+        default => \Illuminate\Support\Facades\Storage::disk('public')->mimeType($path) ?: 'application/octet-stream',
+    };
+
+    $filename = basename($fullPath);
+    $disposition = request()->query('download') ? 'attachment; filename="' . $filename . '"' : 'inline; filename="' . $filename . '"';
+
+    return response()->file($fullPath, [
+        'Content-Type' => $mime,
+        'Content-Disposition' => $disposition,
+        'Cache-Control' => 'public, max-age=31536000',
+        'Accept-Ranges' => 'bytes',
+        'Access-Control-Allow-Origin' => '*',
+    ]);
+})->where('path', '.*');
+
 
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
@@ -1801,22 +1835,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('settings.database.export');
 
 });
-
-// Direct Storage File Serving Fallback (ensures audio, images, and public uploads are always streamable & downloadable)
-Route::get('/storage/{path}', function (string $path) {
-    if (! \Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
-        abort(404);
-    }
-
-    $mime = \Illuminate\Support\Facades\Storage::disk('public')->mimeType($path) ?: 'application/octet-stream';
-
-    return response(\Illuminate\Support\Facades\Storage::disk('public')->get($path), 200, [
-        'Content-Type' => $mime,
-        'Content-Disposition' => request()->query('download') ? 'attachment; filename="' . basename($path) . '"' : 'inline; filename="' . basename($path) . '"',
-        'Cache-Control' => 'public, max-age=31536000',
-        'Accept-Ranges' => 'bytes',
-    ]);
-})->where('path', '.*');
 
 // Static Information & Authority Pages
 Route::get('/about', function () use ($platforms) {
