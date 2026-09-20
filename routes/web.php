@@ -803,6 +803,49 @@ Route::get('/word-counter', function () use ($platforms) {
 });
 
 
+Route::get('/robots-generator', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'robots-generator',
+        'label' => 'Robots.txt & Sitemap Generator',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'robots-generator')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Generate a clean, valid robots.txt file with custom user-agents, allow/disallow directives, crawl delays, AI bot blocks, and XML sitemaps.',
+            'is_active' => true,
+            'sort_order' => 4,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.robots-generator', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

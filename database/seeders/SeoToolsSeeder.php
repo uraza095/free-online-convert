@@ -66,5 +66,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 4
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'robots-generator'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Robots.txt & Sitemap Generator',
+                'description' => 'Generate a clean, valid robots.txt file with custom user-agents, allow/disallow directives, crawl delays, AI bot blocks, and XML sitemaps.',
+                'is_active' => true,
+                'sort_order' => 5
+            ]
+        );
     }
 }

@@ -1138,6 +1138,30 @@ return [
                     ['question' => 'Is my text private when using this word counter?', 'answer' => 'Yes! The entire word counting and text analysis algorithm runs 100% locally in your web browser with no server transmission.'],
                 ],
             ],
+            [
+                'slug' => 'robots-generator',
+                'label' => 'Robots.txt & Sitemap Generator',
+                'description' => 'Generate a clean, valid robots.txt file with custom user-agents, allow/disallow directives, crawl delays, AI bot blocks, and XML sitemaps. 1-click copy or download ready for your site root.',
+                'page_how_heading' => 'How to Generate a robots.txt File',
+                'page_how_steps' => [
+                    ['title' => 'Choose Default Access Policy', 'description' => 'Select whether to allow all crawlers, block everything, or apply CMS presets (WordPress, Shopify, etc.).'],
+                    ['title' => 'Configure Directives & Bot Rules', 'description' => 'Set crawl delays, add restricted directories, declare XML sitemaps, and configure AI bot access (GPTBot, ClaudeBot, etc.).'],
+                    ['title' => 'Download & Upload to Root', 'description' => 'Copy the generated syntax or download the robots.txt file and place it in the public root directory (e.g. yourwebsite.com/robots.txt).'],
+                ],
+                'page_features_heading' => 'Robots.txt Generator Features',
+                'page_features' => [
+                    ['title' => 'Search Engine & AI Bot Rules', 'description' => 'Easily manage directives for Googlebot, Bingbot, Yandex, Baidu, and modern AI crawlers (GPTBot, ClaudeBot, CCBot, Perplexity).'],
+                    ['title' => 'CMS & Framework Presets', 'description' => 'One-click configurations for WordPress, Shopify, Laravel, and standard staging or development environments.'],
+                    ['title' => 'XML Sitemap & Crawl-Delay Directives', 'description' => 'Seamlessly declare sitemap index locations and crawl delay thresholds for resource preservation.'],
+                    ['title' => 'Real-Time Validation & Export', 'description' => 'Live syntax highlighter with 1-click clipboard copy and direct robots.txt file download.'],
+                ],
+                'page_faqs' => [
+                    ['question' => 'Where should the robots.txt file be uploaded?', 'answer' => 'The robots.txt file must be uploaded to the top-level root directory of your website (e.g., https://example.com/robots.txt). Placing it in a subdirectory will prevent search crawlers from discovering it.'],
+                    ['question' => 'Does Disallow in robots.txt prevent a page from being indexed?', 'answer' => 'Not completely. Disallow stops crawlers from fetching the page content, but if external websites link to that URL, Google may still index the URL without a snippet. To completely block indexing, use the "noindex" meta robots tag instead.'],
+                    ['question' => 'Should I block AI crawlers like GPTBot and ClaudeBot?', 'answer' => 'Blocking AI scrapers prevents automated bots from using your content for LLM training data or answers without permission. However, allowing them may increase brand citations in AI answer engines.'],
+                    ['question' => 'Does Googlebot obey the Crawl-delay directive?', 'answer' => 'No. Googlebot ignores Crawl-delay and manages its own crawl rate based on server response times. Other search crawlers like Bingbot and Yandex do respect Crawl-delay.'],
+                ],
+            ],
         ],
     ],
 ];
