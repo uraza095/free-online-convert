@@ -1162,6 +1162,30 @@ return [
                     ['question' => 'Does Googlebot obey the Crawl-delay directive?', 'answer' => 'No. Googlebot ignores Crawl-delay and manages its own crawl rate based on server response times. Other search crawlers like Bingbot and Yandex do respect Crawl-delay.'],
                 ],
             ],
+            [
+                'slug' => 'heading-analyzer',
+                'label' => 'Heading Structure & H1-H6 Hierarchy Analyzer',
+                'description' => 'Analyze webpage heading hierarchy in real time. Enter any URL or paste HTML to extract all H1-H6 headings, audit structure health, detect missing or multiple H1s, flag skipped levels, and export clean document outlines.',
+                'page_how_heading' => 'How to Analyze Webpage Heading Hierarchy',
+                'page_how_steps' => [
+                    ['title' => 'Enter Webpage URL or Paste HTML', 'description' => 'Input your target URL or paste raw HTML markup into the analyzer.'],
+                    ['title' => 'Run Instant SEO Hierarchy Audit', 'description' => 'The tool extracts all H1–H6 heading elements in DOM order, detects skipped levels, and checks H1 uniqueness.'],
+                    ['title' => 'Inspect Recommendations & Export Outline', 'description' => 'Review actionable SEO fixes, inspect the interactive visual heading tree, and copy your clean Markdown outline in 1 click.'],
+                ],
+                'page_features_heading' => 'Heading Analyzer Key Features',
+                'page_features' => [
+                    ['title' => 'Live Webpage Scraping & DOM Parser', 'description' => 'Crawl any public URL or analyze raw local HTML with high-speed DOM heading extraction.'],
+                    ['title' => 'SEO Structure Score & Issue Flags', 'description' => 'Instant detection of missing H1s, duplicate H1s, skipped levels (e.g. H1 to H3), and empty tags with an overall health score.'],
+                    ['title' => 'Visual Indented Hierarchy Tree', 'description' => 'Interactive visual tree displaying logical nesting, tag types, character lengths, and word counts.'],
+                    ['title' => '1-Click Markdown & Text Export', 'description' => 'Export formatted Markdown document outlines ready for content briefs or client SEO audits.'],
+                ],
+                'page_faqs' => [
+                    ['question' => 'Why is heading structure important for SEO?', 'answer' => 'Headings (H1–H6) provide search engines and screen readers with a semantic outline of your page. A clear heading hierarchy helps Google understand topical relationships, subtopics, and featured snippet targets.'],
+                    ['question' => 'Can a webpage have more than one H1 tag?', 'answer' => 'While HTML5 technically allows multiple H1s (such as inside distinct <section> elements), SEO best practices strongly recommend having exactly ONE H1 tag per page to maintain clear topical focus.'],
+                    ['question' => 'What does a "skipped heading level" mean?', 'answer' => 'A skipped level occurs when headings jump non-sequentially, such as placing an <h3> directly after an <h1> without an intervening <h2>. This breaks accessibility for screen readers and signals poor document structure.'],
+                    ['question' => 'What is the ideal length for SEO headings?', 'answer' => 'Headings should generally be concise and descriptive, between 20 and 70 characters (3 to 10 words). Avoid stuffing headings with repetitive keywords.'],
+                ],
+            ],
         ],
     ],
 ];

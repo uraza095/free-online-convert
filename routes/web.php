@@ -846,6 +846,49 @@ Route::get('/robots-generator', function () use ($platforms) {
 });
 
 
+Route::get('/heading-analyzer', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'heading-analyzer',
+        'label' => 'Heading Analyzer & SEO Heading Structure Checker',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'heading-analyzer')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Analyze website heading hierarchy, extract H1-H6 tags, audit skipped levels, check empty tags, and export structured Markdown outlines.',
+            'is_active' => true,
+            'sort_order' => 6,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.heading-analyzer', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

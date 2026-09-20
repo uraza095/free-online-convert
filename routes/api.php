@@ -85,3 +85,4 @@ Route::post('/generator/ai-text-to-speech-generator', [AiTextToSpeechGeneratorCo
 Route::get('/tools', [ToolController::class, 'index']);
 Route::get('/image-style-prompts', [ImageStyleGeneratorController::class, 'index']);
 Route::post('/images/style-generate', [ImageStyleGeneratorController::class, 'generate']);
+Route::post('/seo/heading-analyzer', [\App\Http\Controllers\Seo\HeadingAnalyzerController::class, 'analyze']);

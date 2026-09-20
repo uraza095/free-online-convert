@@ -77,5 +77,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 5
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'heading-analyzer'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Heading Analyzer & SEO Heading Structure Checker',
+                'description' => 'Analyze website heading hierarchy, extract H1-H6 tags, audit skipped levels, check empty tags, and export structured Markdown outlines.',
+                'is_active' => true,
+                'sort_order' => 6
+            ]
+        );
     }
 }
