@@ -55,5 +55,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 3
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'word-counter'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Word Counter',
+                'description' => 'Count words, characters, sentences, paragraphs, estimated reading time, speaking time, and keyword density in real time.',
+                'is_active' => true,
+                'sort_order' => 4
+            ]
+        );
     }
 }

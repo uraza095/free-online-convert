@@ -1114,6 +1114,30 @@ return [
                     ['question' => 'Can I use uppercase letters in URLs?', 'answer' => 'It is strongly recommended to use all lowercase letters. URLs are case-sensitive on many web servers (such as Linux/Apache/Nginx), and mixed casing can cause duplicate content issues or 404 errors.'],
                 ],
             ],
+            [
+                'slug' => 'word-counter',
+                'label' => 'Word Counter',
+                'description' => 'Count words, characters, sentences, paragraphs, estimated reading time, speaking time, and keyword density in real time. Perfect for content creators and SEO copywriters.',
+                'page_how_heading' => 'How to Use the Word Counter',
+                'page_how_steps' => [
+                    ['title' => 'Type or Paste Text', 'description' => 'Input your content directly into the editor. All counts and metrics update in real-time as you type.'],
+                    ['title' => 'Analyze Readability & Keyword Density', 'description' => 'Inspect estimated reading/speaking time, sentence complexity, and top keyword frequency to optimize content depth.'],
+                    ['title' => 'Transform & Export', 'description' => 'Use quick case transforms (UPPER, lower, Title Case, Sentence case) and copy your polished content in one click.'],
+                ],
+                'page_features_heading' => 'Word Counter Key Features',
+                'page_features' => [
+                    ['title' => 'Real-Time Text Metrics', 'description' => 'Instant live counts for words, characters (with and without whitespace), sentences, and paragraphs.'],
+                    ['title' => 'Reading & Speaking Time Estimates', 'description' => 'Accurately measures reading duration (at 225 wpm) and speech presentation time (at 130 wpm).'],
+                    ['title' => 'Keyword Density & Frequency Analyzer', 'description' => 'Identifies top keywords and their percentage occurrence with optional stop-words filtering.'],
+                    ['title' => '100% Client-Side Privacy', 'description' => 'Your text never leaves your browser. All statistical computations happen client-side in real time.'],
+                ],
+                'page_faqs' => [
+                    ['question' => 'How is reading time calculated?', 'answer' => 'Reading time is calculated at an average reading speed of 200–250 words per minute (WPM), the standard adult reading benchmark for digital content.'],
+                    ['question' => 'Does content word count impact SEO rankings?', 'answer' => 'While word count is not a direct algorithmic ranking factor, in-depth and comprehensive content (typically 1,500–2,500 words for competitive queries) tends to cover search intent more thoroughly and earn higher backlinks.'],
+                    ['question' => 'What is keyword density and why does it matter?', 'answer' => 'Keyword density is the percentage of times a keyword appears in your text relative to total words. Aim for a natural 1% to 2.5% keyword density to avoid search engine keyword stuffing penalties.'],
+                    ['question' => 'Is my text private when using this word counter?', 'answer' => 'Yes! The entire word counting and text analysis algorithm runs 100% locally in your web browser with no server transmission.'],
+                ],
+            ],
         ],
     ],
 ];
