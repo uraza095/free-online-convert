@@ -89,6 +89,7 @@ Route::post('/seo/heading-analyzer', [\App\Http\Controllers\Seo\HeadingAnalyzerC
 Route::post('/seo/page-speed-insights', [\App\Http\Controllers\Seo\PageSpeedInsightsController::class, 'analyze']);
 Route::post('/seo/open-graph-generator/fetch', [\App\Http\Controllers\Seo\OpenGraphGeneratorController::class, 'fetch']);
 Route::post('/seo/sitemap-generator/crawl', [\App\Http\Controllers\Seo\SitemapGeneratorController::class, 'crawl']);
+Route::post('/seo/meta-tag-extractor', [\App\Http\Controllers\Seo\MetaTagExtractorController::class, 'extract']);
 
 
 

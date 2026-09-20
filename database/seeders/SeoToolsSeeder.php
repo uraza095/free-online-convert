@@ -121,5 +121,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 9
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'meta-tag-extractor'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Meta Tag Extractor & Social Graph Inspector',
+                'description' => 'Extract, audit, and preview HTML meta tags, Open Graph properties, Twitter cards, robots directives, and canonical links from any live URL or raw HTML.',
+                'is_active' => true,
+                'sort_order' => 10
+            ]
+        );
     }
 }

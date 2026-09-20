@@ -1018,6 +1018,49 @@ Route::get('/sitemap-generator', function () use ($platforms) {
 });
 
 
+Route::get('/meta-tag-extractor', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'meta-tag-extractor',
+        'label' => 'Meta Tag Extractor & Social Graph Inspector',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'meta-tag-extractor')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Extract, audit, and preview HTML meta tags, Open Graph properties, Twitter cards, robots directives, and canonical links from any live URL or raw HTML.',
+            'is_active' => true,
+            'sort_order' => 10,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.meta-tag-extractor', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {
