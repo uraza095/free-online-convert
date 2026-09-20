@@ -1885,6 +1885,8 @@ Route::get('/{toolSlug}', function (string $toolSlug) use ($platforms, $removedT
         'health-fitness' => 'health-and-fitness-calculators',
         'health' => 'health-and-fitness-calculators',
         'fitness' => 'health-and-fitness-calculators',
+        'seo-tools' => 'seo',
+        'search-engine-optimization' => 'seo',
     ];
     $targetCategory = $categoryAliases[$toolSlug] ?? $toolSlug;
     if (in_array($targetCategory, $validCategoryKeys, true)) {
@@ -1970,6 +1972,8 @@ Route::get('/{category}/{toolSlug}', function (string $category, string $toolSlu
     $categoryAliases = [
         'finance' => 'calculator',
         'color' => 'colors',
+        'seo-tools' => 'seo',
+        'search-engine-optimization' => 'seo',
     ];
     $normalizedCategory = $categoryAliases[$category] ?? $category;
 

@@ -1038,6 +1038,12 @@ return [
             ['slug' => 'waist-to-hip-ratio-calculator', 'label' => 'Waist-to-Hip Ratio Calculator'],
         ],
     ],
+    [
+        'key' => 'seo',
+        'label' => 'SEO Tools',
+        'description' => 'Comprehensive SEO analysis, optimization, meta tags, and auditing tools to grow your search visibility and rankings.',
+        'tools' => [],
+    ],
 ];
 
 
