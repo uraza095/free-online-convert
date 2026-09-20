@@ -631,6 +631,49 @@ Route::get('/storage/{path}', function (string $path) {
 })->where('path', '.*');
 
 
+Route::get('/serp-preview', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'serp-preview',
+        'label' => 'SERP Preview & Google Snippet Simulator',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'serp-preview')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Preview how your webpage appears in Google search results on desktop and mobile. Real-time character and pixel-width counter for title tags and meta descriptions.',
+            'is_active' => true,
+            'sort_order' => 0,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.serp-preview', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

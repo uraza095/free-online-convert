@@ -42,4 +42,14 @@ return [
         'image_model' => env('OPENAI_IMAGE_MODEL', 'gpt-image-1'),
     ],
 
+    'google' => [
+        'pagespeed_key' => env('GOOGLE_PAGESPEED_API_KEY'),
+        'crux_key' => env('CRUX_API_KEY'),
+        'search_console_key' => env('GOOGLE_SEARCH_CONSOLE_API_KEY'),
+        'analytics_key' => env('GOOGLE_ANALYTICS_API_KEY'),
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect_uri' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
 ];

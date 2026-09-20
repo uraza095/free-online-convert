@@ -30,4 +30,6 @@ vendor.zip
 *.zip
 .claude/
 .openclaude/
+.freebuff/
+tools_audit_report.json
 scratch/

@@ -1042,7 +1042,31 @@ return [
         'key' => 'seo',
         'label' => 'SEO Tools',
         'description' => 'Comprehensive SEO analysis, optimization, meta tags, and auditing tools to grow your search visibility and rankings.',
-        'tools' => [],
+        'tools' => [
+            [
+                'slug' => 'serp-preview',
+                'label' => 'SERP Preview & Google Snippet Simulator',
+                'description' => 'Preview how your webpage appears in Google search results on desktop and mobile. Real-time character and pixel-width counter for title tags and meta descriptions.',
+                'page_how_heading' => 'How to Use Google SERP Snippet Simulator',
+                'page_how_steps' => [
+                    ['title' => 'Enter Your Page URL', 'description' => 'Type or paste the canonical URL of your page to see how your breadcrumbs and website domain will display.'],
+                    ['title' => 'Input Title Tag & Meta Description', 'description' => 'Draft your title and description while checking real-time pixel width gauges and character count meters.'],
+                    ['title' => 'Toggle Desktop & Mobile Views', 'description' => 'Switch between desktop and mobile SERP previews to verify your snippet avoids truncation across all devices.'],
+                ],
+                'page_features_heading' => 'SERP Preview Features',
+                'page_features' => [
+                    ['title' => 'Real-Time Pixel Width Measurement', 'description' => 'Measures exact typographical pixel bounding boxes (600px desktop / 540px mobile for titles, 960px for descriptions) using HTML5 Canvas API.'],
+                    ['title' => 'Desktop & Mobile Live Simulation', 'description' => 'Renders authentic Google search snippets for both desktop browsers and mobile devices with accurate font styling.'],
+                    ['title' => 'Instant Length Quality Indicators', 'description' => 'Visual color-coded badges and progress bars flag whether your titles and descriptions are Empty, Too Short, Optimal, or Truncated.'],
+                    ['title' => '100% Client-Side & Private', 'description' => 'All preview calculations happen instantly inside your browser without sending your draft copy to external servers.'],
+                ],
+                'page_faqs' => [
+                    ['question' => 'What is the ideal title tag length for Google?', 'answer' => 'Google displays up to ~600 pixels on desktop and ~540 pixels on mobile, which usually translates to 50–60 characters. Keeping your title in this range prevents it from being truncated with ellipses.'],
+                    ['question' => 'How long should a meta description be?', 'answer' => 'A meta description should typically be between 140 and 160 characters (up to ~960 pixels on desktop). On mobile devices, Google may truncate descriptions at around 120 characters (~750px).'],
+                    ['question' => 'Why does Google sometimes rewrite title tags?', 'answer' => 'Google uses automated algorithms to match snippets to user queries. If a title is keyword-stuffed, repetitive, or missing, Google may replace it with your H1 or on-page content.'],
+                ],
+            ],
+        ],
     ],
 ];
 
