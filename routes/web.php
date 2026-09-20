@@ -975,6 +975,49 @@ Route::get('/open-graph-generator', function () use ($platforms) {
 });
 
 
+Route::get('/sitemap-generator', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'sitemap-generator',
+        'label' => 'XML Sitemap Generator',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'sitemap-generator')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Build valid XML sitemaps compliant with Google Search Console from live website crawls or custom URL lists with priority, change frequency, and last-modified dates.',
+            'is_active' => true,
+            'sort_order' => 9,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.sitemap-generator', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

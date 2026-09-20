@@ -110,5 +110,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 8
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'sitemap-generator'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'XML Sitemap Generator',
+                'description' => 'Build valid XML sitemaps compliant with Google Search Console from live website crawls or custom URL lists with priority, change frequency, and last-modified dates.',
+                'is_active' => true,
+                'sort_order' => 9
+            ]
+        );
     }
 }
