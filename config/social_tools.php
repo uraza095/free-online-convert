@@ -1066,6 +1066,30 @@ return [
                     ['question' => 'Why does Google sometimes rewrite title tags?', 'answer' => 'Google uses automated algorithms to match snippets to user queries. If a title is keyword-stuffed, repetitive, or missing, Google may replace it with your H1 or on-page content.'],
                 ],
             ],
+            [
+                'slug' => 'schema-generator',
+                'label' => 'Schema.org JSON-LD Generator',
+                'description' => 'Generate valid Google-compliant JSON-LD structured data markup for FAQ, Article, Product, LocalBusiness, Organization, Breadcrumbs, Recipe, HowTo, and Person schemas with live preview and instant 1-click copy.',
+                'page_how_heading' => 'How to Generate JSON-LD Schema Markup',
+                'page_how_steps' => [
+                    ['title' => 'Select Your Schema Type', 'description' => 'Choose from FAQ, Article, Product, Local Business, Organization, Breadcrumb, HowTo, Recipe, or Person schemas.'],
+                    ['title' => 'Fill Out Required Properties', 'description' => 'Complete the interactive form fields. The tool instantly validates inputs and structures them into Google-compliant JSON-LD format.'],
+                    ['title' => 'Copy & Embed on Your Site', 'description' => 'Copy the generated <script> code with one click and paste it into the <head> or <body> section of your webpage.'],
+                ],
+                'page_features_heading' => 'Schema Generator Key Features',
+                'page_features' => [
+                    ['title' => '10+ Structured Data Types', 'description' => 'Comprehensive coverage of top Google Rich Result schema types including FAQPage, Article, Product, LocalBusiness, BreadcrumbList, and more.'],
+                    ['title' => 'Live Real-Time Syntax Sync', 'description' => 'Instant reactive JSON-LD preview with clean formatting, automatic omission of empty fields, and strict Schema.org standards.'],
+                    ['title' => '1-Click Copy & Direct Google Test', 'description' => 'Export formatted script tags or raw JSON, and instantly test your code in Google Rich Results Test or Schema.org Validator.'],
+                    ['title' => '100% Client-Side & Free', 'description' => 'All structured data generation happens entirely in your browser with zero data storage and unlimited usage.'],
+                ],
+                'page_faqs' => [
+                    ['question' => 'What is JSON-LD and why does Google recommend it?', 'answer' => 'JSON-LD (JavaScript Object Notation for Linked Data) is an open web standard that encodes structured metadata in a clean <script type="application/ld+json"> tag. Google recommends JSON-LD because it is easy to maintain and does not alter visible HTML layout.'],
+                    ['question' => 'Does structured data guarantee Google Rich Snippets?', 'answer' => 'Adding valid schema markup makes your page eligible for Rich Results (like FAQ dropdowns, review stars, and price badges), but Google algorithms dynamically decide when to show them based on search relevance and quality.'],
+                    ['question' => 'Where should I place the generated JSON-LD code on my page?', 'answer' => 'You can place the <script type="application/ld+json"> snippet anywhere in your HTML document—either within the <head> or before the closing </body> tag. Google reads it in both locations.'],
+                    ['question' => 'Can I use multiple schema types on a single page?', 'answer' => 'Yes! You can add multiple separate <script type="application/ld+json"> tags on the same page (for example, Article schema plus an FAQPage schema), or combine them inside an @graph array.'],
+                ],
+            ],
         ],
     ],
 ];

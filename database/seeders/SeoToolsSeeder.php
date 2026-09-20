@@ -33,5 +33,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 1
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'schema-generator'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Schema.org JSON-LD Generator',
+                'description' => 'Generate valid Google-compliant JSON-LD structured data for FAQ, Article, Product, LocalBusiness, Breadcrumbs, HowTo, and Recipe schemas.',
+                'is_active' => true,
+                'sort_order' => 2
+            ]
+        );
     }
 }

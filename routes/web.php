@@ -674,6 +674,49 @@ Route::get('/serp-preview', function () use ($platforms) {
 });
 
 
+Route::get('/schema-generator', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'schema-generator',
+        'label' => 'Schema.org JSON-LD Generator',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'schema-generator')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Generate valid Google-compliant JSON-LD structured data for FAQ, Article, Product, LocalBusiness, Breadcrumbs, HowTo, and Recipe schemas.',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.schema-generator', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {
