@@ -932,6 +932,49 @@ Route::get('/page-speed-insights', function () use ($platforms) {
 });
 
 
+Route::get('/open-graph-generator', function () use ($platforms) {
+    $platform = null;
+    foreach ($platforms as $p) {
+        if (($p['key'] ?? null) === 'seo') {
+            $platform = $p;
+            break;
+        }
+    }
+
+    $tool = [
+        'slug' => 'open-graph-generator',
+        'label' => 'Open Graph & Social Card Generator',
+    ];
+
+    $toolModel = null;
+    if (Schema::hasTable('tools')) {
+        $toolModel = Tool::query()->where('slug', 'open-graph-generator')->first();
+    }
+    if (! $toolModel) {
+        $toolModel = new Tool([
+            'slug' => $tool['slug'],
+            'label' => $tool['label'],
+            'description' => 'Generate and preview Open Graph and Twitter Card meta tags for Facebook, LinkedIn, Twitter/X, and Discord with live real-time previews.',
+            'is_active' => true,
+            'sort_order' => 8,
+        ]);
+    }
+
+    $sections = View::make('tools.seo.open-graph-generator', [
+        'platforms' => $platforms,
+        'platform' => $platform,
+        'tool' => $tool,
+        'toolRecord' => $toolModel,
+    ])->renderSections();
+
+    return view('tool-preview', [
+        'platforms' => $platforms,
+        'tool' => $toolModel,
+        'toolUiHtml' => $sections['content'] ?? null,
+    ]);
+});
+
+
 Route::get('/acceleration-converter', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

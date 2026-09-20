@@ -99,5 +99,16 @@ class SeoToolsSeeder extends Seeder
                 'sort_order' => 7
             ]
         );
+
+        Tool::updateOrCreate(
+            ['slug' => 'open-graph-generator'],
+            [
+                'platform_id' => $seo->id,
+                'label' => 'Open Graph & Social Card Generator',
+                'description' => 'Generate and preview Open Graph and Twitter Card meta tags for Facebook, LinkedIn, Twitter/X, and Discord with live real-time previews.',
+                'is_active' => true,
+                'sort_order' => 8
+            ]
+        );
     }
 }
