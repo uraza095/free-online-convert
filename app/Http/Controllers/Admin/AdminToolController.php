@@ -469,6 +469,9 @@ class AdminToolController extends Controller
             'page_related_slugs' => null,
         ]);
 
+        \Illuminate\Support\Facades\Cache::forget('global_platforms_data');
+        \Illuminate\Support\Facades\Cache::forget('nav_platforms_data');
+
         return redirect()
             ->route('admin.tools.edit', $tool)
             ->with('status', 'Tool updated.');
@@ -485,27 +488,17 @@ class AdminToolController extends Controller
             return;
         }
 
-        $keysToEnsure = [
-            'calculator',
-            'construction',
-            'construction-engineering',
-            'generator',
-            'images',
-            'youtube',
-            'pdf',
-            'png',
-            'converter',
-            'colors',
-            'tiktok',
-            'instagram',
-            'twitter',
-            'security-privacy',
-            'health-and-fitness-calculators',
+        $removedPlatformKeys = [
+            'discord',
+            'linkedin',
+            'reddit',
+            'snapchat',
+            'twitch',
         ];
 
         foreach ($platforms as $configuredPlatform) {
             $platformKey = (string) ($configuredPlatform['key'] ?? '');
-            if ($platformKey === '' || ! in_array($platformKey, $keysToEnsure, true)) {
+            if ($platformKey === '' || in_array($platformKey, $removedPlatformKeys, true)) {
                 continue;
             }
 
@@ -537,13 +530,11 @@ class AdminToolController extends Controller
                     [
                         'platform_id' => $platform->id,
                         'label' => $label,
-                        'description' => null,
+                        'description' => (string) ($configuredTool['description'] ?? ''),
                         'is_active' => true,
-                        'sort_order' => $order,
+                        'sort_order' => $order++,
                     ],
                 );
-
-                $order += 1;
             }
         }
     }

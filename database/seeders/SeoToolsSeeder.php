@@ -16,10 +16,9 @@ class SeoToolsSeeder extends Seeder
         $seo = Platform::updateOrCreate(
             ['key' => 'seo'],
             [
-                'name' => 'SEO Tools',
-                'icon' => 'fas fa-search',
-                'is_active' => true,
-                'sort_order' => 10
+                'label' => 'SEO Tools',
+                'description' => 'Comprehensive SEO analysis, optimization, meta tags, and auditing tools to grow your search visibility and rankings.',
+                'sort_order' => 10,
             ]
         );
 

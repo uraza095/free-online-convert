@@ -17,6 +17,7 @@
         'twitter' => 'Twitter (X) Bio, Tweet & Growth Tools - Free Online',
         'security-privacy' => 'Security & Privacy Tools - Fast Free Online Utilities',
         'health-and-fitness-calculators' => 'Health & Fitness Calculators - Free Online Tools Suite',
+        'seo' => 'SEO Tools & Search Engine Optimization Utilities - Free Online Convert',
     ];
 
     if ($rawCatSeoTitle !== '' && strcasecmp($rawCatSeoTitle, $catH1) !== 0 && mb_strlen($rawCatSeoTitle) >= 50 && mb_strlen($rawCatSeoTitle) <= 60) {
@@ -42,6 +43,7 @@
         'twitter' => 'Grow your Twitter (X) audience with free tweet generators, catchy bio creators, thread builders, and profile tools with instant browser generation.',
         'security-privacy' => 'Fast, secure, and private browser-based security and privacy utilities. Generate strong passwords, hashes, and protect your digital privacy for free.',
         'health-and-fitness-calculators' => 'Calculate BMI, body fat, calories, macros, TDEE, and fitness targets with fast, accurate, and free online health and fitness calculators in your browser.',
+        'seo' => 'Comprehensive free online SEO tools: SERP simulators, Schema generators, robots.txt creators, XML sitemaps, heading analyzers, and meta tag inspectors.',
     ];
 
     $rawDesc = !empty($platform['seo_description']) ? trim($platform['seo_description']) : (!empty($platform['description']) ? trim($platform['description']) : '');
