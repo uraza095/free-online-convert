@@ -114,10 +114,35 @@
           $platformKey = $platform['key'] ?? '';
           $platformLabel = $platform['label'] ?? 'Tools';
           $platformDesc = $platform['description'] ?? 'Discover our collection of high-performance online tools.';
+
+          $categoryH2Map = [
+              'converter' => 'Free Online File, Document & Unit Converter Tools',
+              'calculator' => 'Online Math, Financial, Scientific & Everyday Calculators',
+              'construction' => 'Construction, Materials & Structural Engineering Calculators',
+              'construction-engineering' => 'Construction, Materials & Structural Engineering Calculators',
+              'health-and-fitness-calculators' => 'Health, Body Fitness, BMI & Calorie Calculator Tools',
+              'seo' => 'Search Engine Optimization (SEO) & Webmaster Utilities',
+              'colors' => 'Color Palette, Hex Code & CSS Gradient Generator Tools',
+              'generator' => 'Creative AI Text, Prompt & Content Generator Tools',
+              'tiktok' => 'TikTok Creator Growth, Bio, Script & Hashtag Tools',
+              'instagram' => 'Instagram Engagement, Caption & Hashtag Generator Tools',
+              'youtube' => 'YouTube Video SEO, Channel Tags & Script Generator Tools',
+              'twitter' => 'Twitter (X) Thread, Bio & Tweet Generator Tools',
+              'pdf' => 'Online PDF Converter, Merger & Document Editor Tools',
+              'png' => 'Online Image Converter, Resizer & Compressor Tools',
+              'security-privacy' => 'Online Security, Password & Digital Privacy Utilities',
+              'images' => 'AI Image Style Prompts & Generative Art Creator Tools',
+          ];
+
+          $categoryH2 = $categoryH2Map[$platformKey] ?? (
+              str_contains(strtolower($platformLabel), 'tools')
+                  ? "Free Online {$platformLabel} & Digital Utilities"
+                  : "Free Online {$platformLabel} Tools & Utilities"
+          );
       @endphp
       
       <div class="home-tool-section" data-section-key="{{ $platformKey }}">
-        <h2>{{ $platformLabel }} {{ str_ends_with(strtolower($platformLabel), 'tools') ? '' : 'Tools' }}</h2>
+        <h2>{{ $categoryH2 }}</h2>
         <p class="desc">{{ $platformDesc }}</p>
         
         <div class="home-tool-grid">

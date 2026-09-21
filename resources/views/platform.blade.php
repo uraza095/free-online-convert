@@ -591,7 +591,7 @@
             <div class="cat-trust-icon" style="background: #eff6ff; color: #2563eb;">
                 <i class="fas fa-lock"></i>
             </div>
-            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">100% Private &amp; Safe</h4>
+            <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">100% Private &amp; Safe</h3>
             <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Browser sandbox architecture with zero cloud storage or file tracking.</p>
         </div>
 
@@ -599,7 +599,7 @@
             <div class="cat-trust-icon" style="background: #fffbeb; color: #f59e0b;">
                 <i class="fas fa-star"></i>
             </div>
-            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">4.9 / 5 User Reviews</h4>
+            <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">4.9 / 5 User Reviews</h3>
             <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Trusted by thousands of professionals, students, and engineers worldwide.</p>
         </div>
 
@@ -607,7 +607,7 @@
             <div class="cat-trust-icon" style="background: #ecfdf5; color: #10b981;">
                 <i class="fas fa-shield-check"></i>
             </div>
-            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Certified Accuracy</h4>
+            <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Certified Accuracy</h3>
             <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Algorithms verified against SI unit conventions and IEEE 754 standards.</p>
         </div>
 
@@ -615,7 +615,7 @@
             <div class="cat-trust-icon" style="background: #f1f5f9; color: #0f172a;">
                 <i class="fas fa-certificate"></i>
             </div>
-            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">100% Free Forever</h4>
+            <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">100% Free Forever</h3>
             <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Unlimited usage without paywalls, sign-ups, or watermarks.</p>
         </div>
     </div>
