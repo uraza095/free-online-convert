@@ -18,6 +18,7 @@ class BlogController extends Controller
             'reddit',
             'snapchat',
             'twitch',
+            'images',
         ];
 
         return Platform::query()

@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'platform_id',
-    'image_style_category_id',
     'slug',
     'label',
     'description',
@@ -47,10 +46,6 @@ class Tool extends Model
         return $this->belongsTo(Platform::class);
     }
 
-    public function imageStyleCategory(): BelongsTo
-    {
-        return $this->belongsTo(ImageStyleCategory::class);
-    }
 
     protected function casts(): array
     {

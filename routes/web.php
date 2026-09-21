@@ -17,7 +17,6 @@ use App\Http\Controllers\Generator\RandomAddressController;
 use App\Http\Controllers\Generator\RandomAnimeCharacterController;
 use App\Http\Controllers\Generator\RandomAnimeCharacterImageController;
 use App\Http\Controllers\Generator\RandomCarImageController;
-use App\Http\Controllers\Images\ImageStyleGeneratorController;
 use App\Http\Controllers\Instagram\InstagramCaptionGeneratorController;
 use App\Http\Controllers\Instagram\InstagramHashtagGeneratorController;
 use App\Http\Controllers\Instagram\InstagramPostGeneratorController;
@@ -118,6 +117,7 @@ $removedPlatformKeys = [
     'reddit',
     'snapchat',
     'twitch',
+    'images',
 ];
 
 $platforms = array_values(array_filter($platforms, function ($p) use ($removedPlatformKeys) {
@@ -517,83 +517,8 @@ Route::get('/social-media-tools', function () use ($platforms) {
     return view('index', ['platforms' => $platforms]);
 });
 
-$renderImageStyleLibrary = function (string $pageHeading, string $pageTitle) use ($platforms) {
-    $platform = null;
-    foreach ($platforms as $p) {
-        if (($p['key'] ?? null) === 'images') {
-            $platform = $p;
-            break;
-        }
-    }
-
-    if (! $platform) {
-        abort(404);
-    }
-
-    $imageTools = [];
-    $toolRecordsBySlug = [];
-
-    try {
-        if (Schema::hasTable('tools')) {
-            $toolColumns = ['slug', 'label', 'description', 'page_intro'];
-            if (Schema::hasColumn('tools', 'feature_image_path')) {
-                $toolColumns[] = 'feature_image_path';
-            }
-
-            $toolRecordsBySlug = Tool::query()
-                ->whereIn('slug', array_values(array_filter(array_map(
-                    fn ($tool) => (string) ($tool['slug'] ?? ''),
-                    is_array($platform['tools'] ?? null) ? $platform['tools'] : [],
-                ))))
-                ->get($toolColumns)
-                ->keyBy('slug');
-        }
-    } catch (Throwable) {
-        $toolRecordsBySlug = [];
-    }
-
-    foreach (($platform['tools'] ?? []) as $toolItem) {
-        $slug = (string) ($toolItem['slug'] ?? '');
-        if ($slug === '') {
-            continue;
-        }
-
-        $toolRecord = $toolRecordsBySlug[$slug] ?? null;
-        $imageTools[] = [
-            'slug' => $slug,
-            'label' => (string) ($toolRecord->label ?? ($toolItem['label'] ?? 'Untitled Tool')),
-            'description' => trim((string) ($toolRecord->description ?? $toolRecord->page_intro ?? 'Upload your image and transform it into this visual style with AI.')),
-            'feature_image_url' => $toolRecord?->feature_image_path ? asset('public/' . $toolRecord->feature_image_path) : null,
-        ];
-    }
-
-    $pId = $platform['id'] ?? null;
-    if (!$pId && Schema::hasTable('platforms')) {
-        $pId = Platform::query()->where('key', 'images')->value('id');
-    }
-    if ($pId) {
-        \App\Services\ViewTrackerService::record('platform', $pId, Platform::query()->where('id', $pId));
-    }
-
-    return view('platform-images', [
-        'platforms' => $platforms,
-        'platform' => $platform,
-        'imageTools' => $imageTools,
-        'pageTitle' => $pageTitle,
-        'pageHeading' => $pageHeading,
-    ]);
-};
-
-Route::get('/{platformKey}-ai-tools', function (string $platformKey) use ($renderImageStyleLibrary, $renderPlatformPage) {
-    if ($platformKey === 'images') {
-        return $renderImageStyleLibrary('AI Image Style Prompts & Visual Presets - Free Online Convert', 'Explore AI Image Style Prompts - Free Online Convert');
-    }
-
+Route::get('/{platformKey}-ai-tools', function (string $platformKey) use ($renderPlatformPage) {
     return $renderPlatformPage($platformKey);
-});
-
-Route::get('/image-style-prompt', function () use ($renderImageStyleLibrary) {
-    return $renderImageStyleLibrary('AI Image Style Prompts & Visual Presets - Free Online Convert', 'Explore AI Image Style Prompts - Free Online Convert');
 });
 
 // Direct Storage File Serving (ensures audio, images, and public uploads are always streamable & downloadable)
@@ -1833,10 +1758,6 @@ Route::get('/{platformKey}-tools', function (string $platformKey) use ($platform
         return $renderPlatformPage('calculator');
     }
 
-    if ($platformKey === 'images') {
-        return $renderImageStyleLibrary('AI Image Style Prompts & Visual Presets - Free Online Convert', 'Explore AI Image Style Prompts - Free Online Convert');
-    }
-
     return $renderPlatformPage($platformKey);
 });
 
@@ -2000,8 +1921,6 @@ $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($plat
             if (View::exists($altName)) {
                 $viewName = $altName;
             }
-        } elseif (($platform['key'] ?? null) === 'images') {
-            $viewName = 'tools.images.style-tool';
         } else {
             $viewName = null;
         }
@@ -2009,7 +1928,7 @@ $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($plat
 
     $toolModel = null;
     if (Schema::hasTable('tools')) {
-        $toolModel = Tool::query()->with(['platform', 'imageStyleCategory'])->where('slug', $toolSlug)->first();
+        $toolModel = Tool::query()->with(['platform'])->where('slug', $toolSlug)->first();
     }
 
     if (! $toolModel) {
@@ -2176,66 +2095,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('sitemap/urls', [AdminSitemapController::class, 'getSitemapUrls'])
         ->middleware(['auth', 'admin'])
         ->name('sitemap.urls');
-
-    Route::get('image-styles-generator', function () {
-        return redirect()->route('admin.image-styles.index', [], 301);
-    })->middleware(['auth', 'admin']);
-
-    Route::get('image-styles-generator/create', function () {
-        return redirect()->route('admin.image-styles.create', [], 301);
-    })->middleware(['auth', 'admin']);
-
-    Route::get('image-styles-generator/{tool}/edit', function (Tool $tool) {
-        return redirect()->route('admin.image-styles.edit', $tool, 301);
-    })->middleware(['auth', 'admin']);
-
-    Route::get('image-style-prompts', [AdminToolController::class, 'imageStylesIndex'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-styles.index');
-
-    Route::get('image-style-categories', [AdminToolController::class, 'imageStyleCategoriesIndex'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-style-categories.index');
-
-    Route::get('image-style-categories/create', [AdminToolController::class, 'imageStyleCategoriesCreate'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-style-categories.create');
-
-    Route::post('image-style-categories', [AdminToolController::class, 'imageStyleCategoriesStore'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-style-categories.store');
-
-    Route::get('image-style-categories/{imageStyleCategory}/edit', [AdminToolController::class, 'imageStyleCategoriesEdit'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-style-categories.edit');
-
-    Route::put('image-style-categories/{imageStyleCategory}', [AdminToolController::class, 'imageStyleCategoriesUpdate'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-style-categories.update');
-
-    Route::delete('image-style-categories/{imageStyleCategory}', [AdminToolController::class, 'imageStyleCategoriesDestroy'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-style-categories.destroy');
-
-    Route::get('image-style-prompts/create', [AdminToolController::class, 'imageStylesCreate'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-styles.create');
-
-    Route::post('image-style-prompts', [AdminToolController::class, 'imageStylesStore'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-styles.store');
-
-    Route::get('image-style-prompts/{tool}/edit', [AdminToolController::class, 'imageStylesEdit'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-styles.edit');
-
-    Route::put('image-style-prompts/{tool}', [AdminToolController::class, 'imageStylesUpdate'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-styles.update');
-
-    Route::delete('image-style-prompts/{tool}', [AdminToolController::class, 'imageStylesDestroy'])
-        ->middleware(['auth', 'admin'])
-        ->name('image-styles.destroy');
 
     Route::post('blogs/generate', [\App\Http\Controllers\Admin\AdminBlogController::class, 'generateBlog'])
         ->middleware(['auth', 'admin'])

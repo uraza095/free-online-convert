@@ -11,7 +11,6 @@ use App\Http\Controllers\Generator\RandomAnimeCharacterImageController;
 use App\Http\Controllers\Generator\RandomCarImageController;
 use App\Http\Controllers\Generator\AiTextToSpeechGeneratorController;
 use App\Http\Controllers\Api\ToolController;
-use App\Http\Controllers\Images\ImageStyleGeneratorController;
 use App\Http\Controllers\Instagram\InstagramCaptionGeneratorController;
 use App\Http\Controllers\Instagram\InstagramHashtagGeneratorController;
 use App\Http\Controllers\Instagram\InstagramPostGeneratorController;
@@ -83,8 +82,6 @@ Route::post('/generator/random-anime-character-image', [RandomAnimeCharacterImag
 Route::post('/generator/random-car-image', [RandomCarImageController::class, 'generate']);
 Route::post('/generator/ai-text-to-speech-generator', [AiTextToSpeechGeneratorController::class, 'generate']);
 Route::get('/tools', [ToolController::class, 'index']);
-Route::get('/image-style-prompts', [ImageStyleGeneratorController::class, 'index']);
-Route::post('/images/style-generate', [ImageStyleGeneratorController::class, 'generate']);
 Route::post('/seo/heading-analyzer', [\App\Http\Controllers\Seo\HeadingAnalyzerController::class, 'analyze']);
 Route::post('/seo/page-speed-insights', [\App\Http\Controllers\Seo\PageSpeedInsightsController::class, 'analyze']);
 Route::post('/seo/open-graph-generator/fetch', [\App\Http\Controllers\Seo\OpenGraphGeneratorController::class, 'fetch']);

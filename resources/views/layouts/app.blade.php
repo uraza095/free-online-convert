@@ -216,8 +216,6 @@
                                 'instagram' => 'fa-instagram fab',
                                 'youtube' => 'fa-youtube fab',
                                 'twitter' => 'fa-x-twitter fab',
-                                'images' => 'fa-image',
-                                'image-style-prompt' => 'fa-image',
                                 'text' => 'fa-align-left',
                                 'seo' => 'fa-chart-line',
                                 'security-privacy' => 'fa-shield-halved',
@@ -231,7 +229,7 @@
                                     $pKey = $p['key'] ?? '';
                                     $pLabel = $p['label'] ?? ucfirst($pKey);
                                     $pIcon = $categoryIcons[$pKey] ?? 'fa-cube';
-                                    $pUrl = ($pKey === 'images') ? '/image-style-prompt' : ('/' . $pKey);
+                                    $pUrl = '/' . $pKey;
                                     $isFab = str_contains($pIcon, 'fab');
                                     $isActive = request()->is(ltrim($pUrl, '/')) || request()->is(ltrim($pUrl, '/') . '/*');
                                 @endphp

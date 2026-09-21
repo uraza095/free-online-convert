@@ -306,7 +306,7 @@
               "@@type": "ListItem",
               "position": 2,
               "name": "{{ $platformName }}",
-              "item": "{{ $platformKey === 'images' ? url('/image-style-prompt') : url('/' . $platformKey) }}"
+              "item": "{{ url('/' . $platformKey) }}"
             },
             {
               "@@type": "ListItem",
@@ -346,7 +346,7 @@
     @php
         $title = $tool->page_title ?: $tool->label;
         $intro = $tool->page_intro ?: ($tool->description ?: 'Use this fast, client-side tool to get instant results with high precision.');
-        $useEmbeddedHero = in_array($tool->platform?->key, ['images', 'pdf', 'png'], true) && ! empty($toolUiHtml);
+        $useEmbeddedHero = in_array($tool->platform?->key, ['pdf', 'png'], true) && ! empty($toolUiHtml);
         
         $platformName = $tool->platform?->name ?: 'Conversion Utility';
         $platformKey = $tool->platform?->key ?: 'converter';
@@ -394,7 +394,7 @@
                 <span>Home</span>
             </a>
             <span>/</span>
-            <a href="{{ $platformKey === 'images' ? '/image-style-prompt' : '/' . $platformKey }}" style="text-transform: capitalize;">
+            <a href="{{ '/' . $platformKey }}" style="text-transform: capitalize;">
                 {{ $platformName }}
             </a>
             <span>/</span>
@@ -575,7 +575,7 @@
                         </h2>
                         <p class="tp-sec-desc" style="margin: 0;">Explore other free online utilities in this category.</p>
                     </div>
-                    <a href="{{ $platformKey === 'images' ? '/image-style-prompt' : '/' . $platformKey }}" style="font-size: 12px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 6px 12px; border-radius: 8px; text-decoration: none;">
+                    <a href="{{ '/' . $platformKey }}" style="font-size: 12px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 6px 12px; border-radius: 8px; text-decoration: none;">
                         View All <i class="fas fa-arrow-right" style="font-size: 10px;"></i>
                     </a>
                 </div>

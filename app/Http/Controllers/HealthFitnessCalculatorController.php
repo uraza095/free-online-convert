@@ -38,7 +38,7 @@ class HealthFitnessCalculatorController extends Controller
         }
 
         $toolModel = Tool::query()
-            ->with(['platform', 'imageStyleCategory'])
+            ->with(['platform'])
             ->where('slug', $slug)
             ->first();
 

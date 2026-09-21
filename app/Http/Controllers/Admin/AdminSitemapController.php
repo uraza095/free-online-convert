@@ -134,6 +134,7 @@ class AdminSitemapController extends Controller
             'reddit',
             'snapchat',
             'twitch',
+            'images',
         ];
 
         $platformKeys = [];
@@ -165,7 +166,7 @@ class AdminSitemapController extends Controller
                 continue;
             }
 
-            $categoryPath = $key === 'images' ? '/image-style-prompt' : '/'.$key;
+            $categoryPath = '/'.$key;
 
             $toolSlugs = [];
             if (Schema::hasTable('tools') && Schema::hasTable('platforms')) {

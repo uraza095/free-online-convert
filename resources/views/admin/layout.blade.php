@@ -65,18 +65,6 @@
                                 <span>Tools Categories</span>
                             </a>
                         </li>
-                        <li class="{{ request()->routeIs('admin.image-styles.*') ? 'active active-menu' : '' }}">
-                            <a href="{{ route('admin.image-styles.index') }}" class="iq-waves-effect">
-                                <i class="las la-image iq-arrow-left"></i>
-                                <span>Image Style Prompts</span>
-                            </a>
-                        </li>
-                        <li class="{{ request()->routeIs('admin.image-style-categories.*') ? 'active active-menu' : '' }}">
-                            <a href="{{ route('admin.image-style-categories.index') }}" class="iq-waves-effect">
-                                <i class="las la-layer-group iq-arrow-left"></i>
-                                <span>Image Style Categories</span>
-                            </a>
-                        </li>
                         <li class="{{ request()->routeIs('admin.sitemap.*') ? 'active active-menu' : '' }}">
                             <a href="{{ route('admin.sitemap.index') }}" class="iq-waves-effect">
                                 <i class="las la-sitemap iq-arrow-left"></i>

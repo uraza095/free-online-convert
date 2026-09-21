@@ -706,13 +706,6 @@ return [
         ],
     ],
     [
-        'key' => 'images',
-        'label' => 'Image Style Prompt',
-        'description' => 'AI-powered image style prompt tools for creative visuals, portraits, and design ideas.',
-        'tools' => [
-        ],
-    ],
-    [
         'key' => 'pdf',
         'label' => 'PDF',
         'description' => 'Fast and secure tools to merge, split, compress, and convert PDF files.',

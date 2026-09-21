@@ -33,7 +33,6 @@ class ToolContentHelper
                 ];
 
             case 'png':
-            case 'images':
                 return [
                     ['Raster Engine', 'HTML5 Canvas 2D / WebGL client-side raster manipulation engine'],
                     ['Input File Support', 'PNG (8-bit, 24-bit, 32-bit RGBA with full alpha channel transparency)'],

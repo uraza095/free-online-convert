@@ -53,7 +53,7 @@ class ToolPreviewController extends Controller
 
         $tool = \Illuminate\Support\Facades\Cache::remember('tool_preview_' . $lookupSlug, 3600, function () use ($lookupSlug) {
             return Tool::query()
-                ->with(['platform', 'imageStyleCategory'])
+                ->with(['platform'])
                 ->where('slug', $lookupSlug)
                 ->firstOrFail();
         });
@@ -67,6 +67,7 @@ class ToolPreviewController extends Controller
             'reddit',
             'snapchat',
             'twitch',
+            'images',
         ];
         if ($tool->platform?->key && in_array($tool->platform->key, $removedPlatformKeys, true)) {
             abort(404);
@@ -83,9 +84,6 @@ class ToolPreviewController extends Controller
             if ($tool->platform->key === 'health-and-fitness-calculators') {
                 $candidateViews[] = 'tools.calculator.'.$tool->slug;
                 $candidateViews[] = 'tools.calculator.'.str_replace('-calculator', '', $tool->slug);
-            }
-            if ($tool->platform->key === 'images') {
-                $candidateViews[] = 'tools.images.style-tool';
             }
 
             $viewName = null;

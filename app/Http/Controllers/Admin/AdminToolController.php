@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ImageStyleCategory;
 use App\Models\Platform;
 use App\Models\Tool;
 use Illuminate\Contracts\View\View;
@@ -16,7 +15,6 @@ use Illuminate\Support\Str;
 
 class AdminToolController extends Controller
 {
-    private const IMAGE_PLATFORM_KEY = 'images';
 
     public function index(Request $request): View
     {
@@ -31,6 +29,7 @@ class AdminToolController extends Controller
             'reddit',
             'snapchat',
             'twitch',
+            'images',
         ];
 
         $removedToolSlugs = [
@@ -120,97 +119,6 @@ class AdminToolController extends Controller
         ]);
     }
 
-    public function imageStylesIndex(Request $request): View
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        $search = trim((string) $request->query('q', ''));
-        $platform = $this->getImagePlatform();
-
-        $toolsQuery = Tool::query()
-            ->with(['platform', 'imageStyleCategory'])
-            ->where('platform_id', $platform->id);
-
-        if ($search !== '') {
-            $toolsQuery->where(function ($query) use ($search) {
-                $query
-                    ->where('slug', 'like', '%'.$search.'%')
-                    ->orWhere('label', 'like', '%'.$search.'%')
-                    ->orWhere('description', 'like', '%'.$search.'%');
-            });
-        }
-
-        $tools = $toolsQuery
-            ->orderBy('sort_order')
-            ->orderBy('label')
-            ->paginate(20)
-            ->withQueryString();
-
-        return view('admin.image-styles.index', [
-            'tools' => $tools,
-            'search' => $search,
-        ]);
-    }
-
-    public function imageStyleCategoriesIndex(Request $request): View
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        $search = trim((string) $request->query('q', ''));
-
-        $categoriesQuery = ImageStyleCategory::query()->withCount('tools');
-
-        if ($search !== '') {
-            $categoriesQuery->where(function ($query) use ($search) {
-                $query
-                    ->where('tool_name', 'like', '%'.$search.'%')
-                    ->orWhere('tool_url', 'like', '%'.$search.'%');
-            });
-        }
-
-        $categories = $categoriesQuery
-            ->orderBy('tool_name')
-            ->paginate(20)
-            ->withQueryString();
-
-        return view('admin.image-style-categories.index', [
-            'categories' => $categories,
-            'search' => $search,
-        ]);
-    }
-
-    public function imageStyleCategoriesCreate(): View
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        return view('admin.image-style-categories.form', [
-            'category' => new ImageStyleCategory(),
-            'formAction' => route('admin.image-style-categories.store'),
-            'formMethod' => 'POST',
-            'pageTitle' => 'Add Image Style Category',
-            'pageHeading' => 'Add Image Style Category',
-            'submitLabel' => 'Create Category',
-        ]);
-    }
-
-    public function imageStylesCreate(): View
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        return view('admin.image-styles.form', [
-            'tool' => new Tool([
-                'is_active' => true,
-                'sort_order' => 0,
-            ]),
-            'imageStyleCategories' => $this->getImageStyleCategories(),
-            'formAction' => route('admin.image-styles.store'),
-            'formMethod' => 'POST',
-            'pageTitle' => 'Add Image Style Prompt',
-            'pageHeading' => 'Add Image Style Prompt',
-            'submitLabel' => 'Create Prompt',
-        ]);
-    }
-
     public function edit(Tool $tool): View
     {
         $this->ensureConfiguredPlatformsAndToolsExist();
@@ -221,6 +129,7 @@ class AdminToolController extends Controller
             'reddit',
             'snapchat',
             'twitch',
+            'images',
         ];
 
         $platforms = Platform::query()
@@ -233,193 +142,6 @@ class AdminToolController extends Controller
             'tool' => $tool->load('platform'),
             'platforms' => $platforms,
         ]);
-    }
-
-    public function imageStylesEdit(Tool $tool): View
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-        $this->ensureImageStyleTool($tool);
-
-        return view('admin.image-styles.form', [
-            'tool' => $tool->load(['platform', 'imageStyleCategory']),
-            'imageStyleCategories' => $this->getImageStyleCategories(),
-            'formAction' => route('admin.image-styles.update', $tool),
-            'formMethod' => 'PUT',
-            'pageTitle' => 'Edit Image Style Prompt',
-            'pageHeading' => 'Edit Image Style Prompt',
-            'submitLabel' => 'Save Changes',
-        ]);
-    }
-
-    public function imageStylesStore(Request $request): RedirectResponse
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        [$validated, $pageHowSteps, $pageFeatures, $pageFaqs] = $this->validateToolPayload($request, true, null, false, true, true);
-        $platform = $this->getImagePlatform();
-        $featureImagePath = $request->hasFile('feature_image') ? $this->storeFeatureImage($request) : null;
-
-        $tool = Tool::query()->create([
-            'platform_id' => $platform->id,
-            'image_style_category_id' => $validated['image_style_category_id'],
-            'slug' => $validated['slug'],
-            'label' => $validated['label'],
-            'description' => $validated['description'] ?? null,
-            'seo_title' => $validated['seo_title'] ?? null,
-            'seo_description' => $validated['seo_description'] ?? null,
-            'seo_keywords' => $validated['seo_keywords'] ?? null,
-            'seo_canonical_url' => $validated['seo_canonical_url'] ?? null,
-            'seo_robots' => $validated['seo_robots'] ?? null,
-            'og_title' => $validated['og_title'] ?? null,
-            'og_description' => $validated['og_description'] ?? null,
-            'og_image_url' => $validated['og_image_url'] ?? null,
-            'twitter_title' => $validated['twitter_title'] ?? null,
-            'twitter_description' => $validated['twitter_description'] ?? null,
-            'twitter_image_url' => $validated['twitter_image_url'] ?? null,
-            'is_active' => (bool) ($validated['is_active'] ?? false),
-            'sort_order' => (int) ($validated['sort_order'] ?? 0),
-            'feature_image_path' => $featureImagePath,
-            'image_prompt' => $validated['image_prompt'] ?? null,
-            'page_title' => $validated['page_title'] ?? null,
-            'page_intro' => $validated['page_intro'] ?? null,
-            'page_how_heading' => $validated['page_how_heading'] ?? null,
-            'page_how_steps' => $pageHowSteps === [] ? null : $pageHowSteps,
-            'page_features_heading' => $validated['page_features_heading'] ?? null,
-            'page_features' => $pageFeatures === [] ? null : $pageFeatures,
-            'page_faq_heading' => $validated['page_faq_heading'] ?? null,
-            'page_faqs' => $pageFaqs === [] ? null : $pageFaqs,
-            'page_related_heading' => null,
-            'page_related_slugs' => null,
-        ]);
-
-        return redirect()
-            ->route('admin.image-styles.edit', $tool)
-            ->with('status', 'Image style prompt created.');
-    }
-
-    public function imageStylesUpdate(Request $request, Tool $tool): RedirectResponse
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-        $this->ensureImageStyleTool($tool);
-
-        [$validated, $pageHowSteps, $pageFeatures, $pageFaqs] = $this->validateToolPayload($request, false, $tool, false, true, true);
-
-        $featureImagePath = $tool->feature_image_path;
-        if ((bool) ($validated['remove_feature_image'] ?? false)) {
-            $this->deleteFeatureImage($featureImagePath);
-            $featureImagePath = null;
-        }
-
-        if ($request->hasFile('feature_image')) {
-            $this->deleteFeatureImage($featureImagePath);
-            $featureImagePath = $this->storeFeatureImage($request);
-        }
-
-        $tool->update([
-            'image_style_category_id' => $validated['image_style_category_id'],
-            'label' => $validated['label'],
-            'slug' => $validated['slug'],
-            'description' => $validated['description'] ?? null,
-            'seo_title' => $validated['seo_title'] ?? null,
-            'seo_description' => $validated['seo_description'] ?? null,
-            'seo_keywords' => $validated['seo_keywords'] ?? null,
-            'seo_canonical_url' => $validated['seo_canonical_url'] ?? null,
-            'seo_robots' => $validated['seo_robots'] ?? null,
-            'og_title' => $validated['og_title'] ?? null,
-            'og_description' => $validated['og_description'] ?? null,
-            'og_image_url' => $validated['og_image_url'] ?? null,
-            'twitter_title' => $validated['twitter_title'] ?? null,
-            'twitter_description' => $validated['twitter_description'] ?? null,
-            'twitter_image_url' => $validated['twitter_image_url'] ?? null,
-            'is_active' => (bool) ($validated['is_active'] ?? false),
-            'sort_order' => (int) ($validated['sort_order'] ?? 0),
-            'feature_image_path' => $featureImagePath,
-            'image_prompt' => $validated['image_prompt'] ?? null,
-            'page_title' => $validated['page_title'] ?? null,
-            'page_intro' => $validated['page_intro'] ?? null,
-            'page_how_heading' => $validated['page_how_heading'] ?? null,
-            'page_how_steps' => $pageHowSteps === [] ? null : $pageHowSteps,
-            'page_features_heading' => $validated['page_features_heading'] ?? null,
-            'page_features' => $pageFeatures === [] ? null : $pageFeatures,
-            'page_faq_heading' => $validated['page_faq_heading'] ?? null,
-            'page_faqs' => $pageFaqs === [] ? null : $pageFaqs,
-            'page_related_heading' => null,
-            'page_related_slugs' => null,
-        ]);
-
-        return redirect()
-            ->route('admin.image-styles.edit', $tool)
-            ->with('status', 'Image style prompt updated.');
-    }
-
-    public function imageStylesDestroy(Tool $tool): RedirectResponse
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-        $this->ensureImageStyleTool($tool);
-
-        $this->deleteFeatureImage($tool->feature_image_path);
-        $tool->delete();
-
-        return redirect()
-            ->route('admin.image-styles.index')
-            ->with('status', 'Image style prompt deleted.');
-    }
-
-    public function imageStyleCategoriesStore(Request $request): RedirectResponse
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        $validated = $this->validateImageStyleCategoryPayload($request);
-
-        $category = ImageStyleCategory::query()->create($validated);
-
-        return redirect()
-            ->route('admin.image-style-categories.edit', $category)
-            ->with('status', 'Image style category created.');
-    }
-
-    public function imageStyleCategoriesEdit(ImageStyleCategory $imageStyleCategory): View
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        return view('admin.image-style-categories.form', [
-            'category' => $imageStyleCategory->loadCount('tools'),
-            'formAction' => route('admin.image-style-categories.update', $imageStyleCategory),
-            'formMethod' => 'PUT',
-            'pageTitle' => 'Edit Image Style Category',
-            'pageHeading' => 'Edit Image Style Category',
-            'submitLabel' => 'Save Changes',
-        ]);
-    }
-
-    public function imageStyleCategoriesUpdate(Request $request, ImageStyleCategory $imageStyleCategory): RedirectResponse
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        $validated = $this->validateImageStyleCategoryPayload($request);
-
-        $imageStyleCategory->update($validated);
-
-        return redirect()
-            ->route('admin.image-style-categories.edit', $imageStyleCategory)
-            ->with('status', 'Image style category updated.');
-    }
-
-    public function imageStyleCategoriesDestroy(ImageStyleCategory $imageStyleCategory): RedirectResponse
-    {
-        $this->ensureConfiguredPlatformsAndToolsExist();
-
-        if ($imageStyleCategory->tools()->exists()) {
-            return redirect()
-                ->route('admin.image-style-categories.index')
-                ->withErrors(['category' => 'This category is assigned to image style prompts. Reassign those prompts before deleting it.']);
-        }
-
-        $imageStyleCategory->delete();
-
-        return redirect()
-            ->route('admin.image-style-categories.index')
-            ->with('status', 'Image style category deleted.');
     }
 
     public function update(Request $request, Tool $tool): RedirectResponse
@@ -494,6 +216,7 @@ class AdminToolController extends Controller
             'reddit',
             'snapchat',
             'twitch',
+            'images',
         ];
 
         foreach ($platforms as $configuredPlatform) {
@@ -571,37 +294,12 @@ class AdminToolController extends Controller
         }
     }
 
-    private function getImagePlatform(): Platform
-    {
-        $platform = Platform::query()->where('key', self::IMAGE_PLATFORM_KEY)->first();
-        if (! $platform) {
-            abort(404);
-        }
-
-        return $platform;
-    }
-
-    private function ensureImageStyleTool(Tool $tool): void
-    {
-        if ($tool->platform?->key !== self::IMAGE_PLATFORM_KEY) {
-            abort(404);
-        }
-    }
-
-    private function getImageStyleCategories()
-    {
-        return ImageStyleCategory::query()
-            ->orderBy('tool_name')
-            ->get(['id', 'tool_name', 'tool_url']);
-    }
-
     private function validateToolPayload(
         Request $request,
         bool $isCreate,
         ?Tool $tool = null,
         bool $includePlatform = false,
         bool $includeSlug = true,
-        bool $includeImageStyleCategory = false,
     ): array
     {
         $rules = [
@@ -654,10 +352,6 @@ class AdminToolController extends Controller
             $rules = ['platform_id' => ['required', 'integer', 'exists:platforms,id']] + $rules;
         }
 
-        if ($includeImageStyleCategory) {
-            $rules = ['image_style_category_id' => ['required', 'integer', 'exists:image_style_categories,id']] + $rules;
-        }
-
         $validated = $request->validate($rules);
 
         $pageHowSteps = collect($validated['page_how_steps'] ?? [])
@@ -688,26 +382,6 @@ class AdminToolController extends Controller
             ->all();
 
         return [$validated, $pageHowSteps, $pageFeatures, $pageFaqs];
-    }
-
-    private function validateImageStyleCategoryPayload(Request $request): array
-    {
-        return $request->validate([
-            'tool_name' => ['required', 'string', 'max:255'],
-            'tool_url' => [
-                'required',
-                'string',
-                'max:2048',
-                function (string $attribute, mixed $value, \Closure $fail): void {
-                    $link = trim((string) $value);
-                    if (preg_match('/^(https?:\/\/|mailto:|tel:|\/)/i', $link) === 1) {
-                        return;
-                    }
-
-                    $fail('The '.$attribute.' must start with https://, http://, mailto:, tel:, or /.');
-                },
-            ],
-        ]);
     }
 
     public function generateSeo(Request $request): \Illuminate\Http\JsonResponse

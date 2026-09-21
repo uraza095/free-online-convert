@@ -65,15 +65,9 @@
                                             <code>/{{ $cat->key }}</code>
                                         </td>
                                         <td>
-                                            @if($cat->key === 'images')
-                                                <a href="{{ route('admin.image-styles.index') }}" class="badge badge-info font-size-12 px-2 py-1" title="View Image Style Prompts">
-                                                    {{ $cat->tools_count }} tools <i class="las la-external-link-alt ml-1"></i>
-                                                </a>
-                                            @else
-                                                <a href="{{ route('admin.tools.index', ['category' => $cat->id]) }}" class="badge badge-primary font-size-12 px-2 py-1" title="View all tools in {{ $cat->label }}">
-                                                    {{ $cat->tools_count }} tools <i class="las la-arrow-right ml-1"></i>
-                                                </a>
-                                            @endif
+                                            <a href="{{ route('admin.tools.index', ['category' => $cat->id]) }}" class="badge badge-primary font-size-12 px-2 py-1" title="View all tools in {{ $cat->label }}">
+                                                {{ $cat->tools_count }} tools <i class="las la-arrow-right ml-1"></i>
+                                            </a>
                                         </td>
                                         <td>
                                             <span class="badge badge-light font-size-13 px-2 py-1 border">

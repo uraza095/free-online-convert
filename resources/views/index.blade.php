@@ -131,7 +131,6 @@
               'pdf' => 'Online PDF Converter, Merger & Document Editor Tools',
               'png' => 'Online Image Converter, Resizer & Compressor Tools',
               'security-privacy' => 'Online Security, Password & Digital Privacy Utilities',
-              'images' => 'AI Image Style Prompts & Generative Art Creator Tools',
           ];
 
           $categoryH2 = $categoryH2Map[$platformKey] ?? (
@@ -150,7 +149,7 @@
               $displayLimit = 15;
               $displayedTools = array_slice($tools, 0, $displayLimit);
               $remainingCount = count($tools) - $displayLimit;
-              $categoryUrl = ($platformKey === 'images') ? '/image-style-prompt' : ('/' . $platformKey);
+              $categoryUrl = '/' . $platformKey;
           @endphp
           @foreach ($displayedTools as $tool)
             @php
