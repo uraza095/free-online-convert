@@ -235,15 +235,15 @@
       </p>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px;">
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;">
-          <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-microchip text-blue-600" style="margin-right: 6px;"></i> Hardware Accelerated</h4>
+          <h3 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-microchip text-blue-600" style="margin-right: 6px;"></i> Hardware Accelerated</h3>
           <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Calculations and image rendering utilize local GPU and multi-core CPU threads for lightning-fast performance.</p>
         </div>
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;">
-          <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-balance-scale text-emerald-600" style="margin-right: 6px;"></i> Calibrated Standards</h4>
+          <h3 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-balance-scale text-emerald-600" style="margin-right: 6px;"></i> Calibrated Standards</h3>
           <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Scientific calculations and financial formulas rigorously validated against NIST and IEEE guidelines.</p>
         </div>
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;">
-          <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-lock text-purple-600" style="margin-right: 6px;"></i> Zero File Logging</h4>
+          <h3 style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px 0;"><i class="fas fa-lock text-purple-600" style="margin-right: 6px;"></i> Zero File Logging</h3>
           <p style="font-size: 12.5px; color: #64748b; margin: 0; line-height: 1.5;">Files remain inside your browser sandbox. We never harvest, log, or commercialize your personal data.</p>
         </div>
       </div>
