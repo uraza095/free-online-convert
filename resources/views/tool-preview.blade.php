@@ -571,7 +571,7 @@
                     <div>
                         <h2 class="tp-sec-title" style="font-size: 18px;">
                             <i class="fas fa-cubes" style="color: #2563eb;"></i>
-                            <span>Related Tools in {{ $platformName }}</span>
+                            <span>Explore Related {{ $platformName }} &amp; Web Utilities</span>
                         </h2>
                         <p class="tp-sec-desc" style="margin: 0;">Explore other free online utilities in this category.</p>
                     </div>
