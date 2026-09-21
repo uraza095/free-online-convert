@@ -438,7 +438,7 @@
                             <span class="ccInputPrefix">$</span>
                             <input type="number" id="monthlyPayment" class="ccInput" value="350" min="25" step="10">
                         </div>
-                        <div class="ccSubLabel" id="minPaymentWarning">Must be greater than interest to pay down principal</div>
+                        <div class="ccSubLabel" id="minPaymentWarning" style="display: none;"></div>
                     </div>
 
                     <div class="ccField" id="fieldTargetMonths" style="display: none;">

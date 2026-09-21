@@ -757,8 +757,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check"></i>
                 </div>
-                <div class="successTitle">PDF Split Successfully!</div>
-                <div class="successMeta" id="splitMetaText">Split into 3 files</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="splitMetaText"></div>
                 <div class="downloadList" id="downloadList">
                     <!-- Dynamic download items -->
                 </div>

@@ -856,8 +856,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check"></i>
                 </div>
-                <div class="successTitle">Watermarked PDF Ready!</div>
-                <div class="successMeta" id="successMetaText">Your file has been watermarked successfully.</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="successMetaText"></div>
                 <div class="successActions">
                     <button type="button" class="downloadBtn" id="downloadBtn">
                         <i class="fas fa-download"></i> Download Watermarked PDF

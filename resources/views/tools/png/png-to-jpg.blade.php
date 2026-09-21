@@ -76,8 +76,8 @@
 
             <!-- Success / Results Panel -->
             <div id="successPanel" style="display: none; text-align: center;">
-                <div style="font-size: 18px; font-weight: 700; color: var(--tool-text-dark); margin-bottom: 4px;">Conversion Complete!</div>
-                <div id="successMeta" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Converted 0 files successfully</div>
+                <div id="successTitle" style="font-size: 18px; font-weight: 700; color: var(--tool-text-dark); margin-bottom: 4px;"></div>
+                <div id="successMeta" style="font-size: 13px; color: #64748b; margin-bottom: 20px;"></div>
 
                 <div id="resultsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; text-align: left;">
                     <!-- Converted images cards -->
@@ -376,6 +376,7 @@ document.addEventListener('DOMContentLoaded', function() {
         uploadPanel.style.display = 'none';
         queuePanel.style.display = 'none';
         successPanel.style.display = 'block';
+        const _st = document.getElementById('successTitle'); if (_st && !_st.textContent) { _st.textContent = 'Conversion Complete!'; }
 
         successMeta.textContent = `Successfully converted ${convertedFiles.length} file${convertedFiles.length > 1 ? 's' : ''}`;
         resultsGrid.innerHTML = '';

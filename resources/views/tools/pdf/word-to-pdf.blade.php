@@ -692,8 +692,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check"></i>
                 </div>
-                <div class="successTitle">PDF Document Ready!</div>
-                <div class="successMeta" id="successMetaText">Successfully converted your document.</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="successMetaText"></div>
                 <div class="successActions">
                     <button type="button" class="downloadBtn" id="downloadBtn">
                         <i class="fas fa-download"></i> Download PDF

@@ -1060,7 +1060,7 @@
 
 <div class="toastNotify" id="toastNotify">
     <i class="fas fa-check-circle" style="color: #10b981;"></i>
-    <span id="toastMsg">Meta tags copied to clipboard!</span>
+    <span id="toastMsg"></span>
 </div>
 
 <script>

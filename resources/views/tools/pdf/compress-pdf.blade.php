@@ -600,8 +600,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check"></i>
                 </div>
-                <div class="successTitle">PDF Compressed Successfully!</div>
-                <div class="successMeta" id="successMetaText">Your file has been optimized</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="successMetaText"></div>
 
                 <div class="compressionStats">
                     <div class="statCard">

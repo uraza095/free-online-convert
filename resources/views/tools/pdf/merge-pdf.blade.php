@@ -538,8 +538,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check"></i>
                 </div>
-                <div class="successTitle">PDFs Merged Successfully!</div>
-                <div class="successMeta" id="mergedMetaText">Merged 2 files</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="mergedMetaText"></div>
                 <div class="successActions">
                     <button type="button" class="downloadBtn" id="downloadBtn">
                         <i class="fas fa-download"></i> Download Merged PDF
@@ -775,6 +775,7 @@
                     uploadPanel.style.display = "none";
                     filesPanel.style.display = "none";
                     successPanel.style.display = "block";
+        const _st = document.getElementById('successTitle'); if (_st) { _st.textContent = 'PDFs Merged Successfully!'; }
                 }
             }
 

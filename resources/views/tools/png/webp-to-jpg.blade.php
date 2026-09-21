@@ -532,8 +532,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check-circle"></i>
                 </div>
-                <div class="successTitle">Conversion Complete!</div>
-                <div class="successMeta" id="successMeta">Converted 0 files successfully</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="successMeta"></div>
                 
                 <div class="resultsGrid" id="resultsGrid">
                     <!-- Converted outputs display here dynamically -->
@@ -787,6 +787,7 @@
                 uploadPanel.style.display = 'none';
                 queuePanel.style.display = 'none';
                 successPanel.style.display = 'block';
+        const _st = document.getElementById('successTitle'); if (_st && !_st.textContent) { _st.textContent = 'Conversion Complete!'; }
 
                 successMeta.textContent = `Converted ${convertedFiles.length} of ${fileQueue.length} ${fileQueue.length === 1 ? 'image' : 'images'} successfully.`;
                 resultsGrid.innerHTML = '';

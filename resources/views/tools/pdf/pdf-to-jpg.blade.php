@@ -848,8 +848,8 @@
                 <div class="successIcon">
                     <i class="fas fa-check"></i>
                 </div>
-                <div class="successTitle">Conversion Complete!</div>
-                <div class="successMeta" id="successMetaText">0 images created</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="successMetaText"></div>
                 <div class="imagesGrid" id="imagesGrid">
                     <!-- Dynamic image cards -->
                 </div>

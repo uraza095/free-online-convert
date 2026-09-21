@@ -700,8 +700,8 @@
                 <div class="successIcon">
                     <i class="fas fa-shield-halved"></i>
                 </div>
-                <div class="successTitle">PDF Protected Successfully!</div>
-                <div class="successMeta" id="successMetaText">Your file has been secured and encrypted locally.</div>
+                <div class="successTitle" id="successTitle"></div>
+                <div class="successMeta" id="successMetaText"></div>
 
                 <div class="statsGrid">
                     <div class="statCard">
