@@ -251,7 +251,16 @@
         <meta name="twitter:image" content="{{ $twitterImage }}">
     @endif
 
-    <!-- JSON-LD Structured Data for Tool (WebApplication, BreadcrumbList, FAQPage) -->
+    <!-- JSON-LD Structured Data for Tool (WebApplication, HowTo, FAQPage, BreadcrumbList) -->
+    @if (!empty($tool->schema_markup))
+        @if (str_contains($tool->schema_markup, '<script'))
+            {!! $tool->schema_markup !!}
+        @else
+            <script type="application/ld+json">
+            {!! $tool->schema_markup !!}
+            </script>
+        @endif
+    @else
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
@@ -338,6 +347,7 @@
       ]
     }
     </script>
+    @endif
 
     <link rel="stylesheet" href="{{ asset('css/tool-preview.css') }}?v=1.3">
 @endpush

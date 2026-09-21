@@ -295,6 +295,24 @@
 
             <div class="iq-card">
                 <div class="iq-card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap: 10px;">
+                        <h5 class="mb-0">Schema Markup (JSON-LD)</h5>
+                        <button type="button" id="btnGenerateSchema" class="btn btn-sm btn-outline-primary" onclick="generateToolSchemaAi()">
+                            <i class="las la-magic mr-1"></i> Generate Schema
+                        </button>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label for="schema_markup">Custom Schema.org JSON-LD</label>
+                        <textarea id="schema_markup" name="schema_markup" form="toolEditForm" class="form-control font-monospace" rows="10" placeholder='{"@context":"https://schema.org","@graph":[...]}' style="font-family: monospace; font-size: 12px; line-height: 1.4;">{{ old('schema_markup', $tool->schema_markup) }}</textarea>
+                        <small class="form-text text-muted mt-2">
+                            Rich Schema.org JSON-LD entities (<code>WebApplication</code>, <code>HowTo</code>, <code>FAQPage</code>, <code>BreadcrumbList</code>). Automatically rendered in <code>&lt;script type="application/ld+json"&gt;</code> on the frontend.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="iq-card">
+                <div class="iq-card-body">
                     <h5 class="mb-3">Preview</h5>
                     <a class="btn btn-outline-primary w-100 mb-3" target="_blank" href="{{ route('tool.preview', ['toolSlug' => $tool->slug]) }}">Open Preview Page</a>
                     <a class="btn btn-outline-secondary w-100" target="_blank" href="{{ url('/'.$tool->slug) }}">Open Tool Page</a>
@@ -781,6 +799,45 @@
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
                 alert('Connection error occurred while generating AI description.');
+            });
+        }
+
+        function generateToolSchemaAi() {
+            var btn = document.getElementById('btnGenerateSchema');
+            var originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="las la-spinner fa-spin mr-1"></i> Generating Schema...';
+
+            fetch('{{ route("admin.tools.generate-schema") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    tool_id: '{{ $tool->id }}'
+                })
+            })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                if (data.ok && data.schema) {
+                    var schemaInput = document.getElementById('schema_markup');
+                    if (schemaInput) {
+                        schemaInput.value = data.schema;
+                    }
+                    alert('Tool Schema.org JSON-LD (WebApplication, HowTo, FAQPage, BreadcrumbList) generated and populated successfully!');
+                } else {
+                    alert('Error: ' + (data.message || 'Failed to generate schema markup.'));
+                }
+            })
+            .catch(function (err) {
+                console.error('Schema Generation error:', err);
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                alert('Connection error occurred while generating schema.');
             });
         }
     </script>

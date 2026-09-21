@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'twitter_title',
     'twitter_description',
     'twitter_image_url',
+    'schema_markup',
     'sort_order',
     'views',
 ])]

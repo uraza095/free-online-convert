@@ -21,6 +21,7 @@ class AdminPlatformController extends Controller
         'reddit',
         'snapchat',
         'twitch',
+        'images',
     ];
 
     public function index(Request $request): View
@@ -98,6 +99,7 @@ class AdminPlatformController extends Controller
             'twitter_title' => ['nullable', 'string', 'max:255'],
             'twitter_description' => ['nullable', 'string', 'max:1000'],
             'twitter_image_url' => ['nullable', 'string', 'max:500'],
+            'schema_markup' => ['nullable', 'string'],
         ]);
 
         $category->update([
@@ -120,6 +122,7 @@ class AdminPlatformController extends Controller
             'twitter_title' => $validated['twitter_title'] ?? null,
             'twitter_description' => $validated['twitter_description'] ?? null,
             'twitter_image_url' => $validated['twitter_image_url'] ?? null,
+            'schema_markup' => $validated['schema_markup'] ?? null,
         ]);
 
         \Illuminate\Support\Facades\Cache::forget('global_platforms_data');
@@ -128,6 +131,52 @@ class AdminPlatformController extends Controller
         return redirect()
             ->route('admin.categories.edit', $category)
             ->with('status', 'Category updated successfully.');
+    }
+
+    public function generateSchema(Request $request, \App\Services\SchemaGeneratorService $schemaService): JsonResponse
+    {
+        $categoryId = $request->input('category_id');
+        if ($categoryId) {
+            $category = Platform::find($categoryId);
+            if (! $category) {
+                return response()->json(['ok' => false, 'message' => 'Category not found.'], 404);
+            }
+        } else {
+            $category = new Platform([
+                'label' => (string) $request->input('label', 'Sample Category'),
+                'key' => (string) $request->input('key', 'sample-category'),
+                'description' => (string) $request->input('description', ''),
+                'page_title' => (string) $request->input('page_title', ''),
+                'page_intro' => (string) $request->input('page_intro', ''),
+                'seo_title' => (string) $request->input('seo_title', ''),
+                'seo_description' => (string) $request->input('seo_description', ''),
+                'seo_canonical_url' => (string) $request->input('seo_canonical_url', ''),
+                'faq_content' => (string) $request->input('faq_content', ''),
+            ]);
+        }
+
+        $schema = $schemaService->generateCategorySchema($category);
+
+        if ($request->boolean('save') && isset($category->id)) {
+            $category->update(['schema_markup' => $schema]);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'schema' => $schema,
+        ]);
+    }
+
+    public function bulkGenerateSchema(Request $request, \App\Services\SchemaGeneratorService $schemaService): JsonResponse
+    {
+        $overwrite = $request->boolean('overwrite', true);
+        $count = $schemaService->generateAllCategoriesSchema($overwrite);
+
+        return response()->json([
+            'ok' => true,
+            'message' => "Schema markup generated and saved for {$count} categories successfully.",
+            'count' => $count,
+        ]);
     }
 
     public function generateSeo(Request $request): JsonResponse

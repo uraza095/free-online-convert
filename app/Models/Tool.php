@@ -38,6 +38,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'twitter_title',
     'twitter_description',
     'twitter_image_url',
+    'schema_markup',
 ])]
 class Tool extends Model
 {

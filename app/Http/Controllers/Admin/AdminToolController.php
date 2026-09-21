@@ -174,6 +174,7 @@ class AdminToolController extends Controller
             'twitter_title' => $validated['twitter_title'] ?? null,
             'twitter_description' => $validated['twitter_description'] ?? null,
             'twitter_image_url' => $validated['twitter_image_url'] ?? null,
+            'schema_markup' => $validated['schema_markup'] ?? null,
             'is_active' => (bool) ($validated['is_active'] ?? false),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'feature_image_path' => $featureImagePath,
@@ -197,6 +198,55 @@ class AdminToolController extends Controller
         return redirect()
             ->route('admin.tools.edit', $tool)
             ->with('status', 'Tool updated.');
+    }
+
+    public function generateSchema(Request $request, \App\Services\SchemaGeneratorService $schemaService): \Illuminate\Http\JsonResponse
+    {
+        $toolId = $request->input('tool_id');
+        if ($toolId) {
+            $tool = Tool::query()->with('platform')->find($toolId);
+            if (! $tool) {
+                return response()->json(['ok' => false, 'message' => 'Tool not found.'], 404);
+            }
+        } else {
+            $platformId = (int) $request->input('platform_id');
+            $platform = Platform::find($platformId);
+            $tool = new Tool([
+                'label' => (string) $request->input('label', 'Sample Tool'),
+                'slug' => (string) $request->input('slug', 'sample-tool'),
+                'description' => (string) $request->input('description', ''),
+                'seo_title' => (string) $request->input('seo_title', ''),
+                'seo_description' => (string) $request->input('seo_description', ''),
+                'seo_canonical_url' => (string) $request->input('seo_canonical_url', ''),
+                'page_how_heading' => (string) $request->input('page_how_heading', ''),
+                'page_how_steps' => (array) $request->input('page_how_steps', []),
+                'page_faqs' => (array) $request->input('page_faqs', []),
+            ]);
+            $tool->setRelation('platform', $platform);
+        }
+
+        $schema = $schemaService->generateToolSchema($tool);
+
+        if ($request->boolean('save') && isset($tool->id)) {
+            $tool->update(['schema_markup' => $schema]);
+        }
+
+        return response()->json([
+            'ok' => true,
+            'schema' => $schema,
+        ]);
+    }
+
+    public function bulkGenerateSchema(Request $request, \App\Services\SchemaGeneratorService $schemaService): \Illuminate\Http\JsonResponse
+    {
+        $overwrite = $request->boolean('overwrite', true);
+        $count = $schemaService->generateAllToolsSchema($overwrite);
+
+        return response()->json([
+            'ok' => true,
+            'message' => "Schema markup generated and saved for {$count} tools successfully.",
+            'count' => $count,
+        ]);
     }
 
     private function ensureConfiguredPlatformsAndToolsExist(): void
@@ -316,6 +366,7 @@ class AdminToolController extends Controller
             'twitter_title' => ['nullable', 'string', 'max:255'],
             'twitter_description' => ['nullable', 'string', 'max:5000'],
             'twitter_image_url' => ['nullable', 'string', 'max:2048'],
+            'schema_markup' => ['nullable', 'string'],
             'is_active' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'feature_image' => ['nullable', 'image', 'max:5120'],

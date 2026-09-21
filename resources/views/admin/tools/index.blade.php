@@ -11,8 +11,8 @@
                             <button type="button" class="btn btn-success d-flex align-items-center mr-2 mb-1" id="btnGenerateAllSeo" onclick="startBulkSeoGeneration(false, false)">
                                 <i class="las la-magic mr-1" style="font-size: 18px;"></i> Generate SEO Content
                             </button>
-                            <button type="button" class="btn btn-info d-flex align-items-center mr-2 mb-1" id="btnGenerateToolsSchema" onclick="startBulkSeoGeneration(true, false)" style="color:#fff; background:#0ea5e9; border-color:#0284c7;">
-                                <i class="las la-project-diagram mr-1" style="font-size: 18px;"></i> Generate Tools Schema
+                            <button type="button" class="btn btn-info d-flex align-items-center mr-2 mb-1" id="btnGenerateToolsSchema" onclick="generateAllToolsSchemaBulk()" style="color:#fff; background:#0ea5e9; border-color:#0284c7;">
+                                <i class="las la-project-diagram mr-1" style="font-size: 18px;"></i> Generate Schema for All Tools
                             </button>
                             <button type="button" class="btn btn-warning d-flex align-items-center mr-2 mb-1 text-white" id="btnRewriteAllSeo" onclick="startBulkSeoGeneration(false, true)" style="background:#f59e0b; border-color:#d97706;" title="Force re-generate and rewrite SEO content for all tools">
                                 <i class="las la-sync-alt mr-1" style="font-size: 18px;"></i> Rewrite All SEO Content
@@ -587,6 +587,45 @@
         function cancelBulkIntroProcessing() {
             isIntroCancelled = true;
             document.getElementById('introProgressStatusText').innerText = 'Cancelling...';
+        }
+
+        async function generateAllToolsSchemaBulk() {
+            if (!confirm('This will generate and save Schema.org JSON-LD (WebApplication, HowTo, FAQPage, BreadcrumbList) for ALL tools in the database. Proceed?')) {
+                return;
+            }
+
+            const btn = document.getElementById('btnGenerateToolsSchema');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="las la-spinner fa-spin mr-1"></i> Generating Tools Schema...';
+
+            try {
+                const response = await fetch('{{ route("admin.tools.bulk-generate-schema") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ overwrite: true })
+                });
+
+                const data = await response.json();
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+
+                if (data.ok) {
+                    alert(data.message || 'Tools Schema generated and saved successfully!');
+                    window.location.reload();
+                } else {
+                    alert('Error: ' + (data.message || 'Failed to generate tools schema.'));
+                }
+            } catch (err) {
+                console.error('Bulk tools schema error:', err);
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                alert('Connection error occurred while generating tools schema.');
+            }
         }
     </script>
 @endsection

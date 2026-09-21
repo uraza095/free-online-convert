@@ -92,6 +92,7 @@ try {
                         'twitter_title' => $platform->twitter_title,
                         'twitter_description' => $platform->twitter_description,
                         'twitter_image_url' => $platform->twitter_image_url,
+                        'schema_markup' => $platform->schema_markup,
                         'tools' => $platform->tools
                             ->map(fn ($tool) => ['slug' => $tool->slug, 'label' => $tool->label])
                             ->values()
@@ -2056,6 +2057,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->middleware(['auth', 'admin'])
         ->name('tools.generate-article');
 
+    Route::post('tools/generate-schema', [AdminToolController::class, 'generateSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('tools.generate-schema');
+
+    Route::post('tools/bulk-generate-schema', [AdminToolController::class, 'bulkGenerateSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('tools.bulk-generate-schema');
+
     Route::get('categories', [AdminPlatformController::class, 'index'])
         ->middleware(['auth', 'admin'])
         ->name('categories.index');
@@ -2079,6 +2088,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('categories/generate-all-seo', [AdminPlatformController::class, 'generateAllSeo'])
         ->middleware(['auth', 'admin'])
         ->name('categories.generate-all-seo');
+
+    Route::post('categories/generate-schema', [AdminPlatformController::class, 'generateSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('categories.generate-schema');
+
+    Route::post('categories/bulk-generate-schema', [AdminPlatformController::class, 'bulkGenerateSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('categories.bulk-generate-schema');
 
     Route::get('sitemap', [AdminSitemapController::class, 'index'])
         ->middleware(['auth', 'admin'])

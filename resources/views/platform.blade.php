@@ -115,7 +115,16 @@
         <meta name="twitter:image" content="{{ $catTwitterImage }}">
     @endif
 
-    <!-- JSON-LD Structured Data for Category Hub (CollectionPage, ItemList, BreadcrumbList) -->
+    <!-- JSON-LD Structured Data for Category Hub (CollectionPage, ItemList, BreadcrumbList, FAQPage) -->
+    @if (!empty($platform['schema_markup']))
+        @if (str_contains($platform['schema_markup'], '<script'))
+            {!! $platform['schema_markup'] !!}
+        @else
+            <script type="application/ld+json">
+            {!! $platform['schema_markup'] !!}
+            </script>
+        @endif
+    @else
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
@@ -179,6 +188,7 @@
       ]
     }
     </script>
+    @endif
     <link rel="stylesheet" href="{{ asset('css/platform.css') }}?v=1.2">
 @endpush
 

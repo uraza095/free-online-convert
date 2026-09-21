@@ -198,6 +198,24 @@
 
             <div class="iq-card">
                 <div class="iq-card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap: 10px;">
+                        <h5 class="mb-0">Schema Markup (JSON-LD)</h5>
+                        <button type="button" id="btnGenerateCategorySchema" class="btn btn-sm btn-outline-primary" onclick="generateCategorySchemaAi()">
+                            <i class="las la-magic mr-1"></i> Generate Schema
+                        </button>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label for="schema_markup">Custom Schema.org JSON-LD</label>
+                        <textarea id="schema_markup" name="schema_markup" form="categoryEditForm" class="form-control font-monospace" rows="10" placeholder='{"@context":"https://schema.org","@graph":[...]}' style="font-family: monospace; font-size: 12px; line-height: 1.4;">{{ old('schema_markup', $category->schema_markup) }}</textarea>
+                        <small class="form-text text-muted mt-2">
+                            Rich Schema.org JSON-LD entities (<code>CollectionPage</code>, <code>ItemList</code>, <code>BreadcrumbList</code>, <code>FAQPage</code>). Automatically rendered in <code>&lt;script type="application/ld+json"&gt;</code> on the frontend.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="iq-card">
+                <div class="iq-card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h5 class="mb-0">Tools in Category</h5>
                         <span class="badge badge-primary font-size-12 px-2 py-1">{{ $category->tools->count() }} Tools</span>
@@ -449,6 +467,45 @@
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
                 alert('Connection error occurred while generating category guide.');
+            });
+        }
+
+        function generateCategorySchemaAi() {
+            var btn = document.getElementById('btnGenerateCategorySchema');
+            var originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="las la-spinner fa-spin mr-1"></i> Generating Schema...';
+
+            fetch('{{ route("admin.categories.generate-schema") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    category_id: '{{ $category->id }}'
+                })
+            })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                if (data.ok && data.schema) {
+                    var schemaInput = document.getElementById('schema_markup');
+                    if (schemaInput) {
+                        schemaInput.value = data.schema;
+                    }
+                    alert('Category Schema.org JSON-LD (CollectionPage, ItemList, BreadcrumbList, FAQPage) generated and populated successfully!');
+                } else {
+                    alert('Error: ' + (data.message || 'Failed to generate category schema.'));
+                }
+            })
+            .catch(function (err) {
+                console.error('Category Schema Generation error:', err);
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                alert('Connection error occurred while generating category schema.');
             });
         }
     </script>

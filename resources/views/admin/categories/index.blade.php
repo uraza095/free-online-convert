@@ -8,8 +8,11 @@
                     <div class="d-flex justify-content-between align-items-center flex-wrap">
                         <div class="d-flex align-items-center flex-wrap mb-3">
                             <h4 class="mb-0 mr-3">All Tool Categories</h4>
-                            <button type="button" class="btn btn-success d-flex align-items-center mb-1" id="btnGenerateAllCategorySeo" onclick="startBulkCategorySeoGeneration()">
+                            <button type="button" class="btn btn-success d-flex align-items-center mb-1 mr-2" id="btnGenerateAllCategorySeo" onclick="startBulkCategorySeoGeneration()">
                                 <i class="las la-magic mr-1" style="font-size: 18px;"></i> Generate SEO Content for All Categories
+                            </button>
+                            <button type="button" class="btn btn-info d-flex align-items-center mb-1 text-white" id="btnGenerateAllCategorySchema" onclick="generateAllCategoriesSchemaBulk()" style="background:#0ea5e9; border-color:#0284c7;">
+                                <i class="las la-project-diagram mr-1" style="font-size: 18px;"></i> Generate Schema for All Categories
                             </button>
                         </div>
                         <form method="GET" action="{{ route('admin.categories.index') }}" class="d-flex align-items-center mb-3">
@@ -321,6 +324,45 @@
         function cancelCatBulkProcessing() {
             catIsCancelled = true;
             document.getElementById('catProgressStatusText').innerText = 'Cancelling...';
+        }
+
+        async function generateAllCategoriesSchemaBulk() {
+            if (!confirm('This will generate and update Schema.org JSON-LD (CollectionPage, ItemList, Breadcrumbs, FAQPage) for ALL categories in the database. Proceed?')) {
+                return;
+            }
+
+            const btn = document.getElementById('btnGenerateAllCategorySchema');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="las la-spinner fa-spin mr-1"></i> Generating Category Schemas...';
+
+            try {
+                const response = await fetch('{{ route("admin.categories.bulk-generate-schema") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ overwrite: true })
+                });
+
+                const data = await response.json();
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+
+                if (data.ok) {
+                    alert(data.message || 'Category Schema generated successfully!');
+                    window.location.reload();
+                } else {
+                    alert('Error: ' + (data.message || 'Failed to generate category schemas.'));
+                }
+            } catch (err) {
+                console.error('Bulk category schema error:', err);
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                alert('Connection error occurred while generating category schemas.');
+            }
         }
     </script>
 @endsection
