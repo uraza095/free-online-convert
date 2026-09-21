@@ -64,31 +64,70 @@
 
     $popularTools = [];
     $relatedTools = [];
+    $usedSlugs = [];
     $totalTools = 0;
 
+    // Collect all available tools
+    $allAvailableTools = [];
     foreach ($platforms as $p) {
         $tools = $p['tools'] ?? [];
-        $pKey = $p['key'] ?? '';
         $totalTools += count($tools);
-
         foreach ($tools as $t) {
-            if (count($popularTools) < 10) {
-                $popularTools[] = [
-                    'slug' => $t['slug'],
-                    'label' => $t['label'],
-                    'url' => '/' . ltrim($t['slug'], '/')
+            $slug = (string)($t['slug'] ?? '');
+            if ($slug !== '') {
+                $allAvailableTools[] = [
+                    'slug' => $slug,
+                    'label' => (string)($t['label'] ?? ''),
+                    'url' => '/' . ltrim($slug, '/'),
+                    'platform_key' => (string)($p['key'] ?? ''),
                 ];
             }
         }
+    }
 
-        if (count($relatedTools) < 10 && count($tools) > 2) {
-            $slice = array_slice($tools, 2, 2);
-            foreach ($slice as $st) {
+    // 1. Populate Popular Tools (up to 10 tools)
+    foreach ($allAvailableTools as $toolItem) {
+        if (count($popularTools) >= 10) {
+            break;
+        }
+        $slug = $toolItem['slug'];
+        if (!isset($usedSlugs[$slug])) {
+            $popularTools[] = $toolItem;
+            $usedSlugs[$slug] = true;
+        }
+    }
+
+    // 2. Populate Related Tools (10 distinct tools across categories, completely excluding any in popular tools)
+    foreach ($platforms as $p) {
+        if (count($relatedTools) >= 10) {
+            break;
+        }
+        $tools = $p['tools'] ?? [];
+        foreach ($tools as $t) {
+            $slug = (string)($t['slug'] ?? '');
+            if ($slug !== '' && !isset($usedSlugs[$slug])) {
                 $relatedTools[] = [
-                    'slug' => $st['slug'],
-                    'label' => $st['label'],
-                    'url' => '/' . ltrim($st['slug'], '/')
+                    'slug' => $slug,
+                    'label' => (string)($t['label'] ?? ''),
+                    'url' => '/' . ltrim($slug, '/'),
+                    'platform_key' => (string)($p['key'] ?? ''),
                 ];
+                $usedSlugs[$slug] = true;
+                break; // Rotate category for diversity
+            }
+        }
+    }
+
+    // If less than 10, fill from remaining unused tools
+    if (count($relatedTools) < 10) {
+        foreach ($allAvailableTools as $toolItem) {
+            if (count($relatedTools) >= 10) {
+                break;
+            }
+            $slug = $toolItem['slug'];
+            if (!isset($usedSlugs[$slug])) {
+                $relatedTools[] = $toolItem;
+                $usedSlugs[$slug] = true;
             }
         }
     }
