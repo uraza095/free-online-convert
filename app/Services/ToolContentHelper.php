@@ -102,100 +102,98 @@ class ToolContentHelper
     }
 
     /**
-     * Generate dynamic contextual paragraphs explaining why and how to use this tool,
-     * uniquely tailored and varied so no two tools share duplicate sentences.
+     * Generate a comprehensive, high-quality SmallSEOTools-style fallback article
+     * for tools that do not yet have a custom AI description in the database.
      */
-    public static function getContextualGuide(Tool $tool): array
+    public static function getFullArticleHtml(Tool $tool): string
     {
+        if (!empty($tool->description) && strlen(trim(strip_tags($tool->description))) >= 80) {
+            return trim($tool->description);
+        }
+
+        $label = htmlspecialchars($tool->label);
+        $slug = htmlspecialchars($tool->slug);
         $categoryKey = $tool->platform?->key ?? 'tools';
-        $label = $tool->label;
+        $categoryLabel = htmlspecialchars($tool->platform?->label ?? 'Online Productivity');
         $hash = abs(crc32($tool->slug ?: $tool->label));
 
-        $intros = [
-            0 => "The <strong>{$label}</strong> delivers instantaneous, mathematically verified output tailored specifically for everyday digital workflows.",
-            1 => "Engineered for speed and precision, the <strong>{$label}</strong> converts complex calculations into a clean, zero-friction interactive interface.",
-            2 => "Whether you are standardizing project numbers or validating key variables, the <strong>{$label}</strong> ensures accurate, dependable results in seconds.",
-            3 => "The <strong>{$label}</strong> provides an efficient, browser-based solution designed to eliminate manual formula errors and streamline calculations.",
-        ];
+        $contextGuide = self::getContextualGuide($tool);
+        $techSpecs = self::getTechnicalSpecs($tool);
 
-        $middleNotes = [
-            'calculator' => [
-                0 => "By automating each computation step directly within your device's browser memory, this calculator provides immediate feedback as you adjust values.",
-                1 => "Input your values into the interactive fields above to view real-time calculations and comprehensive metric summaries without waiting.",
-                2 => "From household budgeting and personal milestones to academic coursework and financial planning, this calculator provides clean numerical clarity.",
-            ],
-            'converter' => [
-                0 => "Unit mismatches between metric and imperial conventions often cause costly conversion errors; this tool utilizes standardized international factors for strict accuracy.",
-                1 => "Easily switch measurement units, invert conversion directions with a single click, and consult the reference tables for standard increment lookups.",
-                2 => "Calibrated to standard SI ratios, this converter ensures your converted quantities remain mathematically sound across both metric and customary units.",
-            ],
-            'construction' => [
-                0 => "Precise supply calculations protect your budget from costly delays and over-purchasing; input your project dimensions to calculate materials accurately.",
-                1 => "Built-in allowance margins for jobsite breakage and cut waste ensure your material orders arrive ready to complete the job without surprise shortages.",
-                2 => "Plan contractor estimates and material drop-offs accurately with instant area, volume, and unit requirement breakdowns.",
-            ],
-            'health-and-fitness-calculators' => [
-                0 => "Evaluating core biometric indicators helps establish realistic benchmarks for lifestyle planning, workout programming, and personal wellness.",
-                1 => "Utilizing physiological formulas, this fitness utility translates your personal stats into clear, actionable physical metrics.",
-                2 => "Track adjustments over time to maintain consistency; always review intensive exercise or dietary regimens with qualified health advisors.",
-            ],
-            'youtube' => [
-                0 => "Optimizing your YouTube channel elements with targeted titles, scripts, and engagement metrics improves discoverability across search and recommended feeds.",
-                1 => "Streamline your creator workflow with instant generation and calculations calibrated for the latest YouTube algorithm and viewer habits.",
-                2 => "Capture viewer attention faster and analyze monetization benchmarks directly in your web browser.",
-            ],
-            'tiktok' => [
-                0 => "High engagement on TikTok relies on memorable hooks and fast trends; this utility helps creators format and optimize their profile content effortlessly.",
-                1 => "Quickly calculate earnings or generate creative assets that keep your TikTok audience engaged and coming back for more.",
-                2 => "Spend less time guessing numbers and more time producing viral TikTok videos with automated client-side calculations.",
-            ],
-            'instagram' => [
-                0 => "Consistent branding, high-CTR captions, and verified engagement rates give Instagram creators an edge in crowded explore feeds.",
-                1 => "Evaluate campaign pricing or format attractive profile text instantly with our browser-based creator toolkit.",
-                2 => "Plan sponsored collaborations and audience growth with clear, reliable metric projections.",
-            ],
-            'twitter' => [
-                0 => "Conveying ideas within character limits demands punchy phrasing and calculated timing; this tool helps streamline your posting schedule.",
-                1 => "Evaluate impression rates and creator revenue potentials without sharing your account credentials.",
-                2 => "Draft engaging tweets and calculate engagement benchmarks in seconds.",
-            ],
-            'png' => [
-                0 => "Client-side image processing protects confidential graphics by ensuring files never leave your computer's local memory.",
-                1 => "Optimize raster PNG assets for web performance and crisp resolution without sacrificing image fidelity.",
-                2 => "Analyze file headers, inspect transparency channels, and preview image attributes instantly.",
-            ],
-            'pdf' => [
-                0 => "Format and compress document assets quickly while preserving visual sharpness and text legibility across all PDF readers.",
-                1 => "Sensitive paperwork and contracts remain private because all PDF parsing runs strictly inside your local browser sandbox.",
-                2 => "Reduce document file sizes for seamless email attachments and digital submissions.",
-            ],
-            'colors' => [
-                0 => "Ensure design system consistency and WCAG accessibility standards across digital interfaces and graphic assets.",
-                1 => "Convert between RGB, HEX, and HSL palettes and generate harmonic color schemes effortlessly.",
-                2 => "Export clean CSS tokens and inspect contrast ratios for readable typography.",
-            ],
-        ];
+        $otherTools = Tool::query()
+            ->where('id', '!=', $tool->id)
+            ->where('is_active', true)
+            ->where('platform_id', $tool->platform_id)
+            ->limit(4)
+            ->get(['label', 'slug']);
 
-        $closings = [
-            0 => "Bookmark this page for immediate access whenever you need fast, dependable results on your mobile or desktop device.",
-            1 => "All results are produced in real-time with zero server storage, ensuring 100% data privacy and instant performance.",
-            2 => "Copy your calculated values with a single click and paste them directly into your spreadsheets, notes, or project files.",
-            3 => "Free to use anytime without registration, software downloads, or calculation limits.",
-        ];
+        if ($otherTools->isEmpty()) {
+            $otherTools = Tool::query()
+                ->where('id', '!=', $tool->id)
+                ->where('is_active', true)
+                ->limit(4)
+                ->get(['label', 'slug']);
+        }
 
-        $midList = $middleNotes[$categoryKey] ?? [
-            "Running entirely within your browser sandbox, this utility executes computations with zero server latency.",
-            "Designed for ease of use across mobile, tablet, and desktop screens with full accessibility support.",
-        ];
+        $relatedLinksHtml = '';
+        if ($otherTools->isNotEmpty()) {
+            $linksList = [];
+            foreach ($otherTools as $ot) {
+                $otLabel = htmlspecialchars($ot->label);
+                $otSlug = htmlspecialchars($ot->slug);
+                $linksList[] = "<li><a href=\"/{$otSlug}\"><strong>{$otLabel}</strong></a>: Fast, browser-based online utility for complementary workflows.</li>";
+            }
+            $relatedLinksHtml = '<ul>' . implode('', $linksList) . '</ul>';
+        }
 
-        $introText = $intros[$hash % count($intros)];
-        $midText = $midList[$hash % count($midList)];
-        $closeText = $closings[($hash + 1) % count($closings)];
+        $html = "
+        <p>The <a href=\"/{$slug}\"><strong>{$label}</strong></a> is a powerful, 100% free web-based utility designed to streamline your digital workflow without requiring any software installation or registration. Whether you are working on professional projects, academic assignments, or everyday tasks, this tool delivers instantaneous, mathematically verified results directly in your web browser.</p>
 
-        return [
-            'heading' => "How to Use {$label} & Overview",
-            'body1' => "{$introText} {$midText}",
-            'body2' => $closeText,
-        ];
+        <h2>An Easy Way to Use Our Online {$label}</h2>
+        <p>{$contextGuide['body1']}</p>
+        <p>Using the tool is straightforward and intuitive: enter or upload your data into the interactive interface above, configure any preferred parameters or format options, and receive immediate output in real time. All processing takes place within your local device memory (V8 sandbox), ensuring zero server latency and maximum data security.</p>
+
+        <h2>Why Choose Our {$label}?</h2>
+        <p>Unlike traditional desktop software that requires heavy downloads, user accounts, and periodic license renewals, our <strong>{$label}</strong> operates entirely online with zero friction:</p>
+        <ul>
+            <li><strong>100% Free &amp; Unlimited:</strong> Access all features with no hidden paywalls, daily usage caps, or subscription requirements.</li>
+            <li><strong>Complete Data Privacy:</strong> Your files and inputs are processed strictly client-side in your browser and are never uploaded or stored on remote servers.</li>
+            <li><strong>Lightning-Fast Response:</strong> Real-time algorithms compute and display results in milliseconds with zero server round-trip delays.</li>
+            <li><strong>Cross-Device Compatibility:</strong> Works seamlessly across Windows, macOS, Linux, iOS, iPadOS, and Android web browsers.</li>
+        </ul>
+
+        <h2>Common Use Cases &amp; Practical Applications</h2>
+        <p>The <strong>{$label}</strong> is engineered to support a diverse range of practical applications:</p>
+        <ul>
+            <li><strong>Professionals &amp; Freelancers:</strong> Accelerate routine calculations, conversions, and document formatting with reliable accuracy.</li>
+            <li><strong>Students &amp; Educators:</strong> Verify manual formula computations and cross-check problem sets with clear numerical precision.</li>
+            <li><strong>Content Creators &amp; Webmasters:</strong> Optimize media, text formats, and online metadata for improved performance and user engagement.</li>
+        </ul>
+
+        <h2>Technical Specifications &amp; Standards</h2>
+        <p>{$contextGuide['body2']}</p>
+        <div style=\"overflow-x: auto; margin: 16px 0 24px;\">
+            <table style=\"width: 100%; border-collapse: collapse; font-size: 13.5px;\">
+                <tbody>";
+
+        foreach ($techSpecs as $spec) {
+            $specKey = htmlspecialchars($spec[0]);
+            $specVal = htmlspecialchars($spec[1]);
+            $html .= "<tr style=\"border-bottom: 1px solid #e2e8f0;\"><td style=\"padding: 10px 12px; font-weight: 600; color: #0f172a; width: 35%;\">{$specKey}</td><td style=\"padding: 10px 12px; color: #475569;\">{$specVal}</td></tr>";
+        }
+
+        $html .= "
+                </tbody>
+            </table>
+        </div>";
+
+        if (!empty($relatedLinksHtml)) {
+            $html .= "
+            <h2>Explore Related {$categoryLabel} Tools</h2>
+            <p>Check out these complementary online utilities available on Free Online Convert:</p>
+            {$relatedLinksHtml}";
+        }
+
+        return trim($html);
     }
 }

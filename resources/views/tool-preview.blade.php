@@ -351,22 +351,6 @@
         $platformName = $tool->platform?->name ?: 'Conversion Utility';
         $platformKey = $tool->platform?->key ?: 'converter';
 
-        $howHeading = $tool->page_how_heading ?: 'How to Use '.$tool->label;
-        $steps = $tool->page_how_steps ?: [
-            ['title' => 'Input Your Data or Values', 'description' => 'Enter, upload, or paste your input values, numbers, codes, or file data into the interactive source fields above.'],
-            ['title' => 'Instant Real-Time Processing', 'description' => 'Conversions, mathematical calculations, and transformations are executed live in your browser memory with sub-millisecond latency.'],
-            ['title' => 'Review & Verify Results', 'description' => 'Inspect the calculated outputs, breakdown tables, or visual previews to ensure complete accuracy according to your requirements.'],
-            ['title' => '1-Click Copy & Export', 'description' => 'Copy formatted results, code snippets, or download processed files directly to your device without any watermarks or restrictions.'],
-        ];
-
-        $featuresHeading = $tool->page_features_heading ?: 'Why Use Our Online '.$tool->label;
-        $features = $tool->page_features ?: [
-            ['title' => '100% Free Forever', 'description' => 'No registration, subscriptions, premium paywalls, or hidden usage limits. Unlimited conversions anytime.', 'icon' => 'fa-bolt'],
-            ['title' => 'Client-Side Privacy', 'description' => 'Your data never leaves your device. All calculations occur locally in your browser with zero remote logging.', 'icon' => 'fa-shield-halved'],
-            ['title' => 'Mathematical Precision', 'description' => 'Engineered against official standard algorithms, IEEE specifications, and precision floating-point formulas.', 'icon' => 'fa-crosshairs'],
-            ['title' => 'Multi-Device Ready', 'description' => 'Optimized for high-speed touch input on smartphones, tablets, laptops, and ultra-wide desktop monitors.', 'icon' => 'fa-mobile-screen'],
-        ];
-
         $faqHeading = $tool->page_faq_heading ?: 'Frequently Asked Questions';
         $faqs = $tool->page_faqs ?: [
             ['question' => 'Is this ' . $tool->label . ' completely free to use?', 'answer' => 'Yes, this tool is 100% free with unlimited usage. You do not need to register an account, install browser extensions, or provide credit card information.'],
@@ -514,91 +498,17 @@
             @endif
         </div>
 
-        <!-- Visual "How to Use" Step-by-Step Cards -->
-        <div style="margin-top: 10px;">
-            <h2 class="tp-sec-title">
-                <i class="fas fa-circle-play" style="color: #2563eb;"></i>
-                <span>{{ $howHeading }}</span>
-            </h2>
-            <p class="tp-sec-desc">Follow these simple steps to perform your calculation in seconds.</p>
-
-            <div class="tp-steps-grid">
-                @foreach ($steps as $i => $step)
-                    @if (!empty($step['title']) || !empty($step['description']))
-                        <div class="tp-step-card">
-                            <div style="display: flex; align-items: center; justify-content: space-between;">
-                                <div class="tp-step-num">{{ $i + 1 }}</div>
-                                <span style="font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Step 0{{ $i + 1 }}</span>
-                            </div>
-                            <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0;">{{ $step['title'] ?? '' }}</h3>
-                            <p style="font-size: 13px; color: #64748b; line-height: 1.55; margin: 0;">{{ $step['description'] ?? '' }}</p>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-        </div>
-
-        <!-- Key Features Section -->
-        <div style="margin-top: 18px;">
-            <h2 class="tp-sec-title">
-                <i class="fas fa-sparkles" style="color: #4f46e5;"></i>
-                <span>{{ $featuresHeading }}</span>
-            </h2>
-            <p class="tp-sec-desc">Designed with modern standards for accuracy, privacy, and speed.</p>
-
-            <div class="tp-features-grid">
-                @foreach ($features as $feat)
-                    @if (!empty($feat['title']) || !empty($feat['description']))
-                        <div class="tp-feature-card">
-                            <div style="width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; color: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 14px;">
-                                <i class="fas {{ $feat['icon'] ?? 'fa-check' }}"></i>
-                            </div>
-                            <h3 style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0;">{{ $feat['title'] ?? '' }}</h3>
-                            <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0;">{{ $feat['description'] ?? '' }}</p>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-        </div>
-
-        <!-- Comprehensive SEO Deep-Dive Content & Guide -->
-        <div style="margin-top: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 32px; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);">
-            <h2 class="tp-sec-title" style="margin-bottom: 14px;">
-                <i class="fas fa-book-open" style="color: #2563eb;"></i>
-                <span>Complete Guide &amp; Technical Overview</span>
-            </h2>
-            <div class="set-link-color tp-rich-content" style="color: #334155; font-size: 14px; line-height: 1.75;">
-                @php
-                    $contextGuide = \App\Services\ToolContentHelper::getContextualGuide($tool);
-                    $techSpecs = \App\Services\ToolContentHelper::getTechnicalSpecs($tool);
-                @endphp
-
-                @if (!empty($tool->description))
-                    <div style="margin-bottom: 24px;">
-                        {!! $tool->description !!}
-                    </div>
+        <!-- In-Depth Tool Article & Comprehensive Guide Section (SmallSEOTools Style) -->
+        <div class="tp-article-section" style="margin-top: 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px 36px; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03);">
+            <div class="set-link-color tp-rich-content tp-article-content" style="color: #334155; font-size: 15px; line-height: 1.8;">
+                @if (!empty($tool->description) && strlen(trim(strip_tags($tool->description))) >= 80)
+                    {!! $tool->description !!}
+                @else
+                    {!! \App\Services\ToolContentHelper::getFullArticleHtml($tool) !!}
                 @endif
 
-                <h3 style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 24px 0 10px;">{{ $contextGuide['heading'] }}</h3>
-                <p style="margin-bottom: 14px;">{!! $contextGuide['body1'] !!}</p>
-                <p style="margin-bottom: 20px;">{!! $contextGuide['body2'] !!}</p>
-
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 24px 0 10px;">Technical Architecture &amp; Operating Specifications</h3>
-                <div style="overflow-x: auto; margin: 16px 0 24px;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left;">
-                        <tbody>
-                            @foreach ($techSpecs as $spec)
-                                <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <td style="padding: 10px 12px; font-weight: 600; color: #0f172a; width: 32%;">{{ $spec[0] }}</td>
-                                    <td style="padding: 10px 12px; color: #475569;">{{ $spec[1] }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-
                 <!-- Author & Editorial Verification Byline (E-E-A-T) -->
-                <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+                <div class="tp-author-byline" style="margin-top: 36px; padding-top: 24px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
                     <div style="display: flex; align-items: center; gap: 14px;">
                         <div style="width: 46px; height: 46px; border-radius: 50%; background: #2563eb; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; font-family: 'Outfit', sans-serif; flex-shrink: 0; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);">
                             UR
@@ -626,8 +536,6 @@
                         </div>
                     </div>
                 </div>
-
-
             </div>
         </div>
 

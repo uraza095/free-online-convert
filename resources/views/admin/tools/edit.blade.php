@@ -79,16 +79,16 @@
 
                         <div class="form-group">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="description" class="mb-0">Description (Rich Article &amp; SEO Guide)</label>
-                                <button type="button" class="btn btn-sm btn-outline-success" id="btnGenerateDescription" onclick="generateDescriptionAi()">
-                                    <i class="las la-magic mr-1"></i> Generate AI Description (600+ Words)
+                                <label for="description" class="mb-0 font-weight-bold">In-Depth Tool Article &amp; Guide (SmallSEOTools Style)</label>
+                                <button type="button" class="btn btn-sm btn-outline-success font-weight-bold" id="btnGenerateDescription" onclick="generateDescriptionAi()">
+                                    <i class="las la-magic mr-1"></i> Generate AI In-Depth Article (800-1200+ Words)
                                 </button>
                             </div>
                             <input type="hidden" name="description" id="description" value="{{ old('description', $tool->description) }}">
-                            <div id="quillEditor" style="min-height: 280px; background: #ffffff; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;">
+                            <div id="quillEditor" style="min-height: 380px; background: #ffffff; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;">
                                 {!! old('description', $tool->description) !!}
                             </div>
-                            <small class="form-text text-muted">A comprehensive, SEO-friendly article (headings, paragraphs, keyword density, and internal links) explaining this tool.</small>
+                            <small class="form-text text-muted">Comprehensive, SmallSEOTools-style in-depth article (overview, step-by-step workflow, features &amp; privacy benefits, persona use cases, technical specs comparison, and internal links) rendered directly below the tool.</small>
                         </div>
 
                         <div class="form-row">
@@ -175,77 +175,6 @@
                             </div>
                             <textarea id="page_intro" name="page_intro" class="form-control" rows="4">{{ old('page_intro', $tool->page_intro) }}</textarea>
                         </div>
-
-                        <div class="form-group">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <label for="page_how_heading" class="mb-0">How It Works Heading</label>
-                                <button type="button" id="generateStepsBtn" class="btn btn-sm btn-primary">
-                                    <i class="las la-magic"></i> Generate Steps
-                                </button>
-                            </div>
-                            <input id="page_how_heading" name="page_how_heading" type="text" class="form-control" value="{{ old('page_how_heading', $tool->page_how_heading) }}">
-                        </div>
-
-                        @php($howSteps = old('page_how_steps', $tool->page_how_steps ?? []))
-                        @php($howSteps = is_array($howSteps) ? $howSteps : [])
-                        <div id="howSteps" data-next-index="{{ count($howSteps) }}">
-                            @foreach ($howSteps as $i => $step)
-                                <div class="border rounded p-3 mb-3 how-step" data-index="{{ $i }}">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <h6 class="mb-3">Step</h6>
-                                        <button type="button" class="btn btn-sm btn-outline-danger remove-how-step">Remove</button>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Title</label>
-                                                <input type="text" class="form-control" name="page_how_steps[{{ $i }}][title]" value="{{ $step['title'] ?? '' }}">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Description</label>
-                                                <textarea class="form-control" name="page_how_steps[{{ $i }}][description]" rows="3">{{ $step['description'] ?? '' }}</textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        <button type="button" class="btn btn-outline-primary mb-4" id="addHowStep">Add Step</button>
-
-                        <div class="form-group">
-                            <label for="page_features_heading">Features Heading</label>
-                            <input id="page_features_heading" name="page_features_heading" type="text" class="form-control" value="{{ old('page_features_heading', $tool->page_features_heading) }}">
-                        </div>
-
-                        @php($features = old('page_features', $tool->page_features ?? []))
-                        @php($features = is_array($features) ? $features : [])
-                        <div id="features" data-next-index="{{ count($features) }}">
-                            @foreach ($features as $i => $feature)
-                                <div class="border rounded p-3 mb-3 feature" data-index="{{ $i }}">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <h6 class="mb-3">Feature</h6>
-                                        <button type="button" class="btn btn-sm btn-outline-danger remove-feature">Remove</button>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Title</label>
-                                                <input type="text" class="form-control" name="page_features[{{ $i }}][title]" value="{{ $feature['title'] ?? '' }}">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Description</label>
-                                                <textarea class="form-control" name="page_features[{{ $i }}][description]" rows="3">{{ $feature['description'] ?? '' }}</textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        <button type="button" class="btn btn-outline-primary mb-4" id="addFeature">Add Feature</button>
 
                         <div class="form-group">
                             <div class="d-flex justify-content-between align-items-center mb-2">
@@ -474,8 +403,6 @@
                 });
             }
 
-            var howSteps = document.getElementById('howSteps');
-            var features = document.getElementById('features');
             var faqs = document.getElementById('faqs');
             var featureInput = document.getElementById('feature_image');
             var featureLabel = document.getElementById('featureImageLabel');
@@ -505,72 +432,6 @@
                     };
                     reader.readAsDataURL(file);
                 });
-            }
-
-            if (howSteps) {
-                wireRemove(howSteps, '.remove-how-step');
-                var addHowStep = document.getElementById('addHowStep');
-                if (addHowStep) {
-                    addHowStep.addEventListener('click', function () {
-                        var i = nextIndex(howSteps);
-                        var el = createElementFromHtml(
-                            '<div class="border rounded p-3 mb-3 how-step" data-index="' + i + '">' +
-                                '<div class="d-flex justify-content-between align-items-center">' +
-                                    '<h6 class="mb-3">Step</h6>' +
-                                    '<button type="button" class="btn btn-sm btn-outline-danger remove-how-step">Remove</button>' +
-                                '</div>' +
-                                '<div class="row">' +
-                                    '<div class="col-md-6">' +
-                                        '<div class="form-group">' +
-                                            '<label>Title</label>' +
-                                            '<input type="text" class="form-control" name="page_how_steps[' + i + '][title]" value="">' +
-                                        '</div>' +
-                                    '</div>' +
-                                    '<div class="col-md-6">' +
-                                        '<div class="form-group">' +
-                                            '<label>Description</label>' +
-                                            '<textarea class="form-control" name="page_how_steps[' + i + '][description]" rows="3"></textarea>' +
-                                        '</div>' +
-                                    '</div>' +
-                                '</div>' +
-                            '</div>',
-                        );
-                        howSteps.appendChild(el);
-                    });
-                }
-            }
-
-            if (features) {
-                wireRemove(features, '.remove-feature');
-                var addFeature = document.getElementById('addFeature');
-                if (addFeature) {
-                    addFeature.addEventListener('click', function () {
-                        var i = nextIndex(features);
-                        var el = createElementFromHtml(
-                            '<div class="border rounded p-3 mb-3 feature" data-index="' + i + '">' +
-                                '<div class="d-flex justify-content-between align-items-center">' +
-                                    '<h6 class="mb-3">Feature</h6>' +
-                                    '<button type="button" class="btn btn-sm btn-outline-danger remove-feature">Remove</button>' +
-                                '</div>' +
-                                '<div class="row">' +
-                                    '<div class="col-md-6">' +
-                                        '<div class="form-group">' +
-                                            '<label>Title</label>' +
-                                            '<input type="text" class="form-control" name="page_features[' + i + '][title]" value="">' +
-                                        '</div>' +
-                                    '</div>' +
-                                    '<div class="col-md-6">' +
-                                        '<div class="form-group">' +
-                                            '<label>Description</label>' +
-                                            '<textarea class="form-control" name="page_features[' + i + '][description]" rows="3"></textarea>' +
-                                        '</div>' +
-                                    '</div>' +
-                                '</div>' +
-                            '</div>',
-                        );
-                        features.appendChild(el);
-                    });
-                }
             }
 
             if (faqs) {
@@ -746,102 +607,6 @@
                 });
             }
 
-            var generateStepsBtn = document.getElementById('generateStepsBtn');
-            if (generateStepsBtn) {
-                generateStepsBtn.addEventListener('click', function () {
-                    var labelInput = document.getElementById('label');
-                    var descInput = document.getElementById('description');
-                    
-                    var label = labelInput ? labelInput.value.trim() : '';
-                    var description = descInput ? descInput.value.trim() : '';
-                    
-                    if (!label) {
-                        alert('Please fill in the Tool Label first before generating steps.');
-                        return;
-                    }
-                    
-                    var originalHtml = generateStepsBtn.innerHTML;
-                    generateStepsBtn.disabled = true;
-                    generateStepsBtn.innerHTML = '<i class="las la-spinner la-spin"></i> Generating...';
-                    
-                    var csrfToken = document.querySelector('input[name="_token"]');
-                    var tokenVal = csrfToken ? csrfToken.value : '';
-                    
-                    fetch('{{ route("admin.tools.generate-how-steps") }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': tokenVal,
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            label: label,
-                            description: description
-                        })
-                    })
-                    .then(function (res) {
-                        return res.json();
-                    })
-                    .then(function (data) {
-                        generateStepsBtn.disabled = false;
-                        generateStepsBtn.innerHTML = originalHtml;
-                        
-                        if (data.ok && data.steps) {
-                            // Clear existing steps
-                            howSteps.innerHTML = '';
-                            
-                            // Add new steps
-                            data.steps.forEach(function (step, index) {
-                                var el = createElementFromHtml(
-                                    '<div class="border rounded p-3 mb-3 how-step" data-index="' + index + '">' +
-                                        '<div class="d-flex justify-content-between align-items-center">' +
-                                            '<h6 class="mb-3">Step ' + (index + 1) + '</h6>' +
-                                            '<button type="button" class="btn btn-sm btn-outline-danger remove-how-step">Remove</button>' +
-                                        '</div>' +
-                                        '<div class="row">' +
-                                            '<div class="col-md-6">' +
-                                                '<div class="form-group">' +
-                                                    '<label>Title</label>' +
-                                                    '<input type="text" class="form-control" name="page_how_steps[' + index + '][title]" value="' + (step.title || '') + '">' +
-                                                '</div>' +
-                                            '</div>' +
-                                            '<div class="col-md-6">' +
-                                                '<div class="form-group">' +
-                                                    '<label>Description</label>' +
-                                                    '<textarea class="form-control" name="page_how_steps[' + index + '][description]" rows="3">' + (step.description || '') + '</textarea>' +
-                                                '</div>' +
-                                            '</div>' +
-                                        '</div>' +
-                                    '</div>'
-                                );
-                                howSteps.appendChild(el);
-                            });
-                            
-                            // Re-wire remove events
-                            wireRemove(howSteps, '.remove-how-step');
-                            howSteps.setAttribute('data-next-index', data.steps.length);
-                            
-                            // Pre-fill heading if empty
-                            var headingInput = document.getElementById('page_how_heading');
-                            if (headingInput && !headingInput.value.trim()) {
-                                headingInput.value = 'How to Use ' + label;
-                            }
-                            
-                            alert('3 How-It-Works steps successfully generated and pre-filled!');
-                        } else {
-                            var msg = data.message || 'Unknown error occurred.';
-                            alert('Error: ' + msg);
-                        }
-                    })
-                    .catch(function (err) {
-                        console.error('Steps generation error:', err);
-                        generateStepsBtn.disabled = false;
-                        generateStepsBtn.innerHTML = originalHtml;
-                        alert('A connection error occurred. Please verify your internet and server status.');
-                    });
-                });
-            }
-
             var generateFaqsBtn = document.getElementById('generateFaqsBtn');
             if (generateFaqsBtn) {
                 generateFaqsBtn.addEventListener('click', function () {
@@ -982,7 +747,7 @@
             var btn = document.getElementById('btnGenerateDescription');
             var originalHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<i class="las la-spinner fa-spin mr-1"></i> Generating (600+ words)...';
+            btn.innerHTML = '<i class="las la-spinner fa-spin mr-1"></i> Generating (800-1200+ words)...';
 
             fetch('{{ route("admin.tools.generate-description") }}', {
                 method: 'POST',
@@ -1006,7 +771,7 @@
                     if (descriptionInput) {
                         descriptionInput.value = data.html;
                     }
-                    alert('SEO description article (600+ words with internal links & headings) generated successfully!');
+                    alert('In-depth tool article (800-1200+ words with SmallSEOTools-style headings, use cases, and internal links) generated successfully!');
                 } else {
                     alert('Error: ' + (data.message || 'Failed to generate content.'));
                 }
