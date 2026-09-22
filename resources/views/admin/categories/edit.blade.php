@@ -206,7 +206,7 @@
                     </div>
                     <div class="form-group mb-0">
                         <label for="schema_markup">Custom Schema.org JSON-LD</label>
-                        <textarea id="schema_markup" name="schema_markup" form="categoryEditForm" class="form-control font-monospace" rows="10" placeholder='{"@context":"https://schema.org","@graph":[...]}' style="font-family: monospace; font-size: 12px; line-height: 1.4;">{{ old('schema_markup', $category->schema_markup) }}</textarea>
+                        <textarea id="schema_markup" name="schema_markup" form="categoryEditForm" class="form-control font-monospace" rows="10" placeholder='{"@@context":"https://schema.org","@@graph":[...]}' style="font-family: monospace; font-size: 12px; line-height: 1.4;">{{ old('schema_markup', $category->schema_markup) }}</textarea>
                         <small class="form-text text-muted mt-2">
                             Rich Schema.org JSON-LD entities (<code>CollectionPage</code>, <code>ItemList</code>, <code>BreadcrumbList</code>, <code>FAQPage</code>). Automatically rendered in <code>&lt;script type="application/ld+json"&gt;</code> on the frontend.
                         </small>
