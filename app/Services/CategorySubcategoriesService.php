@@ -553,37 +553,6 @@ class CategorySubcategoriesService
                     ],
                 ],
             ],
-
-            'seo' => [
-                [
-                    'name' => 'Meta & Content Optimization',
-                    'slug' => 'meta-content-optimization',
-                    'patterns' => [
-                        '*meta*', '*tag*', '*title*', '*description*', '*heading*', '*serp*', '*keyword*', '*density*'
-                    ],
-                ],
-                [
-                    'name' => 'Structured Data & Schema',
-                    'slug' => 'structured-data-schema',
-                    'patterns' => [
-                        '*schema*', '*json-ld*', '*rich-snippet*', '*open-graph*', '*twitter-card*'
-                    ],
-                ],
-                [
-                    'name' => 'Indexing, Sitemaps & Technical SEO',
-                    'slug' => 'indexing-technical-seo',
-                    'patterns' => [
-                        '*robot*', '*sitemap*', '*canonical*', '*redirect*', '*status-code*', '*header*'
-                    ],
-                ],
-                [
-                    'name' => 'Links, Domain & Performance Analysis',
-                    'slug' => 'links-domain-performance',
-                    'patterns' => [
-                        '*link*', '*backlink*', '*anchor*', '*domain*', '*dns*', '*speed*', '*audit*'
-                    ],
-                ],
-            ],
         ];
 
         return $all[$categoryKey] ?? [];

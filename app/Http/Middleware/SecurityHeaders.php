@@ -13,7 +13,7 @@ class SecurityHeaders
         $host = $request->getHost();
         $isWww = str_starts_with($host, 'www.');
         $cleanHost = $isWww ? substr($host, 4) : $host;
-        $isLocal = app()->isLocal() || in_array($host, ['localhost', '127.0.0.1'], true);
+        $isLocal = app()->isLocal() || app()->runningUnitTests() || app()->environment('testing') || in_array($host, ['localhost', '127.0.0.1'], true);
         $isHttp = ! $request->isSecure() && ! $isLocal;
 
         if ($isWww || $isHttp) {

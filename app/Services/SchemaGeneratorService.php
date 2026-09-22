@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Page;
 use App\Models\Platform;
 use App\Models\Tool;
 use Illuminate\Support\Str;
@@ -343,6 +344,261 @@ class SchemaGeneratorService
 
         \Illuminate\Support\Facades\Cache::forget('global_platforms_data');
         \Illuminate\Support\Facades\Cache::forget('nav_platforms_data');
+
+        return $count;
+    }
+
+    /**
+     * Generate JSON-LD Schema markup for a Page.
+     */
+     public function generatePageSchema(Page $page): string
+     {
+         $slug = $page->slug;
+         $name = $page->name ?: ucfirst($slug);
+         $canonical = $page->seo_canonical_url ?: $page->url;
+
+         $description = $page->seo_description 
+             ?: ($page->description 
+             ?: "Official {$name} page for Free Online Convert.");
+
+         $cleanDesc = trim(strip_tags($description));
+         if (mb_strlen($cleanDesc) > 300) {
+             $cleanDesc = mb_substr($cleanDesc, 0, 297) . '...';
+         }
+
+         $graph = [];
+
+         $orgSameAs = array_values(array_filter([
+             'https://www.wikidata.org/wiki/Q1106',
+             \App\Services\SettingService::get('social_youtube'),
+             \App\Services\SettingService::get('social_instagram'),
+             \App\Services\SettingService::get('social_facebook'),
+             \App\Services\SettingService::get('social_tiktok'),
+             \App\Services\SettingService::get('social_twitter'),
+         ]));
+
+         if ($slug === 'home') {
+             // Home Page Schema
+             $graph[] = [
+                 '@type' => 'WebSite',
+                 '@id' => url('/') . '#website',
+                 'url' => url('/'),
+                 'name' => 'Free Online Convert',
+                 'description' => $cleanDesc,
+                 'potentialAction' => [
+                     '@type' => 'SearchAction',
+                     'target' => url('/search?q={search_term_string}'),
+                     'query-input' => 'required name=search_term_string',
+                 ],
+             ];
+
+             $graph[] = [
+                 '@type' => 'Organization',
+                 '@id' => url('/') . '#organization',
+                 'name' => 'Free Online Convert',
+                 'url' => url('/'),
+                 'logo' => [
+                     '@type' => 'ImageObject',
+                     'url' => url('/favicon.png'),
+                 ],
+                 'description' => 'Fast, private, and 100% free browser-based online tools, calculators, and converters.',
+                 'sameAs' => $orgSameAs,
+             ];
+
+             $graph[] = [
+                 '@type' => 'WebPage',
+                 '@id' => $canonical . '#webpage',
+                 'url' => $canonical,
+                 'name' => $page->seo_title ?: 'Free Online Convert - Fast, Secure & Free Online File Converters, Tools & Calculators',
+                 'description' => $cleanDesc,
+                 'isPartOf' => [
+                     '@type' => 'WebSite',
+                     'name' => 'Free Online Convert',
+                     'url' => url('/'),
+                 ],
+                 'inLanguage' => 'en',
+             ];
+         } elseif ($slug === 'about') {
+             // About Us Page Schema
+             $graph[] = [
+                 '@type' => 'AboutPage',
+                 '@id' => $canonical . '#aboutpage',
+                 'url' => $canonical,
+                 'name' => $page->seo_title ?: 'About Us - Free Online Convert',
+                 'description' => $cleanDesc,
+                 'inLanguage' => 'en',
+                 'mainEntity' => [
+                     '@type' => 'Organization',
+                     'name' => 'Free Online Convert',
+                     'url' => url('/'),
+                     'logo' => url('/favicon.png'),
+                     'description' => $cleanDesc,
+                     'sameAs' => $orgSameAs,
+                 ],
+             ];
+
+             $graph[] = [
+                 '@type' => 'BreadcrumbList',
+                 '@id' => $canonical . '#breadcrumb',
+                 'itemListElement' => [
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 1,
+                         'name' => 'Home',
+                         'item' => url('/'),
+                     ],
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 2,
+                         'name' => 'About Us',
+                         'item' => $canonical,
+                     ],
+                 ],
+             ];
+         } elseif ($slug === 'contact') {
+             // Contact Us Page Schema
+             $graph[] = [
+                 '@type' => 'ContactPage',
+                 '@id' => $canonical . '#contactpage',
+                 'url' => $canonical,
+                 'name' => $page->seo_title ?: 'Contact Us - Free Online Convert',
+                 'description' => $cleanDesc,
+                 'inLanguage' => 'en',
+                 'mainEntity' => [
+                     '@type' => 'Organization',
+                     'name' => 'Free Online Convert',
+                     'url' => url('/'),
+                     'contactPoint' => [
+                         '@type' => 'ContactPoint',
+                         'contactType' => 'customer support',
+                         'email' => 'support@free-online-convert.com',
+                         'availableLanguage' => 'English',
+                     ],
+                 ],
+             ];
+
+             $graph[] = [
+                 '@type' => 'BreadcrumbList',
+                 '@id' => $canonical . '#breadcrumb',
+                 'itemListElement' => [
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 1,
+                         'name' => 'Home',
+                         'item' => url('/'),
+                     ],
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 2,
+                         'name' => 'Contact Us',
+                         'item' => $canonical,
+                     ],
+                 ],
+             ];
+         } elseif ($slug === 'blogs') {
+             // Blogs Index Schema
+             $graph[] = [
+                 '@type' => 'Blog',
+                 '@id' => $canonical . '#blog',
+                 'url' => $canonical,
+                 'name' => $page->seo_title ?: 'Free Online Convert Blog - Guides, Tutorials & News',
+                 'description' => $cleanDesc,
+                 'inLanguage' => 'en',
+                 'publisher' => [
+                     '@type' => 'Organization',
+                     'name' => 'Free Online Convert',
+                     'url' => url('/'),
+                     'logo' => url('/favicon.png'),
+                 ],
+             ];
+
+             $graph[] = [
+                 '@type' => 'BreadcrumbList',
+                 '@id' => $canonical . '#breadcrumb',
+                 'itemListElement' => [
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 1,
+                         'name' => 'Home',
+                         'item' => url('/'),
+                     ],
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 2,
+                         'name' => 'Blog',
+                         'item' => $canonical,
+                     ],
+                 ],
+             ];
+         } else {
+             // Generic Page / Policy / Terms / Editorial Schema
+             $graph[] = [
+                 '@type' => 'WebPage',
+                 '@id' => $canonical . '#webpage',
+                 'url' => $canonical,
+                 'name' => $page->seo_title ?: "{$name} - Free Online Convert",
+                 'description' => $cleanDesc,
+                 'inLanguage' => 'en',
+                 'isPartOf' => [
+                     '@type' => 'WebSite',
+                     'name' => 'Free Online Convert',
+                     'url' => url('/'),
+                 ],
+                 'publisher' => [
+                     '@type' => 'Organization',
+                     'name' => 'Free Online Convert',
+                     'url' => url('/'),
+                     'logo' => url('/favicon.png'),
+                 ],
+             ];
+
+             $graph[] = [
+                 '@type' => 'BreadcrumbList',
+                 '@id' => $canonical . '#breadcrumb',
+                 'itemListElement' => [
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 1,
+                         'name' => 'Home',
+                         'item' => url('/'),
+                     ],
+                     [
+                         '@type' => 'ListItem',
+                         'position' => 2,
+                         'name' => $name,
+                         'item' => $canonical,
+                     ],
+                 ],
+             ];
+         }
+
+         $schema = [
+             '@context' => 'https://schema.org',
+             '@graph' => $graph,
+         ];
+
+         return json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+     }
+
+    /**
+     * Bulk generate and save Schema markup for all pages.
+     */
+    public function generateAllPagesSchema(bool $overwrite = true): int
+    {
+        $query = Page::query()->where('is_active', true);
+        if (! $overwrite) {
+            $query->where(function ($q) {
+                $q->whereNull('schema_markup')->orWhere('schema_markup', '');
+            });
+        }
+
+        $count = 0;
+        $pages = $query->get();
+        foreach ($pages as $page) {
+            $schema = $this->generatePageSchema($page);
+            $page->update(['schema_markup' => $schema]);
+            $count++;
+        }
 
         return $count;
     }

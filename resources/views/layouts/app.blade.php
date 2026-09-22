@@ -3,24 +3,31 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-         <title>{{ $title ?? 'Free Online Convert - Fast, Secure & Free Online File Converters, Tools & Calculators' }}</title>
+        @php
+            $pageTitle = $page->seo_title ?? $title ?? 'Free Online Convert - Fast, Secure & Free Online File Converters, Tools & Calculators';
+            $pageDescription = $page->seo_description ?? $meta_description ?? $description ?? 'Free Online Convert provides fast, 100% private, and browser-based file conversion utilities, image tools, unit converters, and online calculators.';
+            $pageKeywords = $page->seo_keywords ?? null;
+            $pageCanonicalUrl = !empty($page->seo_canonical_url) ? $page->seo_canonical_url : (!empty($canonical) ? $canonical : preg_replace('/^http:/i', 'https:', request()->url()));
+            $pageRobots = $page->seo_robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+            $ogTitle = $page->og_title ?? $pageTitle;
+            $ogDescription = $page->og_description ?? $pageDescription;
+            $ogImage = !empty($page->og_image_url) ? $page->og_image_url : asset('/favicon.png');
+            $twitterTitle = $page->twitter_title ?? $pageTitle;
+            $twitterDescription = $page->twitter_description ?? $pageDescription;
+            $twitterImage = !empty($page->twitter_image_url) ? $page->twitter_image_url : $ogImage;
+        @endphp
+
+        <title>{{ $pageTitle }}</title>
         <meta name="csrf-token" content="{{ csrf_token() }}" />
 
         @if (! View::hasSection('custom_meta'))
-            @php
-                $pageDescription = $meta_description ?? $description ?? null;
-            @endphp
-            @if (!empty($pageDescription))
-                <meta name="description" content="{{ $pageDescription }}" />
-            @else
-                <meta name="description" content="Free Online Convert provides fast, 100% private, and browser-based file conversion utilities, image tools, unit converters, and online calculators." />
+            <meta name="description" content="{{ $pageDescription }}" />
+            @if (!empty($pageKeywords))
+                <meta name="keywords" content="{{ $pageKeywords }}" />
             @endif
-            @php
-                $pageCanonicalUrl = preg_replace('/^http:/i', 'https:', request()->url());
-            @endphp
             <link rel="canonical" href="{{ $pageCanonicalUrl }}" />
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-            <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+            <meta name="robots" content="{{ $pageRobots }}" />
+            <meta name="bingbot" content="{{ $pageRobots }}" />
             <!-- AI & LLM Discoverability (llms.txt) -->
             <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index" />
             <!-- Content Dates for Search Engines & E-E-A-T -->
@@ -33,25 +40,17 @@
             <!-- Open Graph / Facebook -->
             <meta property="og:type" content="website" />
             <meta property="og:url" content="{{ $pageCanonicalUrl }}" />
-            <meta property="og:title" content="{{ $title ?? 'Free Online Convert - Fast & Free Online Tools' }}" />
-            @if (!empty($pageDescription))
-                <meta property="og:description" content="{{ $pageDescription }}" />
-            @else
-                <meta property="og:description" content="Free Online Convert provides fast, 100% private, and browser-based file conversion utilities, image tools, unit converters, and online calculators." />
-            @endif
-            <meta property="og:image" content="{{ asset('/favicon.png') }}" />
+            <meta property="og:title" content="{{ $ogTitle }}" />
+            <meta property="og:description" content="{{ $ogDescription }}" />
+            <meta property="og:image" content="{{ $ogImage }}" />
             <meta property="og:site_name" content="Free Online Convert" />
 
             <!-- Twitter -->
             <meta name="twitter:card" content="summary" />
             <meta name="twitter:url" content="{{ request()->url() }}" />
-            <meta name="twitter:title" content="{{ $title ?? 'Free Online Convert - Fast & Free Online Tools' }}" />
-            @if (!empty($pageDescription))
-                <meta name="twitter:description" content="{{ $pageDescription }}" />
-            @else
-                <meta name="twitter:description" content="Free Online Convert provides fast, 100% private, and browser-based file conversion utilities, image tools, unit converters, and online calculators." />
-            @endif
-            <meta name="twitter:image" content="{{ asset('/favicon.png') }}" />
+            <meta name="twitter:title" content="{{ $twitterTitle }}" />
+            <meta name="twitter:description" content="{{ $twitterDescription }}" />
+            <meta name="twitter:image" content="{{ $twitterImage }}" />
         @endif
         <!-- Google Analytics dataLayer stub -->
         <script>
@@ -60,7 +59,17 @@
             gtag('js', new Date());
             gtag('config', 'G-RCGWSHNH97');
         </script>
-        <!-- Entity JSON-LD Schema -->
+        <!-- Schema.org JSON-LD Structured Data -->
+        @if (!empty($page->schema_markup))
+            @if (str_contains($page->schema_markup, '<script'))
+                {!! $page->schema_markup !!}
+            @else
+                <script type="application/ld+json">
+                {!! $page->schema_markup !!}
+                </script>
+            @endif
+        @else
+        <!-- Entity JSON-LD Schema Fallback -->
         <script type="application/ld+json">
         {
           "@@context": "https://schema.org",
@@ -117,7 +126,7 @@
             {
               "@@type": "WebApplication",
               "@@id": "{{ $pageCanonicalUrl ?? request()->url() }}#webapp",
-              "name": "{{ $title ?? 'Free Online Convert Web Suite' }}",
+              "name": "{{ $pageTitle ?? 'Free Online Convert Web Suite' }}",
               "url": "{{ $pageCanonicalUrl ?? request()->url() }}",
               "applicationCategory": "UtilitiesApplication",
               "operatingSystem": "All",
@@ -137,6 +146,7 @@
           ]
         }
         </script>
+        @endif
 
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link rel="preconnect" href="https://fonts.googleapis.com">

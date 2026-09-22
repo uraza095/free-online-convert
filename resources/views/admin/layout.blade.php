@@ -65,6 +65,12 @@
                                 <span>Tools Categories</span>
                             </a>
                         </li>
+                        <li class="{{ request()->routeIs('admin.pages.*') ? 'active active-menu' : '' }}">
+                            <a href="{{ route('admin.pages.index') }}" class="iq-waves-effect">
+                                <i class="las la-file-alt iq-arrow-left"></i>
+                                <span>Pages Management</span>
+                            </a>
+                        </li>
                         <li class="{{ request()->routeIs('admin.sitemap.*') ? 'active active-menu' : '' }}">
                             <a href="{{ route('admin.sitemap.index') }}" class="iq-waves-effect">
                                 <i class="las la-sitemap iq-arrow-left"></i>

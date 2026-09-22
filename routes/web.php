@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminAssetController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminDatabaseController;
+use App\Http\Controllers\Admin\AdminPageController;
 use App\Http\Controllers\Admin\AdminPlatformController;
 use App\Http\Controllers\Admin\AdminSitemapController;
 use App\Http\Controllers\Admin\AdminToolController;
@@ -47,6 +48,7 @@ use App\Http\Controllers\YouTube\YouTubeScriptWriterController;
 use App\Http\Controllers\YouTube\YouTubeSeoDescriptionGeneratorController;
 use App\Http\Controllers\YouTube\YouTubeSeoTitleGeneratorController;
 use App\Http\Controllers\YouTube\YouTubeVideoOutlineGeneratorController;
+use App\Models\Page;
 use App\Models\Platform;
 use App\Models\Tool;
 use App\Services\CategorySubcategoriesService;
@@ -394,6 +396,24 @@ $renderPlatformPage = function (string $key) use ($platforms) {
     return view('platform', ['platforms' => $platforms, 'platform' => $platform]);
 };
 
+$renderStaticPage = function (string $slug, string $viewName) use ($platforms) {
+    $page = null;
+    if (Schema::hasTable('pages')) {
+        $page = Cache::remember('page_' . $slug, 3600, function () use ($slug) {
+            return Page::query()->where('slug', $slug)->first();
+        });
+
+        if ($page && $page->id) {
+            \App\Services\ViewTrackerService::record('page', $page->id, Page::query()->where('id', $page->id));
+        }
+    }
+
+    return view($viewName, [
+        'platforms' => $platforms,
+        'page' => $page,
+    ]);
+};
+
 Route::get('/robots.txt', function () {
     $path = public_path('robots.txt');
     if (! is_file($path)) {
@@ -510,12 +530,12 @@ Route::get('/api/search', function (\Illuminate\Http\Request $request) use ($pla
     ]);
 });
 
-Route::get('/', function () use ($platforms) {
-    return view('index', ['platforms' => $platforms]);
+Route::get('/', function () use ($renderStaticPage) {
+    return $renderStaticPage('home', 'index');
 });
 
-Route::get('/social-media-tools', function () use ($platforms) {
-    return view('index', ['platforms' => $platforms]);
+Route::get('/social-media-tools', function () use ($renderStaticPage) {
+    return $renderStaticPage('home', 'index');
 });
 
 Route::get('/{platformKey}-ai-tools', function (string $platformKey) use ($renderPlatformPage) {
@@ -2097,6 +2117,38 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->middleware(['auth', 'admin'])
         ->name('categories.bulk-generate-schema');
 
+    Route::get('pages', [AdminPageController::class, 'index'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.index');
+
+    Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.edit');
+
+    Route::put('pages/{page}', [AdminPageController::class, 'update'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.update');
+
+    Route::post('pages/generate-seo', [AdminPageController::class, 'generateSeo'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.generate-seo');
+
+    Route::post('pages/generate-schema', [AdminPageController::class, 'generateSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.generate-schema');
+
+    Route::post('pages/bulk-generate-seo-schema', [AdminPageController::class, 'bulkGenerateSeoAndSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.bulk-generate-seo-schema');
+
+    Route::post('pages/bulk-generate-schema', [AdminPageController::class, 'bulkGenerateSchema'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.bulk-generate-schema');
+
+    Route::post('pages/generate-all-seo', [AdminPageController::class, 'generateAllSeo'])
+        ->middleware(['auth', 'admin'])
+        ->name('pages.generate-all-seo');
+
     Route::get('sitemap', [AdminSitemapController::class, 'index'])
         ->middleware(['auth', 'admin'])
         ->name('sitemap.index');
@@ -2143,32 +2195,32 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 // Static Information & Authority Pages
-Route::get('/about', function () use ($platforms) {
-    return view('about', ['platforms' => $platforms]);
+Route::get('/about', function () use ($renderStaticPage) {
+    return $renderStaticPage('about', 'about');
 })->name('about');
 
-Route::get('/about-us', function () use ($platforms) {
-    return view('about', ['platforms' => $platforms]);
+Route::get('/about-us', function () use ($renderStaticPage) {
+    return $renderStaticPage('about', 'about');
 })->name('about-us');
 
-Route::get('/privacy-policy', function () use ($platforms) {
-    return view('privacy-policy', ['platforms' => $platforms]);
+Route::get('/privacy-policy', function () use ($renderStaticPage) {
+    return $renderStaticPage('privacy-policy', 'privacy-policy');
 })->name('privacy-policy');
 
-Route::get('/terms-of-service', function () use ($platforms) {
-    return view('terms-of-service', ['platforms' => $platforms]);
+Route::get('/terms-of-service', function () use ($renderStaticPage) {
+    return $renderStaticPage('terms-of-service', 'terms-of-service');
 })->name('terms-of-service');
 
-Route::get('/editorial-policy', function () use ($platforms) {
-    return view('editorial-policy', ['platforms' => $platforms]);
+Route::get('/editorial-policy', function () use ($renderStaticPage) {
+    return $renderStaticPage('editorial-policy', 'editorial-policy');
 })->name('editorial-policy');
 
-Route::get('/contact', function () use ($platforms) {
-    return view('contact', ['platforms' => $platforms]);
+Route::get('/contact', function () use ($renderStaticPage) {
+    return $renderStaticPage('contact', 'contact');
 })->name('contact');
 
-Route::get('/contact-us', function () use ($platforms) {
-    return view('contact', ['platforms' => $platforms]);
+Route::get('/contact-us', function () use ($renderStaticPage) {
+    return $renderStaticPage('contact', 'contact');
 })->name('contact-us');
 
 $validCategoryKeys = array_values(array_filter(array_map(

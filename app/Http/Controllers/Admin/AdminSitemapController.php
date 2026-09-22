@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Blog;
+use App\Models\Page;
 use App\Models\Platform;
 use App\Models\Tool;
 use Illuminate\Contracts\View\View;
@@ -159,6 +161,99 @@ class AdminSitemapController extends Controller
 
         $indexEntries = [];
         $globalSeenUrls = [];
+
+        // 1. Build Pages Sitemap (pages.xml)
+        $pageUrls = [];
+        if (Schema::hasTable('pages')) {
+            $pages = Page::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+
+            foreach ($pages as $page) {
+                $path = ltrim((string) $page->path, '/');
+                $loc = $path === '' ? $baseUrl . '/' : $baseUrl . '/' . $path;
+                $priority = $path === '' ? '1.0' : ($page->slug === 'about' || $page->slug === 'contact' || $page->slug === 'blogs' ? '0.8' : '0.7');
+                $changefreq = $path === '' ? 'daily' : 'monthly';
+                $lastmod = $page->updated_at ? $page->updated_at->toIso8601String() : date('c');
+
+                $pageUrls[] = [
+                    'loc' => $loc,
+                    'lastmod' => $lastmod,
+                    'changefreq' => $changefreq,
+                    'priority' => $priority,
+                ];
+                $globalSeenUrls[$loc] = true;
+            }
+        }
+
+        if (empty($pageUrls)) {
+            $staticPaths = [
+                '' => ['priority' => '1.0', 'freq' => 'daily'],
+                'about' => ['priority' => '0.8', 'freq' => 'monthly'],
+                'privacy-policy' => ['priority' => '0.7', 'freq' => 'monthly'],
+                'terms-of-service' => ['priority' => '0.7', 'freq' => 'monthly'],
+                'editorial-policy' => ['priority' => '0.7', 'freq' => 'monthly'],
+                'contact' => ['priority' => '0.8', 'freq' => 'monthly'],
+                'blogs' => ['priority' => '0.8', 'freq' => 'weekly'],
+            ];
+
+            foreach ($staticPaths as $path => $meta) {
+                $loc = $path === '' ? $baseUrl . '/' : $baseUrl . '/' . $path;
+                $pageUrls[] = [
+                    'loc' => $loc,
+                    'lastmod' => date('c'),
+                    'changefreq' => $meta['freq'],
+                    'priority' => $meta['priority'],
+                ];
+                $globalSeenUrls[$loc] = true;
+            }
+        }
+
+        $pagesXml = $this->buildUrlsetXml($pageUrls);
+        $pagesFilePath = $sitemapDir . DIRECTORY_SEPARATOR . 'pages.xml';
+        file_put_contents($pagesFilePath, $pagesXml);
+
+        $indexEntries[] = [
+            'loc' => $baseUrl . '/sitemaps/pages.xml',
+            'lastmod' => date('c', (int) filemtime($pagesFilePath)),
+        ];
+
+        // 2. Build Blogs Sitemap (blogs.xml) if published blogs exist
+        if (Schema::hasTable('blogs')) {
+            $blogs = Blog::query()->where('is_published', true)->orderBy('id', 'desc')->get();
+            if ($blogs->isNotEmpty()) {
+                $blogUrls = [];
+                $blogUrls[] = [
+                    'loc' => $baseUrl . '/blogs',
+                    'lastmod' => date('c'),
+                    'changefreq' => 'weekly',
+                    'priority' => '0.8',
+                ];
+                $globalSeenUrls[$baseUrl . '/blogs'] = true;
+
+                foreach ($blogs as $blog) {
+                    $loc = $baseUrl . '/blogs/' . $blog->slug;
+                    $blogUrls[] = [
+                        'loc' => $loc,
+                        'lastmod' => $blog->updated_at ? $blog->updated_at->toIso8601String() : date('c'),
+                        'changefreq' => 'monthly',
+                        'priority' => '0.7',
+                    ];
+                    $globalSeenUrls[$loc] = true;
+                }
+
+                $blogsXml = $this->buildUrlsetXml($blogUrls);
+                $blogsFilePath = $sitemapDir . DIRECTORY_SEPARATOR . 'blogs.xml';
+                file_put_contents($blogsFilePath, $blogsXml);
+
+                $indexEntries[] = [
+                    'loc' => $baseUrl . '/sitemaps/blogs.xml',
+                    'lastmod' => date('c', (int) filemtime($blogsFilePath)),
+                ];
+            }
+        }
 
         foreach ($platformKeys as $key) {
             $key = trim((string) $key);
@@ -376,6 +471,11 @@ class AdminSitemapController extends Controller
             ];
         }
 
+        return $this->buildUrlsetXml($urls);
+    }
+
+    private function buildUrlsetXml(array $urls): string
+    {
         $seen = [];
         $uniqueUrls = [];
         foreach ($urls as $entry) {
