@@ -399,11 +399,9 @@ $renderPlatformPage = function (string $key) use ($platforms) {
 $renderStaticPage = function (string $slug, string $viewName) use ($platforms) {
     $page = null;
     if (Schema::hasTable('pages')) {
-        $page = Cache::remember('page_' . $slug, 3600, function () use ($slug) {
-            return Page::query()->where('slug', $slug)->first();
-        });
+        $page = Page::query()->where('slug', $slug)->first();
 
-        if ($page && $page->id) {
+        if ($page instanceof Page && $page->id) {
             \App\Services\ViewTrackerService::record('page', $page->id, Page::query()->where('id', $page->id));
         }
     }
@@ -1793,12 +1791,12 @@ Route::get('/tool-preview/{toolSlug}', [ToolPreviewController::class, 'show'])
 Route::get('/blog', [\App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [\App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 
-Route::get('/privacy-policy', function () use ($platforms) {
-    return view('privacy-policy', ['platforms' => $platforms]);
+Route::get('/privacy-policy', function () use ($renderStaticPage) {
+    return $renderStaticPage('privacy-policy', 'privacy-policy');
 });
 
-Route::get('/terms-of-service', function () use ($platforms) {
-    return view('terms-of-service', ['platforms' => $platforms]);
+Route::get('/terms-of-service', function () use ($renderStaticPage) {
+    return $renderStaticPage('terms-of-service', 'terms-of-service');
 });
 
 $viewAliases = [
