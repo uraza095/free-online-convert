@@ -398,12 +398,16 @@ $renderPlatformPage = function (string $key) use ($platforms) {
 
 $renderStaticPage = function (string $slug, string $viewName) use ($platforms) {
     $page = null;
-    if (Schema::hasTable('pages')) {
-        $page = Page::query()->where('slug', $slug)->first();
+    try {
+        if (Schema::hasTable('pages')) {
+            $page = Page::query()->where('slug', $slug)->first();
 
-        if ($page instanceof Page && $page->id) {
-            \App\Services\ViewTrackerService::record('page', $page->id, Page::query()->where('id', $page->id));
+            if ($page instanceof Page && $page->id) {
+                \App\Services\ViewTrackerService::record('page', $page->id, Page::query()->where('id', $page->id));
+            }
         }
+    } catch (\Throwable) {
+        $page = null;
     }
 
     return view($viewName, [
