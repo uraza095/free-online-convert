@@ -627,6 +627,18 @@ Route::get('/weight-loss-percentage-calculator', function () use ($platforms) {
     ]);
 });
 
+Route::get('/twitter-money-calculator', function () use ($platforms) {
+    return view('tools.twitter.twitter-money-calculator', [
+        'platforms' => $platforms,
+    ]);
+});
+
+Route::get('/x-money-calculator', function () use ($platforms) {
+    return view('tools.twitter.twitter-money-calculator', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/serp-preview', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

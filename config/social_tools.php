@@ -149,7 +149,7 @@ return [
             ['slug' => 'twitter-impressions-calculator', 'label' => 'Twitter Impressions Calculator'],
             ['slug' => 'twitter-reach-calculator', 'label' => 'Twitter Reach Calculator'],
             ['slug' => 'twitter-post-time-calculator', 'label' => 'Twitter Post Time Calculator'],
-            ['slug' => 'twitter-money-calculator', 'label' => 'Twitter Money Calculator'],
+            ['slug' => 'twitter-money-calculator', 'label' => 'X (Twitter) Money Calculator'],
             ['slug' => 'twitter-creator-earnings-calculator', 'label' => 'Twitter Creator Earnings Calculator'],
             ['slug' => 'twitter-ads-cost-calculator', 'label' => 'Twitter Ads Cost Calculator'],
             ['slug' => 'twitter-cpm-calculator', 'label' => 'Twitter CPM Calculator'],

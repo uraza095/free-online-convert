@@ -101,6 +101,15 @@
                 Calculate radioactive decay and isotope timelines using our <a href="/half-life-calculator" style="color: #059669; font-weight: 600; text-decoration: underline;">Half-Life Calculator</a>, estimate masonry materials with the <a href="/brick-wall-calculator" style="color: #059669; font-weight: 600; text-decoration: underline;">Brick Wall Calculator</a>, perform advanced algebraic calculations via our <a href="/scientific-calculator" style="color: #059669; font-weight: 600; text-decoration: underline;">Scientific Calculator</a>, or convert fractions with the <a href="/percentage-to-decimal-converter" style="color: #059669; font-weight: 600; text-decoration: underline;">Percentage to Decimal Converter</a>. Explore all 80+ online calculators below.
             </p>
         </div>',
+        'twitter' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">Free X (Twitter) Creator Tools: Growth, Monetization &amp; Analytics</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Supercharge your audience growth and monetize your reach on X (Twitter) with our suite of 100% free creator utilities. Forecast your Ads Revenue Sharing payouts, analyze engagement metrics, format thread text, and generate viral hooks directly in your web browser.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Estimate potential creator payouts with our primary <a href="/twitter-money-calculator" style="color: #0284c7; font-weight: 600; text-decoration: underline;">X (Twitter) Money Calculator</a>, model full-funnel sponsorship income via the <a href="/twitter-creator-earnings-calculator" style="color: #0284c7; font-weight: 600; text-decoration: underline;">Twitter Creator Earnings Calculator</a>, audit post performance with the <a href="/twitter-engagement-rate-calculator" style="color: #0284c7; font-weight: 600; text-decoration: underline;">Twitter Engagement Rate Calculator</a>, and forecast impressions via the <a href="/twitter-impressions-calculator" style="color: #0284c7; font-weight: 600; text-decoration: underline;">Twitter Impressions Calculator</a>. Explore all 35+ free X tools below.
+            </p>
+        </div>',
     ];
 
     if (empty($platform['intro_content']) && isset($customCategoryIntros[$platformKey])) {
