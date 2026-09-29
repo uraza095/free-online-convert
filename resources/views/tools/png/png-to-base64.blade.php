@@ -486,6 +486,40 @@
                 </div>
             </div>
         </div>
+
+        <!-- Related PNG Tools -->
+        <div style="margin-top: 40px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 28px; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #0f172a;">
+                    <i class="fas fa-layer-group" style="color: #059669; margin-right: 8px;"></i> Related Free PNG Tools
+                </h3>
+                <a href="/png" style="font-size: 13px; font-weight: 600; color: #059669; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    View All PNG Tools <i class="fas fa-arrow-right" style="font-size: 11px;"></i>
+                </a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;">
+                <a href="/png-rotator" style="display: block; padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #0f172a;"><i class="fas fa-rotate" style="color: #0284c7; margin-right: 6px;"></i> PNG Rotator</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Rotate PNGs by 90°, 180°, 270° or custom angles with alpha transparency.</div>
+                </a>
+                <a href="/png-quality-optimizer" style="display: block; padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #0f172a;"><i class="fas fa-wand-magic-sparkles" style="color: #059669; margin-right: 6px;"></i> Quality Optimizer</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Enhance sharpness, adjust contrast and optimize clarity without data loss.</div>
+                </a>
+                <a href="/png-to-jpg" style="display: block; padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #0f172a;"><i class="fas fa-image" style="color: #6366f1; margin-right: 6px;"></i> PNG to JPG</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Convert PNG to high-speed JPG with customizable compression and background.</div>
+                </a>
+                <a href="/png-to-webp" style="display: block; padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #0f172a;"><i class="fas fa-file-image" style="color: #8b5cf6; margin-right: 6px;"></i> PNG to WebP</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Convert PNG to next-gen WebP to shrink image size and speed up page load.</div>
+                </a>
+                <a href="/compress-png" style="display: block; padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #0f172a;"><i class="fas fa-compress" style="color: #10b981; margin-right: 6px;"></i> PNG Compressor</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Compress PNG file sizes up to 80% with lossless client-side quantization.</div>
+                </a>
+            </div>
+        </div>
     </div>
 
     <!-- Progress Overlay -->

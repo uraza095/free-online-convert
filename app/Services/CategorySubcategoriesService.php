@@ -339,14 +339,21 @@ class CategorySubcategoriesService
                     'name' => 'Format Conversions (To / From PNG)',
                     'slug' => 'format-conversions',
                     'patterns' => [
-                        '*-to-*', '*converter*'
+                        '*-to-*', '*converter*', '*base64*'
                     ],
                 ],
                 [
-                    'name' => 'Resizing, Dimensions & Cropping',
-                    'slug' => 'resizing-cropping-dimensions',
+                    'name' => 'Rotate, Flip, Resize & Cropping',
+                    'slug' => 'resizing-cropping-rotation',
                     'patterns' => [
-                        '*resiz*', '*crop*', '*dimension*', '*pixel*', '*inch*', '*scale*', '*splitter*', '*merger*', '*combiner*', '*tiler*', '*joiner*'
+                        '*rotat*', '*flip*', '*resiz*', '*crop*', '*dimension*', '*pixel*', '*inch*', '*scale*', '*splitter*', '*merger*', '*combiner*', '*tiler*', '*joiner*'
+                    ],
+                ],
+                [
+                    'name' => 'Compression, Quality & Optimization',
+                    'slug' => 'compression-optimization',
+                    'patterns' => [
+                        '*quality*', '*optimiz*', '*compress*', '*reduce*', '*size*'
                     ],
                 ],
                 [
@@ -357,17 +364,10 @@ class CategorySubcategoriesService
                     ],
                 ],
                 [
-                    'name' => 'Compression, Quality & Optimization',
-                    'slug' => 'compression-optimization',
-                    'patterns' => [
-                        '*compress*', '*optimiz*', '*reduce*', '*quality*', '*size*'
-                    ],
-                ],
-                [
-                    'name' => 'Effects, Filters & Analysis',
+                    'name' => 'Effects, Filters, Color & Analysis',
                     'slug' => 'effects-filters-metadata',
                     'patterns' => [
-                        '*blur*', '*filter*', '*grayscale*', '*black-and-white*', '*pixel-art*', '*palette*', '*metadata*', '*validator*', '*analyzer*', '*hash*', '*header*', '*integrity*'
+                        '*blur*', '*filter*', '*grayscale*', '*black-and-white*', '*pixel-art*', '*palette*', '*color*', '*viewer*', '*metadata*', '*validator*', '*analyzer*', '*hash*', '*header*', '*integrity*'
                     ],
                 ],
             ],

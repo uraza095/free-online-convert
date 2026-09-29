@@ -8,7 +8,7 @@
         'calculator' => 'Free Online Calculators - Math, Health, Finance & More',
         'construction' => 'Construction & Engineering Calculators - Online Tools',
         'pdf' => 'Free Online PDF Tools & Document Converters - Online',
-        'png' => 'Free PNG Tools - Convert, Compress, Rotate & Encode',
+        'png' => 'Free PNG Tools - Convert, Compress, Rotate',
         'colors' => 'Color Palette Generator & Free Color Tools - HEX, RGB',
         'generator' => 'Free Online AI & Content Generator Tools - Online',
         'tiktok' => 'Free TikTok Tools - Coin, Gift & Ads Cost Calculators',
@@ -34,7 +34,7 @@
         'calculator' => 'Browse free online calculators for math, health, finance, construction and social media. Fast, simple and free.',
         'construction' => 'Specialized construction, structural, materials, electrical, and civil engineering calculators. Instant material estimation and volume calculations online.',
         'pdf' => 'Fast and secure tools to merge, split, compress, and convert PDF documents in your browser. 100% free with complete privacy and no file storage.',
-        'png' => 'Free online PNG tools: convert to Base64, optimize quality and rotate PNG images in your browser.',
+        'png' => 'Explore free online PNG tools: convert PNG to Base64, rotate and flip images, compress file sizes, and optimize quality directly in your browser with zero uploads.',
         'colors' => 'Generate aesthetic color palettes, find HEX/RGB codes, create gradients, and convert color models online for free.',
         'generator' => 'Fast, private, and free online generator tools for text, titles, usernames, and creative content. Instant generation without registration or downloads.',
         'tiktok' => 'Explore 35+ free TikTok tools: TikTok coin calculator, live gift converter, ads cost estimator, viral score checker, scripts, and username generators.',
@@ -54,6 +54,15 @@
             </p>
             <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
                 Estimate recharge rates and web savings with our primary <a href="/tiktok-coin-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Coin Calculator</a>, convert diamonds and stream tips via the <a href="/tiktok-gift-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Gift Calculator</a>, calculate campaign budgets with the <a href="/tiktok-ads-cost-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Ads Cost Calculator</a>, and test reach potential with our <a href="/tiktok-viral-score-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Viral Score Calculator</a>. From AI-driven hooks and video scripts to aesthetic fonts and hashtag generators, explore all 35+ free TikTok tools below.
+            </p>
+        </div>',
+        'png' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">Fast, Private &amp; Free Online PNG Tools for High-Performance Graphics</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Process, optimize, and transform raster graphics with our comprehensive suite of 100% free online PNG tools. Built for web developers, digital designers, and content creators, every tool operates entirely inside your web browser using client-side HTML5 Canvas and WebAssembly engines—meaning your photos and confidential design assets are never uploaded to remote servers.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Encode graphics into clean data strings with our <a href="/png-to-base64" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG to Base64</a> generator, rotate images at any custom angle with the <a href="/png-rotator" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG Rotator</a>, enhance sharpness and color fidelity via the <a href="/png-quality-optimizer" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG Quality Optimizer</a>, or reduce payload sizes with our <a href="/compress-png" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG Compressor</a>. Convert seamlessly between formats using high-speed <a href="/png-to-jpg" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG to JPG</a> and next-gen <a href="/png-to-webp" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG to WebP</a> converters below.
             </p>
         </div>',
     ];
@@ -320,6 +329,24 @@
         'tiktok-hashtag-generator' => 'Discover trending, high-traffic TikTok hashtags to expand organic reach on the For You page (FYP).',
         'tiktok-hashtag-analyzer' => 'Analyze hashtag competition, view counts, and relevance to build optimized hashtag sets.',
         'tiktok-hashtag-counter' => 'Count and validate TikTok hashtags to ensure you stay within caption limits and best practices.',
+        'png-to-base64' => 'Convert PNG images into Base64 encoded strings and Data URIs for inline HTML and CSS embedding.',
+        'png-rotator' => 'Rotate PNG images by 90, 180, 270 degrees or arbitrary angles with transparent background preservation.',
+        'png-quality-optimizer' => 'Optimize PNG clarity, contrast, saturation, and bit depth without losing visual fidelity.',
+        'png-to-jpg' => 'Convert PNG images to lightweight JPG format with custom compression quality and solid backgrounds.',
+        'png-to-webp' => 'Convert PNG files to modern next-gen WebP format to drastically reduce website loading times.',
+        'compress-png' => 'Compress PNG image file sizes up to 80% with lossless client-side quantization and optimization.',
+        'png-compressor' => 'Compress PNG images directly in your browser with adjustable compression levels and zero quality loss.',
+        'png-resizer' => 'Resize PNG image dimensions by exact pixels, percentage scaling, or fixed aspect ratios.',
+        'png-cropper' => 'Crop PNG images to custom dimensions, rectangular regions, or standard social media aspect ratios.',
+        'png-flipper' => 'Flip PNG images horizontally or vertically while preserving full transparent alpha channels.',
+        'png-background-remover' => 'Remove unwanted backgrounds and make PNG images transparent with high-precision edge detection.',
+        'png-to-pdf' => 'Convert single or multiple PNG images into a clean, high-resolution PDF document.',
+        'webp-to-png' => 'Convert modern WebP images back into universal transparent PNG format with lossless clarity.',
+        'jpg-to-png' => 'Convert JPG and JPEG photos into transparent-ready PNG files in your browser.',
+        'svg-to-png' => 'Rasterize vector SVG files into crisp, high-resolution PNG images at custom dimensions.',
+        'png-to-svg' => 'Convert raster PNG graphics into scalable SVG vector paths and shapes.',
+        'base64-to-png' => 'Decode Base64 strings and Data URIs back into downloadable PNG image files.',
+        'png-viewer' => 'View, inspect, and analyze transparent PNG images over customizable colorful grid backgrounds.',
     ];
 @endphp
 
