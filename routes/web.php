@@ -1842,6 +1842,7 @@ $viewAliases = [
     'cmyk-to-rgb-converter' => 'cmyk-to-rgb',
     'tons-to-liters-converter' => 'liters-to-tons',
     'color-temperature-converter' => 'color-temperature',
+    'image-to-base64' => 'png-to-base64',
 ];
 
 $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($platforms, $removedToolSlugs, $viewAliases) {

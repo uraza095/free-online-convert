@@ -1,6 +1,6 @@
 @extends('layouts.app', [
-    'title' => 'Free Online File Converter, Calculator & Web Tools',
-    'meta_description' => 'Free online converters, calculators, and AI generator tools. Convert PDF & image files, calculate formulas, and create color palettes quickly and privately.',
+    'title' => 'Free Online Converters & Calculators - Units, Images & More',
+    'meta_description' => 'Convert units, calculate anything and use free social media, color and image tools. Fast, free and works on any device.',
     'platforms' => $platforms
 ])
 
@@ -134,8 +134,68 @@
 @endphp
 
 <div class="home-page-title">
-    <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0; font-family: 'Outfit', sans-serif;">Free Online File Converter</h1>
-    <p style="font-size: 14.5px; color: #64748b; margin: 0; max-width: 720px; margin-left: auto; margin-right: auto; line-height: 1.5;">Convert any file format online for free. Fast, 100% secure, browser-based conversion for video, audio, image, document, archive, and calculations with {{ $totalTools }}+ online tools.</p>
+    <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; font-family: 'Outfit', sans-serif;">Free Online Converters, Calculators &amp; Digital Tools</h1>
+    <p style="font-size: 15px; color: #64748b; margin: 0; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.6;">Convert unit measurements (length, weight, volume), perform fast mathematical and health calculations, analyze social media metrics, and process images directly in your browser with {{ $totalTools }}+ free online tools.</p>
+</div>
+
+<!-- Featured & High-Priority Quick-Launch Directory -->
+<div class="home-quick-directory" style="max-width: 1200px; margin: 0 auto 28px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 22px; box-shadow: 0 2px 4px -1px rgba(0,0,0,0.04);">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+        <div style="font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-bolt text-amber-500"></i> Featured &amp; Most Popular Tools
+        </div>
+        <div style="font-size: 12.5px; color: #64748b;">Instant, free, browser-based utilities</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="{{ url('/tiktok-coin-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-brands fa-tiktok text-slate-800"></i> TikTok Coin Calculator
+        </a>
+        <a href="{{ url('/tiktok-gift-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-gift text-pink-500"></i> TikTok Gift Calculator
+        </a>
+        <a href="{{ url('/cm-to-feet-converter') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-ruler-combined text-blue-600"></i> CM to Feet &amp; Inches
+        </a>
+        <a href="{{ url('/pounds-to-kg-converter') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-weight-scale text-emerald-600"></i> Pounds to KG Converter
+        </a>
+        <a href="{{ url('/kg-to-pounds-converter') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-weight-scale text-emerald-600"></i> KG to Pounds (lbs)
+        </a>
+        <a href="{{ url('/target-weight-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-bullseye text-red-500"></i> Target Weight Calculator
+        </a>
+        <a href="{{ url('/weight-loss-percentage-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-percent text-sky-600"></i> Weight Loss Percentage
+        </a>
+        <a href="{{ url('/tiktok-viral-score-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-fire text-red-500"></i> TikTok Viral Score
+        </a>
+        <a href="{{ url('/instagram-hashtag-extractor') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-brands fa-instagram text-pink-600"></i> Instagram Hashtag Extractor
+        </a>
+        <a href="{{ url('/instagram-caption-analyzer') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-magnifying-glass-chart text-emerald-600"></i> Instagram Caption Analyzer
+        </a>
+        <a href="{{ url('/color/palette') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-palette text-purple-600"></i> Color Palette Generator
+        </a>
+        <a href="{{ url('/half-life-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-atom text-blue-600"></i> Half-Life Calculator
+        </a>
+        <a href="{{ url('/brick-wall-calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-cubes-stacked text-amber-600"></i> Brick Wall Calculator
+        </a>
+        <a href="{{ url('/png-to-base64') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-code text-cyan-600"></i> PNG to Base64
+        </a>
+        <a href="{{ url('/converter') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 13px; font-weight: 700; color: #1d4ed8; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> All Unit Converters &rarr;
+        </a>
+        <a href="{{ url('/calculator') }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 8px; font-size: 13px; font-weight: 700; color: #7e22ce; text-decoration: none; transition: all 0.15s ease;">
+            <i class="fa-solid fa-calculator"></i> All Calculators &rarr;
+        </a>
+    </div>
 </div>
 
 <div class="home-layout">
@@ -351,6 +411,99 @@
     </div>
   </div>
 </div>
+
+<div class="home-guide-section" style="max-width: 1200px; margin: 30px auto 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px 28px; box-shadow: 0 2px 4px -1px rgba(0,0,0,0.04);">
+    <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 12px; font-family: 'Outfit', sans-serif;">
+        All-in-One Free Online Converters, Calculators &amp; Digital Utilities
+    </h2>
+    <p style="font-size: 15px; line-height: 1.7; color: #475569; margin-bottom: 16px;">
+        <strong>Free Online Convert</strong> is a modern, high-speed suite of free web tools designed for students, engineers, creators, digital marketers, and everyday users. Whether you need to convert metric and imperial measurements (such as centimeters to feet, pounds to kilograms, or liters to gallons), perform complex financial and health calculations (such as BMI, target weight, or half-life decay), or optimize social media content for TikTok, Instagram, and YouTube, our tools provide instant results directly in your browser.
+    </p>
+    <p style="font-size: 15px; line-height: 1.7; color: #475569; margin-bottom: 28px;">
+        Unlike traditional online conversion websites, all tools run on high-efficiency client-side JavaScript algorithms with IEEE 754 precision standards. No software installation, registration, or credit card is ever required.
+    </p>
+
+    <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 18px; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-circle-question text-blue-600"></i> Frequently Asked Questions
+    </h3>
+
+    <div class="home-faq-list" style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; background: #f8fafc;">
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">1. Are all converters and calculators completely free to use?</h4>
+            <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0;">Yes. Every tool, calculator, and unit converter on Free Online Convert is 100% free with no hidden fees, daily limits, or subscription paywalls.</p>
+        </div>
+
+        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; background: #f8fafc;">
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">2. Do I need to create an account or sign in?</h4>
+            <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0;">No account or sign-up is required. You can access any tool instantly from your phone, tablet, or desktop browser.</p>
+        </div>
+
+        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; background: #f8fafc;">
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">3. Are my calculations and files safe and private?</h4>
+            <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0;">Yes. Mathematical calculations, conversions, and image processing happen client-side inside your browser sandbox. We never store, log, or sell your personal inputs or file contents.</p>
+        </div>
+
+        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; background: #f8fafc;">
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">4. What types of unit converters and calculators are available?</h4>
+            <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0;">We offer unit converters (length, weight, volume, speed, pressure, temperature, data storage), health calculators (target weight, BMI, body fat, weight loss percentage), math &amp; science tools (half-life, percentages, algebra, hex), construction estimators (brick wall, tile, concrete), and social media tools (TikTok coin/gift calculators, Instagram hashtag extractors, caption analyzers).</p>
+        </div>
+
+        <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; background: #f8fafc;">
+            <h4 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">5. How accurate are the conversion formulas and tables?</h4>
+            <p style="font-size: 14px; line-height: 1.6; color: #475569; margin: 0;">All conversion ratios adhere strictly to International System of Units (SI) and NIST standards (for example: 1 inch = 2.54 cm, 1 pound = 0.45359237 kg, 1 gallon = 3.78541 liters), ensuring maximum scientific precision.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Homepage FAQ Schema Markup -->
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@@type": "Question",
+      "name": "Are all converters and calculators completely free to use?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes. Every tool, calculator, and unit converter on Free Online Convert is 100% free with no hidden fees, daily limits, or subscription paywalls."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Do I need to create an account or sign in?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "No account or sign-up is required. You can access any tool instantly from your phone, tablet, or desktop browser."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "Are my calculations and files safe and private?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "Yes. Mathematical calculations, conversions, and image processing happen client-side inside your browser sandbox. We never store, log, or sell your personal inputs or file contents."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "What types of unit converters and calculators are available?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "We offer unit converters (length, weight, volume, speed, pressure, temperature, data storage), health calculators (target weight, BMI, body fat, weight loss percentage), math and science tools, construction estimators, and social creator utilities."
+      }
+    },
+    {
+      "@@type": "Question",
+      "name": "How accurate are the conversion formulas and tables?",
+      "acceptedAnswer": {
+        "@@type": "Answer",
+        "text": "All conversion ratios adhere strictly to International System of Units (SI) and NIST standards, ensuring maximum precision."
+      }
+    }
+  ]
+}
+</script>
 
 <div class="home-as-seen" style="padding: 36px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; border-radius: 16px; margin: 30px 0 10px;">
   <h3 style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 24px;">

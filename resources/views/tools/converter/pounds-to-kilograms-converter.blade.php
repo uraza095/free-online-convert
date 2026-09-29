@@ -391,6 +391,10 @@
                     <tr><td>180 lbs</td><td>81.6466 kg</td><td>81,646.6 g</td><td>2,880 oz</td><td>12.8571 st</td></tr>
                     <tr><td>200 lbs</td><td>90.7185 kg</td><td>90,718.5 g</td><td>3,200 oz</td><td>14.2857 st</td></tr>
                     <tr><td>250 lbs</td><td>113.3981 kg</td><td>113,398.1 g</td><td>4,000 oz</td><td>17.8571 st</td></tr>
+                    <tr><td>500 lbs</td><td>226.7962 kg</td><td>226,796.2 g</td><td>8,000 oz</td><td>35.7143 st</td></tr>
+                    <tr><td>1,000 lbs</td><td>453.5924 kg</td><td>453,592.4 g</td><td>16,000 oz</td><td>71.4286 st</td></tr>
+                    <tr><td>2,000 lbs (1 US Ton)</td><td>907.1847 kg</td><td>907,184.7 g</td><td>32,000 oz</td><td>142.8571 st</td></tr>
+                    <tr><td>4,000 lbs (2 US Tons)</td><td>1,814.3695 kg</td><td>1,814,369.5 g</td><td>64,000 oz</td><td>285.7143 st</td></tr>
                 </tbody>
             </table>
         </div>

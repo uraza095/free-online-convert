@@ -87,7 +87,24 @@
                         </tr>
                     </thead>
                     <tbody id="table-cm-ftin">
-                        <!-- Dynamic rows -->
+                        <tr><td>140 cm</td><td>4 ft 7.1 in</td></tr>
+                        <tr><td>145 cm</td><td>4 ft 9.1 in</td></tr>
+                        <tr><td>150 cm</td><td>4 ft 11.1 in</td></tr>
+                        <tr><td>155 cm</td><td>5 ft 1.0 in</td></tr>
+                        <tr><td>160 cm</td><td>5 ft 3.0 in</td></tr>
+                        <tr><td>165.1 cm</td><td>5 ft 5.0 in</td></tr>
+                        <tr><td>170 cm</td><td>5 ft 6.9 in</td></tr>
+                        <tr><td>175 cm</td><td>5 ft 8.9 in</td></tr>
+                        <tr><td>177.8 cm</td><td>5 ft 10.0 in</td></tr>
+                        <tr><td>180 cm</td><td>5 ft 10.9 in</td></tr>
+                        <tr><td>182.88 cm</td><td>6 ft 0.0 in</td></tr>
+                        <tr><td>185 cm</td><td>6 ft 0.8 in</td></tr>
+                        <tr><td>187.96 cm</td><td>6 ft 2.0 in</td></tr>
+                        <tr><td>190 cm</td><td>6 ft 2.8 in</td></tr>
+                        <tr><td>195.58 cm</td><td>6 ft 5.0 in</td></tr>
+                        <tr><td>200 cm</td><td>6 ft 6.7 in</td></tr>
+                        <tr><td>205 cm</td><td>6 ft 8.7 in</td></tr>
+                        <tr><td>210 cm</td><td>6 ft 10.7 in</td></tr>
                     </tbody>
                 </table>
                 <table class="convTable">
