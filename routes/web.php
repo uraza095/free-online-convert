@@ -585,6 +585,30 @@ Route::get('/instagram-caption-analyzer', function () use ($platforms) {
     ]);
 });
 
+Route::get('/color/palette', function () use ($platforms) {
+    return view('tools.colors.vintage-color-palette-generator', [
+        'platforms' => $platforms,
+    ]);
+});
+
+Route::get('/colors/palette', function () use ($platforms) {
+    return view('tools.colors.vintage-color-palette-generator', [
+        'platforms' => $platforms,
+    ]);
+});
+
+Route::get('/palette', function () use ($platforms) {
+    return view('tools.colors.vintage-color-palette-generator', [
+        'platforms' => $platforms,
+    ]);
+});
+
+Route::get('/vintage-color-palette-generator', function () use ($platforms) {
+    return view('tools.colors.vintage-color-palette-generator', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/serp-preview', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

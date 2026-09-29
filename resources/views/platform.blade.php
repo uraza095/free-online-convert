@@ -74,6 +74,15 @@
                 Audit hook power and preview feed fold truncation with our primary <a href="/instagram-caption-analyzer" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Caption Analyzer</a>, extract and deduplicate tags using the <a href="/instagram-hashtag-extractor" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Hashtag Extractor</a>, construct high-retention video screenplays with the <a href="/instagram-reel-script-generator" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Reel Script Generator</a>, and generate engaging post copy with the <a href="/instagram-caption-generator" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Caption Generator</a>. Explore all 35+ free Instagram tools below.
             </p>
         </div>',
+        'colors' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">Free Online Color Palette Generators &amp; Universal Conversion Tools</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Create harmonious color schemes, extract brand swatches, and convert color models seamlessly with our suite of 100% free online color tools. Built for digital artists, UI/UX designers, and front-end developers, all calculations happen instantaneously in your browser with real-time contrast checking and one-click CSS and Tailwind code exports.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Generate retro, pastel, neon, and earthy aesthetic schemes with our primary <a href="/color/palette" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Color Palette Generator</a> (including vintage and era presets), inspect and convert hex codes with the <a href="/color-code-finder" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Color Code Finder</a>, create soft aesthetics via the <a href="/pastel-color-generator" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Pastel Color Generator</a>, and build high-vibrancy themes with the <a href="/neon-color-generator" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Neon Color Generator</a>. Explore all 40+ color utilities below.
+            </p>
+        </div>',
     ];
 
     if (empty($platform['intro_content']) && isset($customCategoryIntros[$platformKey])) {

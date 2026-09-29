@@ -266,6 +266,30 @@
                 <li><strong>CSS Color Names:</strong> Over 140 standard named colors (e.g., <em>coral, crimson, teal, indigo, lavender</em>).</li>
             </ul>
         </div>
+
+        <!-- Related Color Tools Module -->
+        <div style="margin-top: 24px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;">
+            <h4 style="margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #0f172a;">
+                <i class="fas fa-palette text-purple-600"></i> Explore Related Color Tools &amp; Palette Generators
+            </h4>
+            <p style="margin: 0 0 14px; font-size: 13.5px; color: #64748b; line-height: 1.6;">
+                Looking for cohesive harmonies or era-specific aesthetics? Combine individual color codes with our dedicated palette creators:
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/color/palette" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #4338ca; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-camera-retro text-amber-600"></i> Vintage &amp; Themed Color Palette Generator &rarr;
+                </a>
+                <a href="/pastel-color-generator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-wand-magic-sparkles text-pink-500"></i> Pastel Color Generator
+                </a>
+                <a href="/neon-color-generator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-bolt text-cyan-500"></i> Neon Color Generator
+                </a>
+                <a href="/colors" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-swatchbook text-indigo-600"></i> All 40+ Color Tools
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 
