@@ -374,12 +374,27 @@
             </div>
 
             <div class="gcGuideBox">
-                <h4><i class="fas fa-circle-info" style="color: #d97706;"></i> How TikTok Gift & Diamond Math Works</h4>
+                <h4><i class="fas fa-circle-info" style="color: #d97706;"></i> How TikTok Gift &amp; Diamond Math Works</h4>
                 <ul class="gcGuideList">
                     <li><strong>Coins to Diamonds:</strong> When a viewer sends a gift, TikTok awards the creator Diamonds equal to 50% of the coin value (e.g. 100 Coins = 50 Diamonds).</li>
                     <li><strong>Diamonds to USD:</strong> TikTok values each Diamond at exactly <strong>$0.005 USD</strong> (half a US cent). 200 Diamonds = $1.00 USD.</li>
                     <li><strong>Withdrawals:</strong> Creators can cash out Diamonds to PayPal, Venmo, or direct bank transfer once reaching the $10 or $50 minimum account threshold.</li>
                 </ul>
+            </div>
+
+            <!-- Related TikTok Money Tools -->
+            <div style="margin-top: 20px; padding: 18px 20px; background: #fffbeb; border: 1px solid #fef08a; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #92400e; margin-bottom: 2px;">
+                        <i class="fas fa-coins" style="color: #ca8a04;"></i> Need to buy or calculate coin bundle costs?
+                    </div>
+                    <div style="font-size: 12.5px; color: #78350f;">
+                        Compare desktop web recharge discounts vs mobile app pricing with our <a href="/tiktok-coin-calculator" style="color: #b45309; font-weight: 700; text-decoration: underline;">TikTok Coin Calculator</a>.
+                    </div>
+                </div>
+                <a href="/tiktok-coin-calculator" style="display: inline-flex; align-items: center; gap: 6px; background: #ca8a04; color: #ffffff; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none;">
+                    <span>Launch Coin Calculator</span> <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
         </div>
     </div>

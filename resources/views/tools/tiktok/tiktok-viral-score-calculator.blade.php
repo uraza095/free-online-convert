@@ -320,10 +320,25 @@
             </div>
 
             <div class="vsAdviceBox">
-                <h4><i class="fas fa-chart-line" style="color: #ff0050;"></i> Algorithmic Breakdown & Next Steps</h4>
+                <h4><i class="fas fa-chart-line" style="color: #ff0050;"></i> Algorithmic Breakdown &amp; Next Steps</h4>
                 <ul id="vsAdviceList" class="vsAdviceList">
                     <!-- Dynamic tips -->
                 </ul>
+            </div>
+
+            <!-- Related TikTok Money Tools -->
+            <div style="margin-top: 20px; padding: 18px 20px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #9f1239; margin-bottom: 2px;">
+                        <i class="fas fa-coins" style="color: #e11d48;"></i> Monetizing your viral TikTok traffic?
+                    </div>
+                    <div style="font-size: 12.5px; color: #881337;">
+                        Calculate live stream coin rates, gift conversions, and creator payouts with our free <a href="/tiktok-coin-calculator" style="color: #be123c; font-weight: 700; text-decoration: underline;">TikTok Coin Calculator</a>.
+                    </div>
+                </div>
+                <a href="/tiktok-coin-calculator" style="display: inline-flex; align-items: center; gap: 6px; background: #e11d48; color: #ffffff; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none;">
+                    <span>TikTok Coin Calculator</span> <i class="fas fa-arrow-right"></i>
+                </a>
             </div>
         </div>
     </div>

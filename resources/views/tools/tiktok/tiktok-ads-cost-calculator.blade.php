@@ -320,6 +320,21 @@
                     <li><strong>Leverage Spark Ads:</strong> Boosting organic posts that already show strong retention typically reduces CPA by 30-40% compared to dark in-feed ads.</li>
                 </ul>
             </div>
+
+            <!-- Related TikTok Money Tools -->
+            <div style="margin-top: 20px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 2px;">
+                        <i class="fas fa-coins" style="color: #ca8a04;"></i> Managing TikTok Live campaigns or creator gifting?
+                    </div>
+                    <div style="font-size: 12.5px; color: #64748b;">
+                        Calculate live recharge bundle costs and diamond payouts with our free <a href="/tiktok-coin-calculator" style="color: #2563eb; font-weight: 700; text-decoration: underline;">TikTok Coin Calculator</a>.
+                    </div>
+                </div>
+                <a href="/tiktok-coin-calculator" style="display: inline-flex; align-items: center; gap: 6px; background: #2563eb; color: #ffffff; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none;">
+                    <span>TikTok Coin Calculator</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
     </div>
 </div>
