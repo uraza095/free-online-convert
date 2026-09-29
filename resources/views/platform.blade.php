@@ -92,6 +92,15 @@
                 Generate realistic neural voiceovers with our <a href="/ai-text-to-speech-generator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">AI Text to Speech Generator</a>, craft engaging video screenplays via the <a href="/ai-video-script-generator-for-creators" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">AI Video Script Generator</a>, get instant homework tutoring with the <a href="/ai-study-buddy-homework-helper" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">AI Study Buddy</a>, or secure your accounts with our <a href="/password-generator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">Password Generator</a>. Explore all free generator utilities below.
             </p>
         </div>',
+        'calculator' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">High-Precision Calculators for Math, Science, Health &amp; Engineering</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Solve complex mathematical equations, estimate engineering materials, analyze physical exponential decay, and plan personal financial goals with our suite of 100% free online calculators. Every calculator features step-by-step mathematical breakdowns, real-time formula visualization, and instant unit switching.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Calculate radioactive decay and isotope timelines using our <a href="/half-life-calculator" style="color: #059669; font-weight: 600; text-decoration: underline;">Half-Life Calculator</a>, estimate masonry materials with the <a href="/brick-wall-calculator" style="color: #059669; font-weight: 600; text-decoration: underline;">Brick Wall Calculator</a>, perform advanced algebraic calculations via our <a href="/scientific-calculator" style="color: #059669; font-weight: 600; text-decoration: underline;">Scientific Calculator</a>, or convert fractions with the <a href="/percentage-to-decimal-converter" style="color: #059669; font-weight: 600; text-decoration: underline;">Percentage to Decimal Converter</a>. Explore all 80+ online calculators below.
+            </p>
+        </div>',
     ];
 
     if (empty($platform['intro_content']) && isset($customCategoryIntros[$platformKey])) {

@@ -185,7 +185,12 @@ return [
             ['slug' => 'scientific-calculator', 'label' => 'Scientific Calculator'],
             ['slug' => 'binary-calculator', 'label' => 'Binary Calculator'],
             ['slug' => 'hex-calculator', 'label' => 'Hex Calculator'],
-            ['slug' => 'half-life-calculator', 'label' => 'Half-Life Calculator'],
+            [
+                'slug' => 'half-life-calculator',
+                'label' => 'Half-Life Calculator',
+                'seo_title' => 'Half-Life Calculator - Formula, Decay Table & Solvers',
+                'seo_description' => 'Calculate half-life, remaining amount, initial quantity, or decay time using the formula N = N₀ × (1/2)^(t/T). Includes decay tables and worked examples.',
+            ],
 
             ['slug' => 'algebra-calculator', 'label' => 'Algebra Calculator'],
             ['slug' => 'equation-solver', 'label' => 'Equation Solver'],

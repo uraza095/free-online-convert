@@ -615,6 +615,12 @@ Route::get('/ai-text-to-speech-generator', function () use ($platforms) {
     ]);
 });
 
+Route::get('/half-life-calculator', function () use ($platforms) {
+    return view('tools.calculator.half-life-calculator', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/serp-preview', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {
