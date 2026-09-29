@@ -323,6 +323,33 @@
                 <li><strong>Exercise Energy Expenditure (EEE ~5-15%):</strong> Deliberate workouts, weightlifting, and sports.</li>
             </ul>
         </div>
+
+        <!-- Related Health & Fitness Tools -->
+        <div style="margin-top: 24px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #0f172a;">
+                <i class="fas fa-calculator" style="color: #0284c7;"></i> Explore Related Health &amp; Weight Management Calculators
+            </h4>
+            <p style="margin: 0 0 12px; font-size: 13.5px; color: #64748b; line-height: 1.6;">
+                Use your TDEE metrics to plan target weights, manage caloric deficits, and monitor body composition:
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/target-weight-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #4f46e5; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-bullseye"></i> Target Weight Calculator
+                </a>
+                <a href="/weight-loss-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #dc2626; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-fire"></i> Weight Loss Calorie Calculator
+                </a>
+                <a href="/weight-loss-percentage-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #059669; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-percent"></i> Weight Loss Percentage Calculator
+                </a>
+                <a href="/bmi-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-heart-pulse"></i> BMI Calculator
+                </a>
+                <a href="/body-fat-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #c026d3; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-child"></i> Body Fat Calculator
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 

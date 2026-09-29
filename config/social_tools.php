@@ -1049,7 +1049,12 @@ return [
             ['slug' => 'one-rep-max-calculator', 'label' => 'One Rep Max Calculator'],
             ['slug' => 'daily-calorie-calculator', 'label' => 'Daily Calorie Calculator'],
             ['slug' => 'healthy-weight-calculator', 'label' => 'Healthy Weight Calculator'],
-            ['slug' => 'target-weight-calculator', 'label' => 'Target Weight Calculator'],
+            [
+                'slug' => 'target-weight-calculator',
+                'label' => 'Target Weight Calculator',
+                'seo_title' => 'Target Weight Calculator - Goal Weight Timeline & Calorie Deficit Planner',
+                'seo_description' => 'Calculate your target goal weight, estimated completion timeline, and daily calorie deficit using BMI methods, Devine formulas, and healthy weight loss rates.',
+            ],
             ['slug' => 'weight-loss-calculator', 'label' => 'Weight Loss Calculator'],
             ['slug' => 'weight-gain-calculator', 'label' => 'Weight Gain Calculator'],
             [

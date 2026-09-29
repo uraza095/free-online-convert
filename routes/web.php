@@ -627,6 +627,12 @@ Route::get('/weight-loss-percentage-calculator', function () use ($platforms) {
     ]);
 });
 
+Route::get('/target-weight-calculator', function () use ($platforms) {
+    return view('tools.health-and-fitness-calculators.target-weight-calculator', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/twitter-money-calculator', function () use ($platforms) {
     return view('tools.twitter.twitter-money-calculator', [
         'platforms' => $platforms,
