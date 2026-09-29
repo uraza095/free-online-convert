@@ -83,6 +83,15 @@
                 Generate retro, pastel, neon, and earthy aesthetic schemes with our primary <a href="/color/palette" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Color Palette Generator</a> (including vintage and era presets), inspect and convert hex codes with the <a href="/color-code-finder" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Color Code Finder</a>, create soft aesthetics via the <a href="/pastel-color-generator" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Pastel Color Generator</a>, and build high-vibrancy themes with the <a href="/neon-color-generator" style="color: #7c3aed; font-weight: 600; text-decoration: underline;">Neon Color Generator</a>. Explore all 40+ color utilities below.
             </p>
         </div>',
+        'generator' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">Free Online AI Content, Audio &amp; Data Generators (No Signups)</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Supercharge your creative workflow and generate high-quality assets with our suite of 100% free online generator tools. Designed for video creators, students, marketers, and developers, every utility runs directly in your web browser with zero registration, no software downloads, and total privacy.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Generate realistic neural voiceovers with our <a href="/ai-text-to-speech-generator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">AI Text to Speech Generator</a>, craft engaging video screenplays via the <a href="/ai-video-script-generator-for-creators" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">AI Video Script Generator</a>, get instant homework tutoring with the <a href="/ai-study-buddy-homework-helper" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">AI Study Buddy</a>, or secure your accounts with our <a href="/password-generator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">Password Generator</a>. Explore all free generator utilities below.
+            </p>
+        </div>',
     ];
 
     if (empty($platform['intro_content']) && isset($customCategoryIntros[$platformKey])) {

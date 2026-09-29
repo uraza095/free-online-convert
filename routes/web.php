@@ -609,6 +609,12 @@ Route::get('/vintage-color-palette-generator', function () use ($platforms) {
     ]);
 });
 
+Route::get('/ai-text-to-speech-generator', function () use ($platforms) {
+    return view('tools.generator.ai-text-to-speech-generator', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/serp-preview', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {
