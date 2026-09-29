@@ -393,6 +393,24 @@ class CategorySubcategoriesService
                 [
                     'name' => 'Analytics & Revenue Calculators',
                     'slug' => 'analytics-calculators',
+                    'slugs' => [
+                        'tiktok-coin-calculator',
+                        'tiktok-gift-calculator',
+                        'tiktok-ads-cost-calculator',
+                        'tiktok-viral-score-calculator',
+                        'tiktok-money-calculator',
+                        'tiktok-live-earnings-calculator',
+                        'tiktok-creator-earnings-calculator',
+                        'tiktok-affiliate-earnings-calculator',
+                        'tiktok-rpm-calculator',
+                        'tiktok-cpm-calculator',
+                        'tiktok-engagement-rate-calculator',
+                        'tiktok-view-rate-calculator',
+                        'tiktok-like-ratio-calculator',
+                        'tiktok-followers-growth-calculator',
+                        'tiktok-post-time-calculator',
+                        'tiktok-video-length-calculator',
+                    ],
                     'patterns' => [
                         '*calculator*', '*rate*', '*ratio*', '*growth*'
                     ],
@@ -400,6 +418,16 @@ class CategorySubcategoriesService
                 [
                     'name' => 'Scripts, Hooks & Content Generators',
                     'slug' => 'scripts-hooks-generators',
+                    'slugs' => [
+                        'tiktok-script-writer',
+                        'tiktok-hook-generator',
+                        'tiktok-video-ideas-generator',
+                        'tiktok-affiliate-script-generator',
+                        'tiktok-product-description-generator',
+                        'tiktok-transcript-generator',
+                        'tiktok-comment-generator',
+                        'tiktok-random-comment-picker',
+                    ],
                     'patterns' => [
                         '*script*', '*hook*', '*video-ideas*', '*caption*', '*comment*', '*transcript*'
                     ],
@@ -407,6 +435,16 @@ class CategorySubcategoriesService
                 [
                     'name' => 'Profile, Usernames & Styling Tools',
                     'slug' => 'profile-usernames-fonts',
+                    'slugs' => [
+                        'tiktok-username-generator',
+                        'tiktok-username-checker',
+                        'tiktok-stylish-name-generator',
+                        'tiktok-shop-name-generator',
+                        'tiktok-bio-generator',
+                        'tiktok-font-generator',
+                        'tiktok-fancy-text-generator',
+                        'tiktok-emoji-generator',
+                    ],
                     'patterns' => [
                         '*username*', '*name*', '*bio*', '*font*', '*text*', '*emoji*', '*shop*'
                     ],
@@ -414,6 +452,11 @@ class CategorySubcategoriesService
                 [
                     'name' => 'Hashtag & Keyword Research',
                     'slug' => 'hashtags-keywords',
+                    'slugs' => [
+                        'tiktok-hashtag-generator',
+                        'tiktok-hashtag-analyzer',
+                        'tiktok-hashtag-counter',
+                    ],
                     'patterns' => [
                         '*hashtag*'
                     ],

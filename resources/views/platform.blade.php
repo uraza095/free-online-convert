@@ -37,7 +37,7 @@
         'png' => 'Free online PNG tools: convert to Base64, optimize quality and rotate PNG images in your browser.',
         'colors' => 'Generate aesthetic color palettes, find HEX/RGB codes, create gradients, and convert color models online for free.',
         'generator' => 'Fast, private, and free online generator tools for text, titles, usernames, and creative content. Instant generation without registration or downloads.',
-        'tiktok' => 'Free TikTok tools: coin and gift calculators, ads cost estimator and viral score checker. Pick a tool and start.',
+        'tiktok' => 'Explore 35+ free TikTok tools: TikTok coin calculator, live gift converter, ads cost estimator, viral score checker, scripts, and username generators.',
         'instagram' => 'Free Instagram tools: generate captions, extract hashtags, create Reel scripts, and check profile analytics.',
         'youtube' => 'Free YouTube creator tools: generate SEO titles and descriptions, find tags, analyze hashtags, and estimate channel RPM.',
         'twitter' => 'Free Twitter (X) creator tools: generate viral tweets, aesthetic bios, format text, and estimate potential monetization earnings.',
@@ -45,6 +45,22 @@
         'health-and-fitness-calculators' => 'Calculate BMI, body fat, calories, macros, TDEE, and fitness targets with fast, accurate, and free online health and fitness calculators in your browser.',
         'seo' => 'Comprehensive free online SEO tools: SERP simulators, Schema generators, robots.txt creators, XML sitemaps, heading analyzers, and meta tag inspectors.',
     ];
+
+    $customCategoryIntros = [
+        'tiktok' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">All-in-One Free TikTok Tools for Creators, Marketers &amp; Brands</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Unlock full creator performance and streamline your workflow with our comprehensive suite of 100% free TikTok tools. Whether you are analyzing live stream revenue, estimating ad campaign spend, or crafting high-converting viral content, our browser-based utilities deliver accurate, real-time calculations with zero signups or software downloads required.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Estimate recharge rates and web savings with our primary <a href="/tiktok-coin-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Coin Calculator</a>, convert diamonds and stream tips via the <a href="/tiktok-gift-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Gift Calculator</a>, calculate campaign budgets with the <a href="/tiktok-ads-cost-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Ads Cost Calculator</a>, and test reach potential with our <a href="/tiktok-viral-score-calculator" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">TikTok Viral Score Calculator</a>. From AI-driven hooks and video scripts to aesthetic fonts and hashtag generators, explore all 35+ free TikTok tools below.
+            </p>
+        </div>',
+    ];
+
+    if (empty($platform['intro_content']) && isset($customCategoryIntros[$platformKey])) {
+        $platform['intro_content'] = $customCategoryIntros[$platformKey];
+    }
 
     $rawDesc = !empty($platform['seo_description']) ? trim($platform['seo_description']) : (!empty($platform['description']) ? trim($platform['description']) : '');
     if ($rawDesc !== '' && mb_strlen($rawDesc) >= 120 && mb_strlen($rawDesc) <= 160) {
@@ -268,6 +284,43 @@
         'username' => 'fa-user-tag',
         'tag' => 'fa-tags',
     ];
+    $toolDescriptions = [
+        'tiktok-coin-calculator' => 'Calculate TikTok coin prices in USD, evaluate coin bundles, and discover desktop recharge discounts.',
+        'tiktok-gift-calculator' => 'Convert TikTok live gifts and diamonds into creator payouts and USD revenue estimations.',
+        'tiktok-ads-cost-calculator' => 'Estimate TikTok ad campaign costs, budgets, CPM, and target impressions for paid campaigns.',
+        'tiktok-viral-score-calculator' => 'Evaluate your video metrics to forecast viral reach potential and algorithmic distribution probability.',
+        'tiktok-money-calculator' => 'Calculate total creator earnings from views, creator rewards program, and brand collaborations.',
+        'tiktok-live-earnings-calculator' => 'Estimate potential revenue from TikTok live streaming sessions based on viewers and gift volume.',
+        'tiktok-creator-earnings-calculator' => 'Project monthly and annual TikTok Creator Rewards earnings based on qualified views and RPM.',
+        'tiktok-affiliate-earnings-calculator' => 'Estimate affiliate commissions, TikTok Shop earnings, and conversion revenues from product links.',
+        'tiktok-rpm-calculator' => 'Calculate Revenue Per Mille (RPM) per 1,000 qualified video views on your TikTok account.',
+        'tiktok-cpm-calculator' => 'Calculate Cost Per Mille (CPM) advertising expense for every 1,000 video impressions.',
+        'tiktok-engagement-rate-calculator' => 'Measure your authentic TikTok engagement rate across likes, comments, shares, and saves.',
+        'tiktok-view-rate-calculator' => 'Calculate video completion rates and viewer retention percentages across your uploaded clips.',
+        'tiktok-like-ratio-calculator' => 'Analyze the ratio of likes to views to assess audience resonance and content engagement.',
+        'tiktok-followers-growth-calculator' => 'Project account follower milestones and growth trajectories over daily, weekly, and monthly periods.',
+        'tiktok-post-time-calculator' => 'Find the optimal posting times for your target audience timezone to maximize day-one views.',
+        'tiktok-video-length-calculator' => 'Determine the ideal video duration for your niche to maximize completion rate and watch time.',
+        'tiktok-script-writer' => 'Generate high-retention TikTok video scripts with structured hooks, body talking points, and call-to-actions.',
+        'tiktok-hook-generator' => 'Create viral first-3-second video hooks designed to stop the scroll and boost audience retention.',
+        'tiktok-video-ideas-generator' => 'Brainstorm trending content ideas and creative video concepts tailored to your TikTok niche.',
+        'tiktok-affiliate-script-generator' => 'Generate persuasive promotional scripts optimized for TikTok Shop and affiliate marketing videos.',
+        'tiktok-product-description-generator' => 'Write compelling TikTok Shop product listings and caption copy that drive clicks and sales.',
+        'tiktok-transcript-generator' => 'Create clean, formatted transcripts from video scripts and speech notes for easy captioning.',
+        'tiktok-comment-generator' => 'Generate engaging, witty, and contextual comments to spark conversations and build community.',
+        'tiktok-random-comment-picker' => 'Pick fair and verified random winners from TikTok video comments for giveaways and contests.',
+        'tiktok-username-generator' => 'Generate creative, memorable, and aesthetic TikTok handles and usernames instantly.',
+        'tiktok-username-checker' => 'Check TikTok handle availability and character formatting guidelines before registering.',
+        'tiktok-stylish-name-generator' => 'Create stylish display names with unique unicode characters and custom creator aesthetics.',
+        'tiktok-shop-name-generator' => 'Generate catchy and professional brand names for your TikTok Shop storefront.',
+        'tiktok-bio-generator' => 'Craft punchy, high-converting TikTok profile bios complete with emojis and call-to-actions.',
+        'tiktok-font-generator' => 'Generate fancy and aesthetic copy-paste fonts for your TikTok bio, captions, and comments.',
+        'tiktok-fancy-text-generator' => 'Transform plain text into eye-catching unicode styles, bold lettering, and cursive fonts.',
+        'tiktok-emoji-generator' => 'Find and combine aesthetic emoji combos tailored for TikTok captions, bios, and comments.',
+        'tiktok-hashtag-generator' => 'Discover trending, high-traffic TikTok hashtags to expand organic reach on the For You page (FYP).',
+        'tiktok-hashtag-analyzer' => 'Analyze hashtag competition, view counts, and relevance to build optimized hashtag sets.',
+        'tiktok-hashtag-counter' => 'Count and validate TikTok hashtags to ensure you stay within caption limits and best practices.',
+    ];
 @endphp
 
 <div class="cat-hub-wrap">
@@ -375,6 +428,8 @@
                             <a 
                                 href="/{{ ltrim($slug, '/') }}" 
                                 class="cat-tool-card tool-card-item"
+                                title="Use {{ $label }}"
+                                aria-label="Use {{ $label }} - Free online tool"
                                 data-title="{{ strtolower($label) }}"
                                 data-slug="{{ strtolower($slug) }}"
                                 data-subcat="{{ $sc['slug'] }}"
@@ -388,11 +443,11 @@
 
                                 <h3 class="cat-tool-title">{{ $label }}</h3>
                                 <p class="cat-tool-desc">
-                                    Calculate, process, and convert {{ strtolower($label) }} securely in your browser.
+                                    {{ $toolDescriptions[$slug] ?? ("Calculate, process, and convert " . strtolower($label) . " securely in your browser.") }}
                                 </p>
 
                                 <div class="cat-tool-footer">
-                                    <span>Launch Tool</span>
+                                    <span>Use {{ $label }}</span>
                                     <i class="fas fa-arrow-right"></i>
                                 </div>
                             </a>
@@ -420,6 +475,8 @@
                 <a 
                     href="/{{ ltrim($slug, '/') }}" 
                     class="cat-tool-card tool-card-item"
+                    title="Use {{ $label }}"
+                    aria-label="Use {{ $label }} - Free online tool"
                     data-title="{{ strtolower($label) }}"
                     data-slug="{{ strtolower($slug) }}"
                 >
@@ -432,11 +489,11 @@
 
                     <h3 class="cat-tool-title">{{ $label }}</h3>
                     <p class="cat-tool-desc">
-                        Calculate, process, and convert {{ strtolower($label) }} securely in your browser.
+                        {{ $toolDescriptions[$slug] ?? ("Calculate, process, and convert " . strtolower($label) . " securely in your browser.") }}
                     </p>
 
                     <div class="cat-tool-footer">
-                        <span>Launch Tool</span>
+                        <span>Use {{ $label }}</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </a>
