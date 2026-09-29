@@ -579,6 +579,12 @@ Route::get('/storage/{path}', function (string $path) {
 })->where('path', '.*');
 
 
+Route::get('/instagram-caption-analyzer', function () use ($platforms) {
+    return view('tools.instagram.instagram-caption-analyzer', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/serp-preview', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {
@@ -1960,6 +1966,8 @@ $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($plat
             'slug' => $toolSlug,
             'label' => $tool['label'],
             'description' => $tool['description'] ?? ($platform['description'] ?? null),
+            'seo_title' => $tool['seo_title'] ?? null,
+            'seo_description' => $tool['seo_description'] ?? null,
             'page_title' => $tool['page_title'] ?? null,
             'page_intro' => $tool['page_intro'] ?? ($tool['description'] ?? null),
             'page_how_heading' => $tool['page_how_heading'] ?? null,
@@ -1976,6 +1984,23 @@ $renderToolHandler = function (string $categoryKey, string $toolSlug) use ($plat
             'label' => $platform['label'] ?? null,
             'description' => $platform['description'] ?? null,
         ]));
+    }
+
+    $configSocialPlatforms = config('social_tools', []);
+    foreach ($configSocialPlatforms as $cp) {
+        if (($cp['key'] ?? '') === ($platform['key'] ?? $categoryKey)) {
+            foreach (($cp['tools'] ?? []) as $ct) {
+                if (($ct['slug'] ?? '') === $toolSlug) {
+                    if (!empty($ct['seo_title'])) {
+                        $toolModel->seo_title = $ct['seo_title'];
+                    }
+                    if (!empty($ct['seo_description'])) {
+                        $toolModel->seo_description = $ct['seo_description'];
+                    }
+                    break 2;
+                }
+            }
+        }
     }
 
     $toolUiHtml = null;

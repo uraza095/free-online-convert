@@ -58,6 +58,23 @@ class ToolPreviewController extends Controller
                 ->firstOrFail();
         });
 
+        $configSocialPlatforms = config('social_tools', []);
+        foreach ($configSocialPlatforms as $cp) {
+            if (($cp['key'] ?? '') === ($tool->platform?->key ?? '')) {
+                foreach (($cp['tools'] ?? []) as $ct) {
+                    if (($ct['slug'] ?? '') === $toolSlug || ($ct['slug'] ?? '') === $lookupSlug) {
+                        if (!empty($ct['seo_title'])) {
+                            $tool->seo_title = $ct['seo_title'];
+                        }
+                        if (!empty($ct['seo_description'])) {
+                            $tool->seo_description = $ct['seo_description'];
+                        }
+                        break 2;
+                    }
+                }
+            }
+        }
+
         // Track and increment views for tool (session de-duped + daily trend)
         \App\Services\ViewTrackerService::record('tool', $tool->id, Tool::query()->where('id', $tool->id));
 

@@ -65,6 +65,15 @@
                 Encode graphics into clean data strings with our <a href="/png-to-base64" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG to Base64</a> generator, rotate images at any custom angle with the <a href="/png-rotator" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG Rotator</a>, enhance sharpness and color fidelity via the <a href="/png-quality-optimizer" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG Quality Optimizer</a>, or reduce payload sizes with our <a href="/compress-png" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG Compressor</a>. Convert seamlessly between formats using high-speed <a href="/png-to-jpg" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG to JPG</a> and next-gen <a href="/png-to-webp" style="color: #059669; font-weight: 600; text-decoration: underline;">PNG to WebP</a> converters below.
             </p>
         </div>',
+        'instagram' => '<div class="cat-intro-inner">
+            <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.75rem;">Free Instagram Creator Tools to Boost Reach, Hooks &amp; Engagement</h2>
+            <p style="margin-bottom: 0.75rem; color: #334155; line-height: 1.75;">
+                Supercharge your Instagram growth strategy and create content that stops the scroll with our suite of 100% free creator tools. Designed for influencers, social media managers, and digital marketers, our browser-based utilities help you optimize search algorithm keywords, craft viral hooks, and clean tag sets with zero signups or API connections required.
+            </p>
+            <p style="margin-bottom: 0; color: #334155; line-height: 1.75;">
+                Audit hook power and preview feed fold truncation with our primary <a href="/instagram-caption-analyzer" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Caption Analyzer</a>, extract and deduplicate tags using the <a href="/instagram-hashtag-extractor" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Hashtag Extractor</a>, construct high-retention video screenplays with the <a href="/instagram-reel-script-generator" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Reel Script Generator</a>, and generate engaging post copy with the <a href="/instagram-caption-generator" style="color: #e1306c; font-weight: 600; text-decoration: underline;">Instagram Caption Generator</a>. Explore all 35+ free Instagram tools below.
+            </p>
+        </div>',
     ];
 
     if (empty($platform['intro_content']) && isset($customCategoryIntros[$platformKey])) {
@@ -347,6 +356,13 @@
         'png-to-svg' => 'Convert raster PNG graphics into scalable SVG vector paths and shapes.',
         'base64-to-png' => 'Decode Base64 strings and Data URIs back into downloadable PNG image files.',
         'png-viewer' => 'View, inspect, and analyze transparent PNG images over customizable colorful grid backgrounds.',
+        'instagram-caption-analyzer' => 'Audit your caption for search keywords, inspect the 125-character fold cutoff preview, and score hook strength.',
+        'instagram-hashtag-extractor' => 'Extract, deduplicate, and clean hashtag sets from Instagram post captions and comments.',
+        'instagram-reel-script-generator' => 'Build high-retention short video scripts formatted into Hook, Bridge, Value, and CTA sections.',
+        'instagram-caption-generator' => 'Generate engaging, viral Instagram post captions with hooks, storytelling, and call-to-actions.',
+        'instagram-post-generator' => 'Generate complete Instagram post copy, visual concepts, and hashtags tailored to your niche.',
+        'instagram-bio-analyzer' => 'Analyze your Instagram bio for hook clarity, keyword discoverability, and click-through optimization.',
+        'instagram-engagement-rate-calculator' => 'Calculate your true Instagram profile and post engagement rate across likes and comments.',
     ];
 @endphp
 

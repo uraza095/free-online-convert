@@ -305,6 +305,32 @@
                 <li><strong>Part 4: The High-Intent CTA (25–30s):</strong> Direct them to Save for later reference or comment a trigger word for the full guide.</li>
             </ul>
         </div>
+
+        <!-- Related Instagram Tools -->
+        <div style="margin-top: 28px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">
+                    <i class="fas fa-layer-group" style="color: #e1306c; margin-right: 6px;"></i> Related Instagram Creator Tools
+                </h3>
+                <a href="/instagram" style="font-size: 13px; font-weight: 600; color: #e1306c; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                    View All Tools <i class="fas fa-arrow-right" style="font-size: 11px;"></i>
+                </a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
+                <a href="/instagram-caption-analyzer" style="display: block; padding: 12px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 13.5px; margin-bottom: 3px; color: #0f172a;"><i class="fas fa-magnifying-glass-chart" style="color: #e1306c; margin-right: 6px;"></i> Caption Analyzer</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Audit hook strength, 125-char feed cutoff, and keyword SEO.</div>
+                </a>
+                <a href="/instagram-hashtag-extractor" style="display: block; padding: 12px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 13.5px; margin-bottom: 3px; color: #0f172a;"><i class="fas fa-hashtag" style="color: #e1306c; margin-right: 6px;"></i> Hashtag Extractor</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Extract, clean, and deduplicate hashtag sets from captions and comments.</div>
+                </a>
+                <a href="/instagram-caption-generator" style="display: block; padding: 12px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; text-decoration: none; color: #0f172a; transition: all 0.2s ease;">
+                    <div style="font-weight: 600; font-size: 13.5px; margin-bottom: 3px; color: #0f172a;"><i class="fas fa-pen-nib" style="color: #fd1d1d; margin-right: 6px;"></i> Caption Generator</div>
+                    <div style="font-size: 12px; color: #64748b; line-height: 1.4;">Generate engaging caption copy with tone and emoji styling.</div>
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 

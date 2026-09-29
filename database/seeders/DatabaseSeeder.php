@@ -50,6 +50,8 @@ class DatabaseSeeder extends Seeder
                         'platform_id' => $platformModel->id,
                         'label' => $tool['label'],
                         'description' => $tool['description'] ?? null,
+                        'seo_title' => $tool['seo_title'] ?? null,
+                        'seo_description' => $tool['seo_description'] ?? null,
                         'is_active' => true,
                         'sort_order' => $toolIndex,
                     ],
