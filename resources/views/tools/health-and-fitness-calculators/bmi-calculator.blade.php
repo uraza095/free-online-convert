@@ -368,14 +368,28 @@
             </table>
         </div>
 
-        <!-- Guide Box -->
-        <div class="bmiGuideBox">
-            <h4 style="margin: 0 0 12px; font-size: 15px; color: #0f172a;"><i class="fas fa-circle-check" style="color: #059669;"></i> BMI Formula &amp; Limitations</h4>
-            <ul class="bmiGuideList">
-                <li><strong>Metric Formula:</strong> $\text{BMI} = \frac{\text{Weight (kg)}}{(\text{Height in meters})^2}$.</li>
-                <li><strong>Imperial Formula:</strong> $\text{BMI} = 703 \times \frac{\text{Weight (lbs)}}{(\text{Height in inches})^2}$.</li>
-                <li><strong>Limitation:</strong> BMI evaluates total body weight relative to height but does not distinguish between lean muscular mass and excess adipose body fat.</li>
-            </ul>
+        <!-- Related Health & Fitness Tools -->
+        <div style="margin-top: 24px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+            <h4 style="margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #0f172a;">
+                <i class="fas fa-calculator text-emerald-600"></i> Explore Related Health &amp; Weight Management Calculators
+            </h4>
+            <p style="margin: 0 0 12px; font-size: 13.5px; color: #64748b; line-height: 1.6;">
+                Track your body composition, clinical weight change percentage, and target goals:
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/weight-loss-percentage-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #059669; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-percent text-emerald-600"></i> Weight Loss Percentage Calculator &rarr;
+                </a>
+                <a href="/body-fat-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-ruler-combined text-purple-600"></i> Body Fat Calculator
+                </a>
+                <a href="/weight-loss-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-fire-flame-curved text-red-500"></i> Weight Loss Calculator
+                </a>
+                <a href="/target-weight-calculator" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; color: #334155; text-decoration: none; transition: all 0.15s;">
+                    <i class="fas fa-bullseye text-blue-600"></i> Target Weight Calculator
+                </a>
+            </div>
         </div>
     </div>
 </div>

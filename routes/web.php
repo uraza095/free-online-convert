@@ -621,6 +621,12 @@ Route::get('/half-life-calculator', function () use ($platforms) {
     ]);
 });
 
+Route::get('/weight-loss-percentage-calculator', function () use ($platforms) {
+    return view('tools.health-and-fitness-calculators.weight-loss-percentage-calculator', [
+        'platforms' => $platforms,
+    ]);
+});
+
 Route::get('/serp-preview', function () use ($platforms) {
     $platform = null;
     foreach ($platforms as $p) {

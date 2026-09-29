@@ -1052,7 +1052,12 @@ return [
             ['slug' => 'target-weight-calculator', 'label' => 'Target Weight Calculator'],
             ['slug' => 'weight-loss-calculator', 'label' => 'Weight Loss Calculator'],
             ['slug' => 'weight-gain-calculator', 'label' => 'Weight Gain Calculator'],
-            ['slug' => 'weight-loss-percentage-calculator', 'label' => 'Weight Loss Percentage Calculator'],
+            [
+                'slug' => 'weight-loss-percentage-calculator',
+                'label' => 'Weight Loss Percentage Calculator',
+                'seo_title' => 'Weight Loss Percentage Calculator - Percent Weight Change (kg, lbs, stone)',
+                'seo_description' => 'Calculate weight loss percentage, percent body weight change, and clinical health milestones (5%, 10%) using starting and current weight in kg, lbs, or stone.',
+            ],
             ['slug' => 'muscle-mass-calculator', 'label' => 'Muscle Mass Calculator'],
             ['slug' => 'waist-to-hip-ratio-calculator', 'label' => 'Waist-to-Hip Ratio Calculator'],
         ],
