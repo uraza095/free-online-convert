@@ -10,12 +10,15 @@ Free Online Convert provides over 200 web utilities for file conversion, image e
 - [Image & PNG Tools](https://free-online-convert.com/png): Conversions between PNG, JPG, WebP, SVG, and AVIF, plus cropping, resizing, and optimization.
 - [Calculators](https://free-online-convert.com/calculator): Scientific calculators, financial formulas, metric/imperial unit conversions, and algebraic solvers.
 - [Construction & Engineering](https://free-online-convert.com/construction): Concrete volume, beam load, and material estimators using standard SI units.
-- [Color Tools](https://free-online-convert.com/colors): Hex/RGB color pickers, contrast checkers, and palette generators.
-- [TikTok Tools](https://free-online-convert.com/tiktok): Engagement calculators, video length estimators, script and caption generators.
-- [YouTube Tools](https://free-online-convert.com/youtube): Title generators, SEO description creators, script outlines, and tag optimizers.
-- [Instagram Tools](https://free-online-convert.com/instagram): Caption generators, hashtag finders, bio writers, and post ideas.
-- [Twitter/X Tools](https://free-online-convert.com/twitter): Tweet formatters, thread generators, and bio generators.
-- [Blog](https://free-online-convert.com/blog): Guides on file formats, compression, and document workflows.
+- [Health & Fitness Calculators](https://free-online-convert.com/health-and-fitness-calculators): BMI, body fat, calorie, macro, and TDEE calculators for health tracking.
+- [Color Tools](https://free-online-convert.com/colors): Hex/RGB color pickers, contrast checkers, palette generators, and gradient creators.
+- [Generator Tools](https://free-online-convert.com/generator): AI text-to-speech, password, UUID, and creative content generators.
+- [SEO Tools](https://free-online-convert.com/seo): SERP preview, schema generator, robots.txt creator, sitemap builder, and meta tag extractor.
+- [TikTok Tools](https://free-online-convert.com/tiktok): Engagement calculators, coin and gift converters, video length estimators, script and caption generators.
+- [YouTube Tools](https://free-online-convert.com/youtube): SEO title generators, description creators, tag optimizers, and RPM calculators.
+- [Instagram Tools](https://free-online-convert.com/instagram): Caption generators, hashtag finders, bio writers, and engagement rate calculators.
+- [Twitter/X Tools](https://free-online-convert.com/twitter): Tweet formatters, thread generators, money calculators, and bio creators.
+- [Blog](https://free-online-convert.com/blog): Guides on file formats, compression, social media growth, and document workflows.
 
 ## Policies
 

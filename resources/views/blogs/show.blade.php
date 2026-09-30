@@ -29,17 +29,24 @@
         <meta name="keywords" content="{{ $bKeywords }}">
     @endif
     <link rel="canonical" href="{{ $bCanonical }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="Free Online Convert">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ $bTitle }}">
     <meta property="og:description" content="{{ $bDesc }}">
     <meta property="og:url" content="{{ $bCanonical }}">
+    <meta property="og:site_name" content="Free Online Convert">
+    <meta property="og:locale" content="en_US">
     @if ($bImage)
         <meta property="og:image" content="{{ $bImage }}">
+        <meta property="og:image:alt" content="{{ $bTitle }}">
     @endif
     <meta property="article:published_time" content="{{ $blog->created_at->toIso8601String() }}">
     <meta property="article:modified_time" content="{{ $blog->updated_at->toIso8601String() }}">
+    <meta property="og:updated_time" content="{{ $blog->updated_at->toIso8601String() }}">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
@@ -47,6 +54,7 @@
     <meta name="twitter:description" content="{{ $bDesc }}">
     @if ($bImage)
         <meta name="twitter:image" content="{{ $bImage }}">
+        <meta name="twitter:image:alt" content="{{ $bTitle }}">
     @endif
 
     <!-- JSON-LD Structured Data for Blog Article (BlogPosting & BreadcrumbList) -->
@@ -66,6 +74,7 @@
           "image": [
             "{{ $bImage }}"
           ],
+          "inLanguage": "en-US",
           "datePublished": "{{ $blog->created_at->toIso8601String() }}",
           "dateModified": "{{ $blog->updated_at->toIso8601String() }}",
           "author": {
@@ -78,7 +87,9 @@
             "name": "Free Online Convert",
             "logo": {
               "@@type": "ImageObject",
-              "url": "https://free-online-convert.com/favicon.png"
+              "url": "https://free-online-convert.com/favicon.png",
+              "width": 512,
+              "height": 512
             }
           }
         },

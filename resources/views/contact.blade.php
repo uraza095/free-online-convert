@@ -1,8 +1,33 @@
 @extends('layouts.app', [
-    'title' => 'Contact Us - Free Online File Converters & Web Tools',
-    'description' => 'Get in touch with the Free Online Convert team for tool requests, feedback, technical support, or partnership inquiries.',
+    'title' => 'Contact Us - Free Online Convert Support & Tool Requests',
+    'description' => 'Contact the Free Online Convert team for tool requests, feedback, technical support, or partnership inquiries. Email us at uraza095@gmail.com.',
     'canonical' => url('/contact')
 ])
+
+@push('head')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "ContactPage",
+  "@@id": "{{ url('/contact') }}#contactpage",
+  "url": "{{ url('/contact') }}",
+  "name": "Contact Free Online Convert",
+  "description": "Contact the Free Online Convert team for tool requests, feedback, technical support, or partnership inquiries.",
+  "mainEntity": {
+    "@@type": "Organization",
+    "name": "Free Online Convert",
+    "url": "https://free-online-convert.com",
+    "email": "uraza095@gmail.com",
+    "contactPoint": {
+      "@@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "uraza095@gmail.com",
+      "availableLanguage": "English"
+    }
+  }
+}
+</script>
+@endpush
 
 @section('content')
 <div style="max-width: 900px; margin: 0 auto; padding: 40px 16px;">
@@ -30,8 +55,8 @@
                 <p style="font-size: 13.5px; color: #64748b; margin-bottom: 12px; line-height: 1.5;">
                     Send us an email anytime and our technical team will get back to you within 24–48 hours.
                 </p>
-                <a href="mailto:support@free-online-convert.com" style="font-size: 14px; font-weight: 700; color: #2563eb; text-decoration: none;">
-                    support@free-online-convert.com
+                <a href="mailto:uraza095@gmail.com" style="font-size: 14px; font-weight: 700; color: #2563eb; text-decoration: none;">
+                    uraza095@gmail.com
                 </a>
             </div>
 

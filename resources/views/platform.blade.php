@@ -149,30 +149,42 @@
         $catCanonical = !empty($platform['seo_canonical_url']) ? $platform['seo_canonical_url'] : url('/' . $catKey);
         $catTools = $platform['tools'] ?? [];
     @endphp
+    <meta name="theme-color" content="#2563eb">
 
     <meta name="description" content="{{ $catMetaDesc }}">
     @if ($catKeywords)
         <meta name="keywords" content="{{ $catKeywords }}">
     @endif
     @if ($catRobots)
-        <meta name="robots" content="{{ $catRobots }}">
+        <meta name="robots" content="{{ $catRobots }}, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+        <meta name="bingbot" content="{{ $catRobots }}, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    @else
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+        <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     @endif
     <link rel="canonical" href="{{ $catCanonical }}">
     <!-- AI & LLM Discoverability (llms.txt) -->
     <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index">
+    <meta name="author" content="Free Online Convert">
 
     <!-- Content Dates for Search Engines & E-E-A-T -->
-    <meta name="date" content="2024-01-15T00:00:00+00:00">
-    <meta name="last-modified" content="{{ date('c') }}">
-    <meta property="article:published_time" content="2024-01-15T00:00:00+00:00">
-    <meta property="article:modified_time" content="{{ date('c') }}">
-    <meta property="og:updated_time" content="{{ date('c') }}">
+    @php
+        $catPublishedIso = !empty($platform['created_at']) ? \Carbon\Carbon::parse($platform['created_at'])->toIso8601String() : '2024-01-15T00:00:00+00:00';
+        $catModifiedIso = !empty($platform['updated_at']) ? \Carbon\Carbon::parse($platform['updated_at'])->toIso8601String() : date('c');
+    @endphp
+    <meta name="date" content="{{ $catPublishedIso }}">
+    <meta name="last-modified" content="{{ $catModifiedIso }}">
+    <meta property="article:published_time" content="{{ $catPublishedIso }}">
+    <meta property="article:modified_time" content="{{ $catModifiedIso }}">
+    <meta property="og:updated_time" content="{{ $catModifiedIso }}">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $catOgTitle }}">
     <meta property="og:description" content="{{ $catOgDesc }}">
     <meta property="og:url" content="{{ $catCanonical }}">
+    <meta property="og:site_name" content="Free Online Convert">
+    <meta property="og:locale" content="en_US">
     @if ($catOgImage)
         <meta property="og:image" content="{{ $catOgImage }}">
     @endif
@@ -205,13 +217,14 @@
           "url": "{{ $catCanonical }}",
           "name": "{{ $catLabel }} - Free Online Tools Suite",
           "description": "{{ $catMetaDesc }}",
-          "datePublished": "2024-01-15T00:00:00+00:00",
-          "dateModified": "{{ date('c') }}",
+          "datePublished": "{{ $catPublishedIso }}",
+          "dateModified": "{{ $catModifiedIso }}",
           "isPartOf": {
             "@@type": "WebSite",
             "name": "Free Online Convert",
             "url": "https://free-online-convert.com"
           },
+          "inLanguage": "en-US",
           "author": {
             "@@type": "Person",
             "name": "Urraish Raza",

@@ -173,7 +173,7 @@
 
 <div class="blogContainer">
     <div class="blogHeader">
-        <h1 class="blogTitle">ToolSpark Blog</h1>
+        <h1 class="blogTitle">Free Online Convert Blog</h1>
         <p class="blogSub">Expert guides, social media insights, and conversion tips to help you stand out and grow your channel.</p>
     </div>
 

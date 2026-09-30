@@ -1,6 +1,8 @@
 @extends('layouts.app', ['title' => 'Search Results - Free Online Convert', 'platforms' => $platforms])
 
 @push('head')
+<meta name="robots" content="noindex, follow">
+<meta name="bingbot" content="noindex, follow">
 <style>
   .search-page-wrap {
     max-width: 1100px;

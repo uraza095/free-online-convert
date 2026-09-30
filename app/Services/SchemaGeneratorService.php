@@ -52,8 +52,10 @@ class SchemaGeneratorService
             'operatingSystem' => 'All (Web Browser, Windows, Mac, Linux, iOS, Android)',
             'browserRequirements' => 'Requires JavaScript. Requires HTML5.',
             'description' => $cleanDesc,
-            'inLanguage' => 'en',
+            'inLanguage' => 'en-US',
             'isAccessibleForFree' => true,
+            'datePublished' => $tool->created_at?->toIso8601String(),
+            'dateModified' => $tool->updated_at?->toIso8601String(),
             'offers' => [
                 '@type' => 'Offer',
                 'price' => '0',
@@ -66,8 +68,15 @@ class SchemaGeneratorService
                 'url' => url('/'),
                 'logo' => [
                     '@type' => 'ImageObject',
-                    'url' => url('/images/logo.png'),
+                    'url' => url('/favicon.png'),
+                    'width' => 512,
+                    'height' => 512,
                 ],
+            ],
+            'author' => [
+                '@type' => 'Person',
+                'name' => 'Urraish Raza',
+                'url' => url('/about'),
             ],
         ];
 
@@ -202,7 +211,9 @@ class SchemaGeneratorService
             'url' => $canonical,
             'name' => $category->page_title ?: "{$catLabel} - Free Online Tools Suite",
             'description' => $cleanDesc,
-            'inLanguage' => 'en',
+            'inLanguage' => 'en-US',
+            'datePublished' => $category->created_at?->toIso8601String(),
+            'dateModified' => $category->updated_at?->toIso8601String(),
             'isPartOf' => [
                 '@type' => 'WebSite',
                 'name' => 'Free Online Convert',
@@ -416,7 +427,7 @@ class SchemaGeneratorService
                      'name' => 'Free Online Convert',
                      'url' => url('/'),
                  ],
-                 'inLanguage' => 'en',
+                 'inLanguage' => 'en-US',
              ];
          } elseif ($slug === 'about') {
              // About Us Page Schema
@@ -426,7 +437,7 @@ class SchemaGeneratorService
                  'url' => $canonical,
                  'name' => $page->seo_title ?: 'About Us - Free Online Convert',
                  'description' => $cleanDesc,
-                 'inLanguage' => 'en',
+                 'inLanguage' => 'en-US',
                  'mainEntity' => [
                      '@type' => 'Organization',
                      'name' => 'Free Online Convert',
@@ -463,7 +474,7 @@ class SchemaGeneratorService
                  'url' => $canonical,
                  'name' => $page->seo_title ?: 'Contact Us - Free Online Convert',
                  'description' => $cleanDesc,
-                 'inLanguage' => 'en',
+                 'inLanguage' => 'en-US',
                  'mainEntity' => [
                      '@type' => 'Organization',
                      'name' => 'Free Online Convert',
@@ -471,7 +482,7 @@ class SchemaGeneratorService
                      'contactPoint' => [
                          '@type' => 'ContactPoint',
                          'contactType' => 'customer support',
-                         'email' => 'support@free-online-convert.com',
+                         'email' => 'uraza095@gmail.com',
                          'availableLanguage' => 'English',
                      ],
                  ],
@@ -503,7 +514,7 @@ class SchemaGeneratorService
                  'url' => $canonical,
                  'name' => $page->seo_title ?: 'Free Online Convert Blog - Guides, Tutorials & News',
                  'description' => $cleanDesc,
-                 'inLanguage' => 'en',
+                 'inLanguage' => 'en-US',
                  'publisher' => [
                      '@type' => 'Organization',
                      'name' => 'Free Online Convert',
@@ -538,7 +549,7 @@ class SchemaGeneratorService
                  'url' => $canonical,
                  'name' => $page->seo_title ?: "{$name} - Free Online Convert",
                  'description' => $cleanDesc,
-                 'inLanguage' => 'en',
+                 'inLanguage' => 'en-US',
                  'isPartOf' => [
                      '@type' => 'WebSite',
                      'name' => 'Free Online Convert',

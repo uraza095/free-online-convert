@@ -1,6 +1,6 @@
 @extends('layouts.app', [
-    'title' => 'Privacy Policy & Data Protection - ToolSpark',
-    'description' => 'Read the ToolSpark Privacy Policy to understand how our free, client-side tools protect your privacy, how Google AdSense uses cookies, and your data rights.',
+    'title' => 'Privacy Policy & Data Protection - Free Online Convert',
+    'description' => 'Read the Free Online Convert Privacy Policy to understand how our free, client-side tools protect your privacy, how Google AdSense uses cookies, and your data rights.',
     'canonical' => url('/privacy-policy')
 ])
 
@@ -36,7 +36,7 @@
     <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 36px; color: #334155; line-height: 1.8; font-size: 15px;">
         
         <h2 style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 14px;">1. Introduction</h2>
-        <p>ToolSpark (accessible at <a href="https://toolspark.ai" style="color: #2563eb; text-decoration: underline;">https://toolspark.ai</a>, referred to as &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) provides a comprehensive suite of free, browser-based online tools including calculators, converters, generators, and digital utilities. We are deeply committed to transparency and respecting your personal privacy.</p>
+        <p>Free Online Convert (accessible at <a href="https://free-online-convert.com" style="color: #2563eb; text-decoration: underline;">https://free-online-convert.com</a>, referred to as &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) provides a comprehensive suite of free, browser-based online tools including calculators, converters, generators, and digital utilities. We are deeply committed to transparency and respecting your personal privacy.</p>
         <p>This Privacy Policy explains what information is collected when you visit our website, how that data is used, how third-party advertising partners (such as Google AdSense) utilize cookies, and the controls available to you.</p>
 
         <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 32px 0;">
@@ -122,7 +122,7 @@
 
         <h2 style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 14px;">7. Children's Privacy (COPPA Compliance)</h2>
         <p>Our website and online utilities are intended for general audiences and are not directed at children under the age of 13 (or under 16 in the EEA/UK). We do not knowingly collect, request, or store personally identifiable information from children under 13 in compliance with the Children's Online Privacy Protection Act (COPPA).</p>
-        <p>If you are a parent or guardian and believe that a child has submitted personal information through our website, please contact us immediately at <a href="mailto:support@toolspark.ai" style="color: #2563eb; text-decoration: underline;">support@toolspark.ai</a> so that we can promptly remove the relevant log entries.</p>
+        <p>If you are a parent or guardian and believe that a child has submitted personal information through our website, please contact us immediately at <a href="mailto:uraza095@gmail.com" style="color: #2563eb; text-decoration: underline;">uraza095@gmail.com</a> so that we can promptly remove the relevant log entries.</p>
 
         <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 32px 0;">
 
@@ -144,9 +144,9 @@
         <h2 style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 14px;">11. Contact Us</h2>
         <p>If you have any questions, comments, or data privacy requests regarding this Privacy Policy or our practices, please reach out to us:</p>
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px 22px; margin-top: 16px;">
-            <p style="margin: 0 0 8px 0;"><strong>ToolSpark</strong></p>
-            <p style="margin: 0 0 8px 0;"><strong>Website:</strong> <a href="https://toolspark.ai" style="color: #2563eb; text-decoration: underline;">https://toolspark.ai</a></p>
-            <p style="margin: 0;"><strong>Privacy Inquiries &amp; Support:</strong> <a href="mailto:support@toolspark.ai" style="color: #2563eb; text-decoration: underline; font-weight: 600;">support@toolspark.ai</a></p>
+            <p style="margin: 0 0 8px 0;"><strong>Free Online Convert</strong></p>
+            <p style="margin: 0 0 8px 0;"><strong>Website:</strong> <a href="https://free-online-convert.com" style="color: #2563eb; text-decoration: underline;">https://free-online-convert.com</a></p>
+            <p style="margin: 0;"><strong>Privacy Inquiries &amp; Support:</strong> <a href="mailto:uraza095@gmail.com" style="color: #2563eb; text-decoration: underline; font-weight: 600;">uraza095@gmail.com</a></p>
         </div>
     </div>
 </div>

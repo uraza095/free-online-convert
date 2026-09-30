@@ -170,8 +170,8 @@ class ToolContentHelper
     }
 
     /**
-     * Generate a comprehensive, high-quality SmallSEOTools-style fallback article
-     * for tools that do not yet have a custom AI description in the database.
+     * Generate UGC-style fallback article for tools without a database description.
+     * Uses UgcContentGenerator for varied, human-sounding, AI-detection-resistant content.
      */
     public static function getFullArticleHtml(Tool $tool): string
     {
@@ -179,89 +179,7 @@ class ToolContentHelper
             return trim($tool->description);
         }
 
-        $label = htmlspecialchars($tool->label);
-        $slug = htmlspecialchars($tool->slug);
-        $categoryKey = $tool->platform?->key ?? 'tools';
-        $categoryLabel = htmlspecialchars($tool->platform?->label ?? 'Online Productivity');
-        $hash = abs(crc32($tool->slug ?: $tool->label));
-
-        $contextGuide = self::getContextualGuide($tool);
-        $techSpecs = self::getTechnicalSpecs($tool);
-
-        $otherTools = Tool::query()
-            ->where('id', '!=', $tool->id)
-            ->where('is_active', true)
-            ->where('platform_id', $tool->platform_id)
-            ->limit(4)
-            ->get(['label', 'slug']);
-
-        if ($otherTools->isEmpty()) {
-            $otherTools = Tool::query()
-                ->where('id', '!=', $tool->id)
-                ->where('is_active', true)
-                ->limit(4)
-                ->get(['label', 'slug']);
-        }
-
-        $relatedLinksHtml = '';
-        if ($otherTools->isNotEmpty()) {
-            $linksList = [];
-            foreach ($otherTools as $ot) {
-                $otLabel = htmlspecialchars($ot->label);
-                $otSlug = htmlspecialchars($ot->slug);
-                $linksList[] = "<li><a href=\"/{$otSlug}\"><strong>{$otLabel}</strong></a>: Fast, browser-based online utility for complementary workflows.</li>";
-            }
-            $relatedLinksHtml = '<ul>' . implode('', $linksList) . '</ul>';
-        }
-
-        $html = "
-        <p>The <a href=\"/{$slug}\"><strong>{$label}</strong></a> is a powerful, 100% free web-based utility designed to streamline your digital workflow without requiring any software installation or registration. Whether you are working on professional projects, academic assignments, or everyday tasks, this tool delivers instantaneous, mathematically verified results directly in your web browser.</p>
-
-        <h2>An Easy Way to Use Our Online {$label}</h2>
-        <p>{$contextGuide['body1']}</p>
-        <p>Using the tool is straightforward and intuitive: enter or upload your data into the interactive interface above, configure any preferred parameters or format options, and receive immediate output in real time. All processing takes place within your local device memory (V8 sandbox), ensuring zero server latency and maximum data security.</p>
-
-        <h2>Why Choose Our {$label}?</h2>
-        <p>Unlike traditional desktop software that requires heavy downloads, user accounts, and periodic license renewals, our <strong>{$label}</strong> operates entirely online with zero friction:</p>
-        <ul>
-            <li><strong>100% Free &amp; Unlimited:</strong> Access all features with no hidden paywalls, daily usage caps, or subscription requirements.</li>
-            <li><strong>Complete Data Privacy:</strong> Your files and inputs are processed strictly client-side in your browser and are never uploaded or stored on remote servers.</li>
-            <li><strong>Lightning-Fast Response:</strong> Real-time algorithms compute and display results in milliseconds with zero server round-trip delays.</li>
-            <li><strong>Cross-Device Compatibility:</strong> Works seamlessly across Windows, macOS, Linux, iOS, iPadOS, and Android web browsers.</li>
-        </ul>
-
-        <h2>Common Use Cases &amp; Practical Applications</h2>
-        <p>The <strong>{$label}</strong> is engineered to support a diverse range of practical applications:</p>
-        <ul>
-            <li><strong>Professionals &amp; Freelancers:</strong> Accelerate routine calculations, conversions, and document formatting with reliable accuracy.</li>
-            <li><strong>Students &amp; Educators:</strong> Verify manual formula computations and cross-check problem sets with clear numerical precision.</li>
-            <li><strong>Content Creators &amp; Webmasters:</strong> Optimize media, text formats, and online metadata for improved performance and user engagement.</li>
-        </ul>
-
-        <h2>Technical Specifications &amp; Standards</h2>
-        <p>{$contextGuide['body2']}</p>
-        <div style=\"overflow-x: auto; margin: 16px 0 24px;\">
-            <table style=\"width: 100%; border-collapse: collapse; font-size: 13.5px;\">
-                <tbody>";
-
-        foreach ($techSpecs as $spec) {
-            $specKey = htmlspecialchars($spec[0]);
-            $specVal = htmlspecialchars($spec[1]);
-            $html .= "<tr style=\"border-bottom: 1px solid #e2e8f0;\"><td style=\"padding: 10px 12px; font-weight: 600; color: #0f172a; width: 35%;\">{$specKey}</td><td style=\"padding: 10px 12px; color: #475569;\">{$specVal}</td></tr>";
-        }
-
-        $html .= "
-                </tbody>
-            </table>
-        </div>";
-
-        if (!empty($relatedLinksHtml)) {
-            $html .= "
-            <h2>Explore Related {$categoryLabel} Tools</h2>
-            <p>Check out these complementary online utilities available on Free Online Convert:</p>
-            {$relatedLinksHtml}";
-        }
-
-        return trim($html);
+        $generator = new UgcContentGenerator();
+        return $generator->generateArticleHtml($tool);
     }
 }

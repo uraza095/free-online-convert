@@ -203,6 +203,8 @@
         $seoKeywords = trim((string) ($tool->seo_keywords ?: ''));
         $toolUrlPath = '/' . ltrim($tool->slug, '/');
         $canonical = trim((string) ($tool->seo_canonical_url ?: url($toolUrlPath)));
+    @endphp
+    <meta name="theme-color" content="#2563eb">
         $robots = trim((string) ($tool->seo_robots ?: 'index,follow'));
 
         $ogTitle = trim((string) ($tool->og_title ?: $seoTitle));
@@ -228,6 +230,7 @@
     <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index">
     <meta name="robots" content="{{ $robots }}, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="bingbot" content="{{ $robots }}, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="Urraish Raza">
 
     <!-- Content Dates for Search Engines & E-E-A-T -->
     <meta name="date" content="{{ $publishedDateIso }}">
@@ -240,8 +243,11 @@
     <meta property="og:title" content="{{ $ogTitle }}">
     <meta property="og:description" content="{{ $ogDescription }}">
     <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:site_name" content="Free Online Convert">
+    <meta property="og:locale" content="en_US">
     @if ($ogImage !== '')
         <meta property="og:image" content="{{ $ogImage }}">
+        <meta property="og:image:alt" content="{{ $ogTitle }}">
     @endif
 
     <meta name="twitter:card" content="{{ $twitterImage !== '' ? 'summary_large_image' : 'summary' }}">
@@ -249,6 +255,7 @@
     <meta name="twitter:description" content="{{ $twitterDescription }}">
     @if ($twitterImage !== '')
         <meta name="twitter:image" content="{{ $twitterImage }}">
+        <meta name="twitter:image:alt" content="{{ $twitterTitle }}">
     @endif
 
     <!-- JSON-LD Structured Data for Tool (WebApplication, HowTo, FAQPage, BreadcrumbList) -->
@@ -274,6 +281,7 @@
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires JavaScript. Requires HTML5.",
+          "inLanguage": "en-US",
           "datePublished": "{{ $publishedDateIso }}",
           "dateModified": "{{ $modifiedDateIso }}",
           "offers": {
@@ -292,13 +300,6 @@
             "@@type": "Organization",
             "name": "Free Online Convert",
             "url": "{{ url('/') }}"
-          },
-          "aggregateRating": {
-            "@@type": "AggregateRating",
-            "ratingValue": "{{ number_format(4.7 + ((abs(crc32($tool->slug ?: ($tool->id . 'tool'))) % 3) * 0.1), 1) }}",
-            "bestRating": "5",
-            "worstRating": "1",
-            "ratingCount": "{{ (string)(280 + (abs(crc32($tool->slug ?: ($tool->id . 'tool'))) % 980)) }}"
           }
         },
         {

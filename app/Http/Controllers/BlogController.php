@@ -38,7 +38,7 @@ class BlogController extends Controller
         return view('blogs.index', [
             'blogs' => $blogs,
             'platforms' => $this->getPlatforms(),
-            'title' => 'Blog - Insights & Image Guides | ToolSpark',
+            'title' => 'Blog - Insights, Guides & Tutorials | Free Online Convert',
             'meta_description' => 'Browse our latest blog posts on image processing, converter guides, social media insights, and design tips.',
         ]);
     }
@@ -54,9 +54,9 @@ class BlogController extends Controller
         \App\Services\ViewTrackerService::record('blog', $blog->id, Blog::query()->where('id', $blog->id));
 
         // Dynamically resolve meta fields, falling back to basic fields if empty
-        $title = $blog->meta_title ?: $blog->title . ' | ToolSpark Blog';
+        $title = $blog->meta_title ?: $blog->title . ' | Free Online Convert Blog';
         $metaDescription = $blog->meta_description ?: ($blog->summary ?: Str::limit(strip_tags($blog->description), 150));
-        $metaKeywords = $blog->meta_keywords ?: 'blog, toolspark, social-media';
+        $metaKeywords = $blog->meta_keywords ?: 'blog, free online convert, social-media, tools';
 
         return view('blogs.show', [
             'blog' => $blog,

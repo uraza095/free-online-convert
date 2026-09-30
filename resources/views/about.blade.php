@@ -1,8 +1,32 @@
 @extends('layouts.app', [
-    'title' => 'About Us - Free Online File Converters & Web Tools',
-    'description' => 'Learn about Free Online Convert, our mission to provide lightning-fast, private, and 100% free converters, calculators, and digital utilities.',
+    'title' => 'About Us - Free Online Converters, Calculators & Tools',
+    'description' => 'Learn about Free Online Convert: our mission to provide 200+ lightning-fast, private, and 100% free online converters, calculators, and digital tools. No signup required.',
     'canonical' => url('/about')
 ])
+
+@push('head')
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "AboutPage",
+  "@@id": "{{ url('/about') }}#aboutpage",
+  "url": "{{ url('/about') }}",
+  "name": "About Free Online Convert",
+  "description": "Learn about Free Online Convert: our mission to provide 200+ lightning-fast, private, and 100% free online converters, calculators, and digital tools.",
+  "mainEntity": {
+    "@@type": "Organization",
+    "name": "Free Online Convert",
+    "url": "https://free-online-convert.com",
+    "foundingDate": "2024",
+    "founder": {
+      "@@type": "Person",
+      "name": "Urraish Raza",
+      "jobTitle": "Lead Software Engineer"
+    }
+  }
+}
+</script>
+@endpush
 
 @section('content')
 <div style="max-width: 900px; margin: 0 auto; padding: 40px 16px;">

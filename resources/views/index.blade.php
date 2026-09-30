@@ -1,6 +1,6 @@
 @extends('layouts.app', [
-    'title' => 'Free Online Converters & Calculators - Units, Images & More',
-    'meta_description' => 'Convert units, calculate anything and use free social media, color and image tools. Fast, free and works on any device.',
+    'title' => 'Free Online Converters, Calculators & Digital Tools - 200+ Free Tools',
+    'meta_description' => 'Use 200+ free online converters, calculators, and digital tools. Convert units, images, PDFs, colors, and social media metrics. Fast, private, no signup. Works on any device.',
     'platforms' => $platforms
 ])
 
@@ -135,7 +135,7 @@
 
 <div class="home-page-title">
     <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin: 0 0 8px 0; font-family: 'Outfit', sans-serif;">Free Online Converters, Calculators &amp; Digital Tools</h1>
-    <p style="font-size: 15px; color: #64748b; margin: 0; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.6;">Convert unit measurements (length, weight, volume), perform fast mathematical and health calculations, analyze social media metrics, and process images directly in your browser with {{ $totalTools }}+ free online tools.</p>
+    <p style="font-size: 15px; color: #64748b; margin: 0; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.6;">Access {{ $totalTools }}+ free online tools including unit converters for length, weight, and volume, health and fitness calculators, PNG and image converters, color palette generators, and social media tools for TikTok, Instagram, YouTube, and X (Twitter). All tools are browser-based, private, and require no signup.</p>
 </div>
 
 <!-- Featured & High-Priority Quick-Launch Directory -->
@@ -279,10 +279,10 @@
     <!-- Comprehensive On-Page SEO Content Section (Resolves Audit Gap) -->
     <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px; margin-bottom: 24px;">
       <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 12px; font-family: 'Outfit', sans-serif;">
-        Free Online Converter, Calculator, Generator & Color Palette Suite
+        Free Online Converter, Calculator, Generator &amp; Color Palette Suite
       </h2>
       <p style="font-size: 14px; color: #334155; line-height: 1.7; margin-bottom: 16px;">
-        <strong>Free Online Convert</strong> provides high-speed, 100% private web utilities across every digital category: convert <strong>PNG images, PDF documents, audio & video</strong>, run instant <strong>construction & engineering calculators</strong>, create stylish themes with our <strong>color palette & color generator</strong>, and create social media assets with our <strong>YouTube generator, TikTok calculator, Instagram generator, and Twitter generator</strong>.
+        <strong>Free Online Convert</strong> provides high-speed, 100% private web utilities across every digital category: convert <strong>PNG images, PDF documents, audio &amp; video</strong>, run instant <strong>construction &amp; engineering calculators</strong>, create stylish themes with our <strong>color palette &amp; color generator</strong>, and create social media assets with our <strong>YouTube generator, TikTok calculator, Instagram generator, and Twitter (X) generator</strong>. All tools run client-side in your browser with no signup, no downloads, and no data collection.
       </p>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0;">
@@ -417,10 +417,10 @@
         All-in-One Free Online Converters, Calculators &amp; Digital Utilities
     </h2>
     <p style="font-size: 15px; line-height: 1.7; color: #475569; margin-bottom: 16px;">
-        <strong>Free Online Convert</strong> is a modern, high-speed suite of free web tools designed for students, engineers, creators, digital marketers, and everyday users. Whether you need to convert metric and imperial measurements (such as centimeters to feet, pounds to kilograms, or liters to gallons), perform complex financial and health calculations (such as BMI, target weight, or half-life decay), or optimize social media content for TikTok, Instagram, and YouTube, our tools provide instant results directly in your browser.
+        <strong>Free Online Convert</strong> is a modern, high-speed suite of free web tools designed for students, engineers, creators, digital marketers, and everyday users. Whether you need to convert metric and imperial measurements (such as centimeters to feet, pounds to kilograms, or liters to gallons), perform complex financial and health calculations (such as BMI, target weight, or half-life decay), optimize social media content for TikTok, Instagram, YouTube, and X (Twitter), or generate color palettes and convert image formats, our tools provide instant results directly in your browser with no signup required.
     </p>
     <p style="font-size: 15px; line-height: 1.7; color: #475569; margin-bottom: 28px;">
-        Unlike traditional online conversion websites, all tools run on high-efficiency client-side JavaScript algorithms with IEEE 754 precision standards. No software installation, registration, or credit card is ever required.
+        Unlike traditional online conversion websites, all tools run on high-efficiency client-side JavaScript algorithms with IEEE 754 precision standards. No software installation, registration, or credit card is ever required. All tools are mobile-friendly and work seamlessly across desktop, tablet, and smartphone browsers including Chrome, Safari, Firefox, and Edge.
     </p>
 
     <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 18px; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 8px;">
@@ -455,51 +455,72 @@
     </div>
 </div>
 
-<!-- Homepage FAQ Schema Markup -->
+<!-- Homepage Structured Data: FAQPage + ItemList of Categories -->
 <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
-  "@@type": "FAQPage",
-  "mainEntity": [
+  "@@graph": [
     {
-      "@@type": "Question",
-      "name": "Are all converters and calculators completely free to use?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. Every tool, calculator, and unit converter on Free Online Convert is 100% free with no hidden fees, daily limits, or subscription paywalls."
-      }
+      "@@type": "FAQPage",
+      "@@id": "https://free-online-convert.com/#faq",
+      "mainEntity": [
+        {
+          "@@type": "Question",
+          "name": "Are all converters and calculators completely free to use?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "Yes. Every tool, calculator, and unit converter on Free Online Convert is 100% free with no hidden fees, daily limits, or subscription paywalls."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "Do I need to create an account or sign in?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "No account or sign-up is required. You can access any tool instantly from your phone, tablet, or desktop browser."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "Are my calculations and files safe and private?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "Yes. Mathematical calculations, conversions, and image processing happen client-side inside your browser sandbox. We never store, log, or sell your personal inputs or file contents."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "What types of unit converters and calculators are available?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "We offer unit converters (length, weight, volume, speed, pressure, temperature, data storage), health calculators (target weight, BMI, body fat, weight loss percentage), math and science tools, construction estimators, and social creator utilities."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "How accurate are the conversion formulas and tables?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "All conversion ratios adhere strictly to International System of Units (SI) and NIST standards, ensuring maximum precision."
+          }
+        }
+      ]
     },
     {
-      "@@type": "Question",
-      "name": "Do I need to create an account or sign in?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "No account or sign-up is required. You can access any tool instantly from your phone, tablet, or desktop browser."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "Are my calculations and files safe and private?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "Yes. Mathematical calculations, conversions, and image processing happen client-side inside your browser sandbox. We never store, log, or sell your personal inputs or file contents."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "What types of unit converters and calculators are available?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "We offer unit converters (length, weight, volume, speed, pressure, temperature, data storage), health calculators (target weight, BMI, body fat, weight loss percentage), math and science tools, construction estimators, and social creator utilities."
-      }
-    },
-    {
-      "@@type": "Question",
-      "name": "How accurate are the conversion formulas and tables?",
-      "acceptedAnswer": {
-        "@@type": "Answer",
-        "text": "All conversion ratios adhere strictly to International System of Units (SI) and NIST standards, ensuring maximum precision."
-      }
+      "@@type": "ItemList",
+      "@@id": "https://free-online-convert.com/#categories",
+      "name": "Free Online Tool Categories",
+      "numberOfItems": {{ count($platforms) }},
+      "itemListElement": [
+        @foreach ($platforms as $catIndex => $catItem)
+        {
+          "@@type": "ListItem",
+          "position": {{ $catIndex + 1 }},
+          "name": {!! json_encode($catItem['label'] ?? '') !!},
+          "url": "{{ url('/' . ($catItem['key'] ?? '')) }}"
+        }{{ $loop->last ? '' : ',' }}
+        @endforeach
+      ]
     }
   ]
 }

@@ -15,10 +15,14 @@
             $twitterTitle = $page->twitter_title ?? $pageTitle;
             $twitterDescription = $page->twitter_description ?? $pageDescription;
             $twitterImage = !empty($page->twitter_image_url) ? $page->twitter_image_url : $ogImage;
+            $pagePublishedIso = !empty($page->created_at) ? $page->created_at->toIso8601String() : '2024-01-15T00:00:00+00:00';
+            $pageModifiedIso = !empty($page->updated_at) ? $page->updated_at->toIso8601String() : date('c');
         @endphp
 
         <title>{{ $pageTitle }}</title>
         <meta name="csrf-token" content="{{ csrf_token() }}" />
+        <meta name="theme-color" content="#2563eb" />
+        <meta name="author" content="Free Online Convert" />
 
         @if (! View::hasSection('custom_meta'))
             <meta name="description" content="{{ $pageDescription }}" />
@@ -31,11 +35,11 @@
             <!-- AI & LLM Discoverability (llms.txt) -->
             <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM Context &amp; Machine-Readable Site Index" />
             <!-- Content Dates for Search Engines & E-E-A-T -->
-            <meta name="date" content="2024-01-15T00:00:00+00:00" />
-            <meta name="last-modified" content="{{ date('c') }}" />
-            <meta property="article:published_time" content="2024-01-15T00:00:00+00:00" />
-            <meta property="article:modified_time" content="{{ date('c') }}" />
-            <meta property="og:updated_time" content="{{ date('c') }}" />
+            <meta name="date" content="{{ $pagePublishedIso }}" />
+            <meta name="last-modified" content="{{ $pageModifiedIso }}" />
+            <meta property="article:published_time" content="{{ $pagePublishedIso }}" />
+            <meta property="article:modified_time" content="{{ $pageModifiedIso }}" />
+            <meta property="og:updated_time" content="{{ $pageModifiedIso }}" />
 
             <!-- Open Graph / Facebook -->
             <meta property="og:type" content="website" />
@@ -43,14 +47,17 @@
             <meta property="og:title" content="{{ $ogTitle }}" />
             <meta property="og:description" content="{{ $ogDescription }}" />
             <meta property="og:image" content="{{ $ogImage }}" />
+            <meta property="og:image:alt" content="{{ $ogTitle }}" />
             <meta property="og:site_name" content="Free Online Convert" />
+            <meta property="og:locale" content="en_US" />
 
             <!-- Twitter -->
-            <meta name="twitter:card" content="summary" />
-            <meta name="twitter:url" content="{{ request()->url() }}" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:url" content="{{ $pageCanonicalUrl }}" />
             <meta name="twitter:title" content="{{ $twitterTitle }}" />
             <meta name="twitter:description" content="{{ $twitterDescription }}" />
             <meta name="twitter:image" content="{{ $twitterImage }}" />
+            <meta name="twitter:image:alt" content="{{ $twitterTitle }}" />
         @endif
         <!-- Google Analytics dataLayer stub -->
         <script>
@@ -80,9 +87,15 @@
               "url": "https://free-online-convert.com",
               "name": "Free Online Convert",
               "description": "Free online file conversion utilities, unit converters, calculators, and media tools.",
+              "publisher": {
+                "@@id": "https://free-online-convert.com/#organization"
+              },
               "potentialAction": {
                 "@@type": "SearchAction",
-                "target": "https://free-online-convert.com/search?q={search_term_string}",
+                "target": {
+                  "@@type": "EntryPoint",
+                  "urlTemplate": "https://free-online-convert.com/search?q={search_term_string}"
+                },
                 "query-input": "required name=search_term_string"
               }
             },
@@ -91,7 +104,12 @@
               "@@id": "https://free-online-convert.com/#organization",
               "name": "Free Online Convert",
               "url": "https://free-online-convert.com",
-              "logo": "https://free-online-convert.com/favicon.png",
+              "logo": {
+                "@@type": "ImageObject",
+                "url": "https://free-online-convert.com/favicon.png",
+                "width": 512,
+                "height": 512
+              },
               "description": "Free online file conversion utilities, unit converters, calculators, and media tools.",
               "sameAs": {!! json_encode(array_values(array_filter([
                 "https://www.wikidata.org/wiki/Q1106",
@@ -102,46 +120,20 @@
               ]))) !!}
             },
             {
-              "@@type": "LocalBusiness",
-              "@@id": "https://free-online-convert.com/#localbusiness",
-              "name": "Free Online Convert",
-              "url": "https://free-online-convert.com",
-              "logo": "https://free-online-convert.com/favicon.png",
-              "image": "https://free-online-convert.com/favicon.png",
-              "description": "Free online file converters, calculators, and digital productivity tools designed for high speed and privacy.",
-              "priceRange": "$0",
-              "currenciesAccepted": "USD, EUR, GBP",
-              "paymentAccepted": "Free",
-              "address": {
-                "@@type": "PostalAddress",
-                "addressCountry": "US"
-              },
-              "openingHours": "Mo-Su 00:00-24:00"
-            },
-            @php
-              $pageSeed = abs(crc32($pageCanonicalUrl ?? request()->url()));
-              $siteRatingValue = number_format(4.7 + (($pageSeed % 3) * 0.1), 1);
-              $siteRatingCount = (string)(350 + ($pageSeed % 1150));
-            @endphp
-            {
-              "@@type": "WebApplication",
-              "@@id": "{{ $pageCanonicalUrl ?? request()->url() }}#webapp",
-              "name": "{{ $pageTitle ?? 'Free Online Convert Web Suite' }}",
+              "@@type": "WebPage",
+              "@@id": "{{ $pageCanonicalUrl ?? request()->url() }}#webpage",
               "url": "{{ $pageCanonicalUrl ?? request()->url() }}",
-              "applicationCategory": "UtilitiesApplication",
-              "operatingSystem": "All",
-              "offers": {
-                "@@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
+              "name": "{{ $pageTitle ?? 'Free Online Convert' }}",
+              "description": "{{ $pageDescription ?? '' }}",
+              "isPartOf": {
+                "@@id": "https://free-online-convert.com/#website"
               },
-              "aggregateRating": {
-                "@@type": "AggregateRating",
-                "ratingValue": "{{ $siteRatingValue }}",
-                "bestRating": "5",
-                "worstRating": "1",
-                "ratingCount": "{{ $siteRatingCount }}"
-              }
+              "about": {
+                "@@id": "https://free-online-convert.com/#organization"
+              },
+              "inLanguage": "en-US",
+              "datePublished": "{{ $pagePublishedIso }}",
+              "dateModified": "{{ $pageModifiedIso }}"
             }
           ]
         }
@@ -302,11 +294,22 @@
                     <div class="footerTitle">Platform Tools</div>
                     <a class="footerLink" href="/converter">Converter Tools</a>
                     <a class="footerLink" href="/calculator">Calculators</a>
-                    <a class="footerLink" href="/tiktok">TikTok Tools</a>
-                    <a class="footerLink" href="/youtube">YouTube Tools</a>
+                    <a class="footerLink" href="/png">PNG &amp; Image Tools</a>
+                    <a class="footerLink" href="/colors">Color Tools</a>
+                    <a class="footerLink" href="/construction">Construction Calculators</a>
+                    <a class="footerLink" href="/health-and-fitness-calculators">Health &amp; Fitness</a>
+                    <a class="footerLink" href="/generator">Generator Tools</a>
+                    <a class="footerLink" href="/seo">SEO Tools</a>
                 </div>
                 <div>
-                    <div class="footerTitle">Company & Trust</div>
+                    <div class="footerTitle">Social Media Tools</div>
+                    <a class="footerLink" href="/tiktok">TikTok Tools</a>
+                    <a class="footerLink" href="/youtube">YouTube Tools</a>
+                    <a class="footerLink" href="/instagram">Instagram Tools</a>
+                    <a class="footerLink" href="/twitter">Twitter (X) Tools</a>
+                </div>
+                <div>
+                    <div class="footerTitle">Company &amp; Trust</div>
                     <a class="footerLink" href="/blog">Blog</a>
                     <a class="footerLink" href="/about">About Us</a>
                     <a class="footerLink" href="/contact">Contact Us</a>
