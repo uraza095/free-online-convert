@@ -203,8 +203,6 @@
         $seoKeywords = trim((string) ($tool->seo_keywords ?: ''));
         $toolUrlPath = '/' . ltrim($tool->slug, '/');
         $canonical = trim((string) ($tool->seo_canonical_url ?: url($toolUrlPath)));
-    @endphp
-    <meta name="theme-color" content="#2563eb">
         $robots = trim((string) ($tool->seo_robots ?: 'index,follow'));
 
         $ogTitle = trim((string) ($tool->og_title ?: $seoTitle));
