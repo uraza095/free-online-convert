@@ -515,7 +515,7 @@ class UgcContentGenerator
         return $this->pick($patterns, $seed, 110);
     }
 
-    private function generateHowSteps(Tool $tool, array $ctx, array $persona): string
+    private function generateHowSteps(Tool $tool, array $ctx, array $persona): array
     {
         $label = $ctx['label'];
         $toolType = $ctx['toolType'];
